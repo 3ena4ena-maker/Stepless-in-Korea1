@@ -1,5 +1,7 @@
-# Redirect pages.dev default domain to custom domain stepless.kr
+# Redirect pages.dev default domain and www subdomain to canonical stepless.kr
 https://steplessinkorea.pages.dev/* https://stepless.kr/:splat 301!
+https://www.stepless.kr/* https://stepless.kr/:splat 301!
+http://www.stepless.kr/* https://stepless.kr/:splat 301!
 
 # Redirect legacy static HTML legal paths to canonical SPA routes
 /about.html               /about                     301
