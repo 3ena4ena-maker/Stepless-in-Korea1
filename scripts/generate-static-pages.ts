@@ -3240,10 +3240,14 @@ function main() {
         continue;
       }
 
-      // Write canonical dist/<relPath>/index.html only (avoid duplicate .html sibling files)
+      // Write both dist/<relPath>/index.html and dist/<relPath>.html so Cloudflare Pages serves clean slashless URLs (/station/seomyeon) with HTTP 200 instead of 308 -> /station/seomyeon/
       const outDir = path.join(distDir, relPath);
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.join(outDir, 'index.html'), outHtml, 'utf-8');
+
+      const flatFilePath = path.join(distDir, `${relPath}.html`);
+      fs.mkdirSync(path.dirname(flatFilePath), { recursive: true });
+      fs.writeFileSync(flatFilePath, outHtml, 'utf-8');
 
       generatedCount++;
     }
