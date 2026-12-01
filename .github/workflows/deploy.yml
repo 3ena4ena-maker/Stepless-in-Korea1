@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy Canonical Redirect to GitHub Pages
 
 on:
   push:
@@ -18,24 +18,34 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build project
-        run: npm run build
+      - name: Create canonical noindex redirect artifact (prevents duplicate mirror of stepless.kr)
+        run: |
+          mkdir -p redirect-site
+          cat << 'EOF' > redirect-site/index.html
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="robots" content="noindex, nofollow" />
+            <link rel="canonical" href="https://stepless.kr/" />
+            <meta http-equiv="refresh" content="0; url=https://stepless.kr/" />
+            <title>Redirecting to stepless.kr</title>
+            <script>
+              var cleanPath = window.location.pathname.replace(/^\/Stepless-in-Korea1(?=\/|$)/i, '') || '/';
+              window.location.replace('https://stepless.kr' + cleanPath + window.location.search + window.location.hash);
+            </script>
+          </head>
+          <body>
+            <p>Redirecting to <a href="https://stepless.kr/">https://stepless.kr/</a>...</p>
+          </body>
+          </html>
+          EOF
+          cp redirect-site/index.html redirect-site/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: './redirect-site'
 
   deploy:
     environment:

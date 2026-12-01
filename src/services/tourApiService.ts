@@ -26,7 +26,8 @@ export interface TourApiDetailResponse {
 export async function fetchTourApiPlaceDetail(placeId: string): Promise<TourApiDetailResponse> {
   const localFallback = getKoreaTourApiPlaceDetail(placeId);
 
-  try {
+  const isLocalBackend = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  if (isLocalBackend) try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 3500);
 
@@ -117,7 +118,8 @@ export async function searchTourApiSpots(keyword: string): Promise<TourApiSearch
     };
   }
 
-  try {
+  const isLocalBackend = typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  if (isLocalBackend) try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 6000);
 

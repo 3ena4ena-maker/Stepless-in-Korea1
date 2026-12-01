@@ -847,8 +847,12 @@ export default function BusanEventsCalendarView({ language, onSelectStation }: B
   // Real-time automated sync states
   const [eventsList, setEventsList] = useState<BusanEvent[]>(BUSAN_EVENTS_DATA);
 
-  // Auto-load live events from Busan Official Portal via background sync API
+  // Auto-load live events from Busan Official Portal via background sync API (local backend only)
   useEffect(() => {
+    const isLocalBackend =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (!isLocalBackend) return;
     let isMounted = true;
     async function loadBusanEvents() {
       try {

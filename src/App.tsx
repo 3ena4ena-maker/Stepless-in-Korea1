@@ -50,6 +50,7 @@ import { formatLineLabelI18n, getLocalizedStationTitle } from './i18n/stationTra
 import { useDomLocalizer } from './i18n/domLocalizer';
 import BusanAffiliateQuickBar from './components/BusanAffiliateQuickBar';
 import { HomeOverviewSection } from './components/HomeOverviewSection';
+import { LocalizedRouteFaqSection } from './components/LocalizedRouteFaqSection';
 import { STATIONS, INITIAL_REPORTS } from './data';
 import { Station, ExitInfo, FacilityReport, StatusType, getExitDisplayName, translateExitNumber, getTranslatedStationName } from './types';
 import { translateRecommendation, navigateToSpa } from './utils';
@@ -311,8 +312,14 @@ export default function App() {
     return DEFAULT_RECOMMENDATIONS;
   });
 
-  // Synchronize traveler recommendations from backend on system start to ensure everyone shares the custom tips
+  // Synchronize traveler recommendations from backend on local dev server only (static hosting uses verified local defaults)
   useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')
+    ) {
+      return;
+    }
     fetch("/api/recommendations")
       .then(res => {
         const contentType = res.headers.get("content-type");
@@ -2034,7 +2041,9 @@ export default function App() {
                           EN: 'Select Subway Station',
                           JA: '地下鉄駅を選択',
                           ZH_TW: '選擇地鐵站',
-                          ZH_CN: '选择地铁站'
+                          ZH_CN: '选择地铁站',
+                          ES: 'Seleccionar estación de metro',
+                          FR: 'Sélectionner une station de métro',
                         })}
                       </h3>
                     </div>
@@ -2192,7 +2201,7 @@ export default function App() {
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-700 hover:text-emerald-700 hover:border-emerald-300 font-bold text-sm shadow-2xs transition-all cursor-pointer group w-fit active:scale-95"
                     >
                       <ArrowLeft className="w-4 h-4 text-slate-500 group-hover:-translate-x-1 transition-transform" />
-                      <span>{pickLang(language, { KR: '다른 지하철역 검색하기 (목록)', EN: 'Back to Station Search', JA: '他の地下鉄駅を検索（一覧へ）', ZH_TW: '搜尋其他地鐵站（返回列表）', ZH_CN: '搜索其他地铁站（返回列表）' })}</span>
+                      <span>{pickLang(language, { KR: '다른 지하철역 검색하기 (목록)', EN: 'Back to Station Search', JA: '他の地下鉄駅を検索（一覧へ）', ZH_TW: '搜尋其他地鐵站（返回列表）', ZH_CN: '搜索其他地铁站（返回列表）', ES: 'Volver al listado de estaciones', FR: 'Retour à la liste des stations' })}</span>
                     </button>
 
                     <div className="w-full sm:w-72">
@@ -2200,7 +2209,7 @@ export default function App() {
                         language={language}
                         searchQuery={searchQuery}
                         setSearchQuery={setSearchQuery}
-                        placeholder={pickLang(language, { KR: '다른 역/출구 빠른 검색...', EN: 'Search station/exit...', JA: '他の駅・出口を検索...', ZH_TW: '快速搜尋其他車站／出口...', ZH_CN: '快速搜索其他车站／出口...' })}
+                        placeholder={pickLang(language, { KR: '다른 역/출구 빠른 검색...', EN: 'Search station/exit...', JA: '他の駅・出口を検索...', ZH_TW: '快速搜尋其他車站／出口...', ZH_CN: '快速搜索其他车站／出口...', ES: 'Buscar estación o salida...', FR: 'Rechercher station ou sortie...' })}
                         onSelectStation={(stId, matchedExit) => {
                           setSelectedStationId(stId);
                           if (matchedExit) {
@@ -2484,8 +2493,75 @@ export default function App() {
         </main>
       </div>
 
+      {/* 📖 Subpage Localized FAQ Section (Ensures 100% parity with JSON-LD FAQPage & SpeakableSpecification #aeo-qa-section) */}
+      {!(currentTab === 'home' && isHomeLanding) && currentTab !== 'about' && selectedItineraryCategory !== 'MY_ROUTE' && (
+        <LocalizedRouteFaqSection language={language} />
+      )}
+
+      {/* 🔍 In-Flow Bottom Quick Station Search (Never overlays headings, cards, or legal footer links) */}
+      {!(currentTab === 'home' && isHomeLanding) && currentTab !== 'search' && currentTab !== 'about' && (
+        <div
+          id="global-floating-bottom-search"
+          className="max-w-2xl mx-auto w-full px-4 sm:px-6 mt-8 mb-4"
+        >
+          <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xs p-1.5 transition-all">
+            <StationSearchBar
+              language={language}
+              searchQuery={searchQuery}
+              setSearchQuery={setSearchQuery}
+              onSelectStation={(stId, exitNum) => {
+                setSelectedStationId(stId);
+                if (exitNum) {
+                  setExpandedExitNum(exitNum);
+                }
+                setSearchViewMode('DETAIL');
+                setCurrentTab('search');
+                setIsHomeLanding(false);
+                navigateToSpa(buildLocalizedPath(`/station/${stId}`, language), { tab: 'search', stationId: stId });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onNavigateToSearch={(q) => {
+                if (q !== undefined) {
+                  setSearchQuery(q);
+                }
+                const queryToUse = q !== undefined ? q : searchQuery;
+                if (queryToUse && queryToUse.trim().length > 0) {
+                  const matches = searchStations(queryToUse, STATIONS);
+                  if (matches.length > 0) {
+                    setSelectedStationId(matches[0].station.id);
+                    if (matches[0].matchedExit) {
+                      setExpandedExitNum(matches[0].matchedExit);
+                    }
+                    setSearchViewMode('DETAIL');
+                    setCurrentTab('search');
+                    setIsHomeLanding(false);
+                    navigateToSpa(buildLocalizedPath(`/station/${matches[0].station.id}`, language), { tab: 'search', stationId: matches[0].station.id });
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                  }
+                }
+                setCurrentTab('search');
+                setIsHomeLanding(false);
+                navigateToSpa(buildLocalizedPath('/search', language), { tab: 'search' });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              dropdownPosition="top"
+              placeholder={pickLang(language, {
+                KR: '어디로 가시나요? 역 이름 검색 (예: 서면, 해운대)',
+                EN: 'Search any station... (e.g. Seomyeon, Haeundae)',
+                JA: 'どちらへ行かれますか？駅名を検索（例：西面、海雲台）',
+                ZH_TW: '請問您要去哪裡？搜尋站名（例：西面、海雲台）',
+                ZH_CN: '请问您要去哪里？搜索站名（例：西面、海云台）',
+                ES: '¿Adónde vas? Busca estación (ej.: Seomyeon, Haeundae)',
+                FR: 'Où allez-vous ? Rechercher une station (ex. : Seomyeon, Haeundae)',
+              })}
+            />
+          </div>
+        </div>
+      )}
+
       {/* Footer information section */}
-      <footer className="mt-2 bg-[#8EA85E]/15 backdrop-blur-md text-slate-700 text-left border-t border-[#8EA85E]/30 pt-6 sm:pt-7 pb-10 sm:pb-12 md:pb-14 rounded-t-[2rem]">
+      <footer className="mt-4 bg-[#8EA85E]/15 backdrop-blur-md text-slate-700 text-left border-t border-[#8EA85E]/30 pt-6 sm:pt-7 pb-24 md:pb-14 rounded-t-[2rem]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3" translate="no" data-no-localize="true">
@@ -2499,38 +2575,52 @@ export default function App() {
               </div>
             </div>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-sm font-medium">
-              {language === 'KR' 
-                ? '계단 없는 안전한 이동 경로와 로컬 팁을 전하는 부산 무장애 지하철 가이드.' 
-                : 'Step-free transit exits and curated local travel tips for Busan.'}
+              {pickLang(language, {
+                KR: '계단 없는 안전한 이동 경로와 로컬 팁을 전하는 부산 무장애 지하철 가이드.',
+                EN: 'Step-free transit exits and curated local travel tips for Busan.',
+                JA: '段差のない安全な移動ルートとローカルの知恵を届ける釜山バリアフリー地下鉄ガイド。',
+                ZH_TW: '提供無階梯安全移動路線與在地旅遊攻略的釜山無障礙地鐵指南。',
+                ZH_CN: '提供无台阶安全出行路线与本地旅游攻略的釜山无障碍地铁指南。',
+                ES: 'Guía accesible del metro de Busán con salidas sin escalones y consejos locales.',
+                FR: 'Guide accessible du métro de Busan : sorties sans marche et conseils locaux.',
+              })}
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-3">
             <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
-              {language === 'KR' ? '관련 서비스 & 커뮤니티' : 'Agencies & Community'}
+              {pickLang(language, {
+                KR: '관련 서비스 & 커뮤니티',
+                EN: 'Agencies & Community',
+                JA: '関連機関＆コミュニティ',
+                ZH_TW: '相關機構與社群',
+                ZH_CN: '相关机构与社区',
+                ES: 'Organismos y Comunidad',
+                FR: 'Organismes & Communauté',
+              })}
             </h4>
             <ul className="space-y-2 text-xs font-medium">
               <li>
                 <a href="https://www.humetro.busan.kr" target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-[#728b43] hover:underline flex items-center gap-1 transition-colors">
-                  <span>부산교통공사 (Humetro)</span>
+                  <span>{pickLang(language, { KR: '부산교통공사 (Humetro)', EN: 'Busan Transportation Corp. (Humetro)', JA: '釜山交通公社 (Humetro)', ZH_TW: '釜山交通公社 (Humetro)', ZH_CN: '釜山交通公社 (Humetro)', ES: 'Corporación de Transporte de Busán (Humetro)', FR: 'Busan Transportation Corp. (Humetro)' })}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
               <li>
                 <a href="https://www.reddit.com/r/BusanTravelTips/" target="_blank" rel="noopener noreferrer" className="hover:underline flex items-center gap-1 font-bold text-[#ff4500]">
-                  <span>{language === 'KR' ? '레딧 커뮤니티 (Reddit)' : 'Reddit Community'}</span>
+                  <span>{pickLang(language, { KR: '레딧 커뮤니티 (Reddit)', EN: 'Reddit Community', JA: 'Reddit コミュニティ', ZH_TW: 'Reddit 旅遊社群', ZH_CN: 'Reddit 旅游社区', ES: 'Comunidad en Reddit', FR: 'Communauté Reddit' })}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
               <li>
                 <a href="https://www.data.go.kr" target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-[#728b43] hover:underline flex items-center gap-1 transition-colors">
-                  <span>공공데이터포털 연계</span>
+                  <span>{pickLang(language, { KR: '공공데이터포털 연계', EN: 'Korea Public Data Portal', JA: '韓国公共データポータル連携', ZH_TW: '韓國公共數據入口網站', ZH_CN: '韩国公共数据门户', ES: 'Portal de Datos Públicos de Corea', FR: 'Portail des données publiques de Corée' })}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
               <li>
                 <a href="https://www.visitbusan.net" target="_blank" rel="noopener noreferrer" className="text-slate-700 hover:text-[#728b43] hover:underline flex items-center gap-1 transition-colors">
-                  <span>비짓부산 배리어프리 투어</span>
+                  <span>{pickLang(language, { KR: '비짓부산 배리어프리 투어', EN: 'Visit Busan Official Tourism', JA: 'Visit Busan 公式観光情報', ZH_TW: 'Visit Busan 釜山官方旅遊網', ZH_CN: 'Visit Busan 釜山官方旅游网', ES: 'Turismo Oficial Visit Busan', FR: 'Office de Tourisme Visit Busan' })}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
@@ -2540,32 +2630,46 @@ export default function App() {
           <div className="md:col-span-4 space-y-3">
             <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider font-heading text-left flex items-center gap-2">
               <UserCheck className="w-4 h-4 text-[#8EA85E]" />
-              <span>{language === 'KR' ? '운영자 정보 및 제휴 문의' : 'Operator & Inquiries'}</span>
+              <span>{pickLang(language, { KR: '운영자 정보 및 제휴 문의', EN: 'Operator & Inquiries', JA: '運営者情報・お問い合わせ', ZH_TW: '營運者資訊與聯絡', ZH_CN: '运营者信息与联系', ES: 'Operador y Contacto', FR: 'Éditeur & Contact' })}</span>
             </h4>
-            <div className="text-xs font-sans text-slate-700 space-y-0.5">
-              <p>운영: <strong className="text-slate-900">스텝레스 (Stepless)</strong> · 총괄: <strong className="text-slate-900">플로레르 (Floreur)</strong></p>
+            <div className="text-xs font-sans text-slate-700 space-y-0.5" translate="no" data-no-localize="true">
+              <p>
+                {language === 'KR' ? (
+                  <>운영: <strong className="text-slate-900">스텝레스 (Stepless)</strong> · 총괄: <strong className="text-slate-900">플로레르 (Floreur)</strong></>
+                ) : (
+                  <>Publisher: <strong className="text-slate-900">Stepless in Busan</strong> · Editor: <strong className="text-slate-900">Floreur</strong></>
+                )}
+              </p>
             </div>
             <p className="text-xs font-sans text-slate-600 leading-relaxed">
-              {language === 'KR' 
-                ? '데이터 오류 제보 및 제휴 문의는 언제든 편하게 연락해 주세요.' 
-                : 'For comments or suggesting accessibility paths, contact the support team.'}
+              {pickLang(language, {
+                KR: '데이터 오류 제보 및 제휴 문의는 언제든 편하게 연락해 주세요.',
+                EN: 'For comments or suggesting accessibility paths, contact the support team.',
+                JA: 'データの誤り報告やバリアフリー経路の情報提供はお気軽にご連絡ください。',
+                ZH_TW: '若發現資料勘誤或有無障礙路線建議，歡迎隨時與我們聯繫。',
+                ZH_CN: '若发现数据勘误或有无障碍路线建议，欢迎随时与我们联系。',
+                ES: 'Para reportar correcciones de datos o consultas, escríbenos en cualquier momento.',
+                FR: 'Pour signaler une mise à jour ou nous contacter, écrivez-nous à tout moment.',
+              })}
             </p>
             <div className="flex flex-wrap gap-2">
               <a
-                href="/about/contact"
+                href={buildLocalizedPath('/about/contact', language)}
                 onClick={(e) => {
                   e.preventDefault();
                   setCurrentTab('about');
                   setSiteSubPage('contact');
-                  navigateToSpa('/about/contact', { tab: 'about', subPage: 'contact' });
+                  navigateToSpa(buildLocalizedPath('/about/contact', language), { tab: 'about', subPage: 'contact' });
                   window.scrollTo(0, 0);
                 }}
                 className="px-3.5 py-1.5 rounded-lg bg-[#8EA85E] hover:bg-[#7b944f] text-white font-bold text-xs transition-colors cursor-pointer shadow-xs no-underline inline-flex items-center"
               >
-                ✉️ {language === 'KR' ? '문의 보내기' : 'Contact Us'}
+                ✉️ {pickLang(language, { KR: '문의 보내기', EN: 'Contact Us', JA: 'お問い合わせ', ZH_TW: '聯絡我們', ZH_CN: '联系我们', ES: 'Contáctanos', FR: 'Nous contacter' })}
               </a>
               <a
                 href="mailto:floreur88@gmail.com"
+                translate="no"
+                data-no-localize="true"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-800 font-mono text-xs font-bold transition-colors border border-[#8EA85E]/30 shadow-2xs backdrop-blur-sm"
               >
                 <span>📧 floreur88@gmail.com</span>
@@ -2577,79 +2681,118 @@ export default function App() {
         {/* AdSense & Cookie Privacy Policy Notice */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pt-4 border-t border-[#8EA85E]/20">
           <p className="text-2xs sm:text-xs text-slate-600 leading-relaxed font-sans text-left">
-            📢 <strong>안내:</strong> 구글 맞춤형 광고 및 쿠키 설정 안내는 <a href="/about/privacy" onClick={(e) => { e.preventDefault(); setCurrentTab('about'); setSiteSubPage('privacy'); navigateToSpa('/about/privacy', { tab: 'about', subPage: 'privacy' }); window.scrollTo(0, 0); }} className="text-[#6C8540] hover:text-[#526630] underline font-bold cursor-pointer">개인정보처리방침</a>에서 확인하실 수 있습니다.
-          </p>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#8EA85E]/20 mt-4 pt-4 text-xs text-slate-600 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <span className="font-semibold text-slate-600">© 2026 floreur (스텝레스). All rights reserved.</span>
-          
-          {/* Prominent Legal Links Bar */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 justify-center sm:justify-end">
-            <a 
-              href="/about"
-              onClick={(e) => {
-                e.preventDefault();
-                setCurrentTab('about');
-                setSiteSubPage('about');
-                navigateToSpa('/about', { tab: 'about', subPage: 'about' });
-                window.scrollTo(0, 0);
-              }}
-              className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white hover:text-[#8EA85E] border border-[#8EA85E]/30 text-slate-700 font-bold text-xs transition-colors shadow-2xs backdrop-blur-sm cursor-pointer no-underline"
-            >
-              {language === 'KR' ? '👤 운영자 소개' : 'Operator'}
-            </a>
-            <a 
-              href="/about/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                setCurrentTab('about');
-                setSiteSubPage('contact');
-                navigateToSpa('/about/contact', { tab: 'about', subPage: 'contact' });
-                window.scrollTo(0, 0);
-              }}
-              className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white hover:text-[#8EA85E] border border-[#8EA85E]/30 text-slate-700 font-bold text-xs transition-colors shadow-2xs backdrop-blur-sm cursor-pointer no-underline"
-            >
-              {language === 'KR' ? '✉️ 정보 오류 요청 제보 및 문의' : 'Inquiries & Edits'}
-            </a>
-            <a 
-              href="/about/privacy"
+            📢{' '}
+            {pickLang(language, {
+              KR: '안내: 구글 맞춤형 광고 및 쿠키 설정 안내는 ',
+              EN: 'Notice: Details on Google personalized ads and cookie settings are available in our ',
+              JA: 'ご案内：Googleパーソナライズド広告およびCookie設定については',
+              ZH_TW: '說明：關於 Google 個人化廣告與 Cookie 設定，請參閱',
+              ZH_CN: '说明：关于 Google 个性化广告与 Cookie 设置，请参阅',
+              ES: 'Aviso: La información sobre anuncios personalizados de Google y cookies está disponible en nuestra ',
+              FR: 'Information : Les détails sur les annonces personnalisées Google et les cookies figurent dans notre ',
+            })}
+            <a
+              href={buildLocalizedPath('/about/privacy', language)}
               onClick={(e) => {
                 e.preventDefault();
                 setCurrentTab('about');
                 setSiteSubPage('privacy');
-                navigateToSpa('/about/privacy', { tab: 'about', subPage: 'privacy' });
+                navigateToSpa(buildLocalizedPath('/about/privacy', language), { tab: 'about', subPage: 'privacy' });
+                window.scrollTo(0, 0);
+              }}
+              className="text-[#6C8540] hover:text-[#526630] underline font-bold cursor-pointer"
+            >
+              {pickLang(language, {
+                KR: '개인정보처리방침',
+                EN: 'Privacy Policy',
+                JA: 'プライバシーポリシー',
+                ZH_TW: '隱私權政策',
+                ZH_CN: '隐私政策',
+                ES: 'Política de Privacidad',
+                FR: 'Politique de Confidentialité',
+              })}
+            </a>
+            {pickLang(language, {
+              KR: '에서 확인하실 수 있습니다.',
+              EN: '.',
+              JA: 'をご確認ください。',
+              ZH_TW: '。',
+              ZH_CN: '。',
+              ES: '.',
+              FR: '.',
+            })}
+          </p>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#8EA85E]/20 mt-4 pt-4 text-xs text-slate-600 flex flex-col sm:flex-row justify-between items-center gap-3">
+          <span className="font-semibold text-slate-600" translate="no" data-no-localize="true">© 2026 Stepless (floreur). All rights reserved.</span>
+          
+          {/* Prominent Legal Links Bar */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 justify-center sm:justify-end">
+            <a 
+              href={buildLocalizedPath('/about', language)}
+              onClick={(e) => {
+                e.preventDefault();
+                setCurrentTab('about');
+                setSiteSubPage('about');
+                navigateToSpa(buildLocalizedPath('/about', language), { tab: 'about', subPage: 'about' });
                 window.scrollTo(0, 0);
               }}
               className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white hover:text-[#8EA85E] border border-[#8EA85E]/30 text-slate-700 font-bold text-xs transition-colors shadow-2xs backdrop-blur-sm cursor-pointer no-underline"
             >
-              {language === 'KR' ? '🔒 개인정보처리방침' : 'Privacy'}
+              {pickLang(language, { KR: '👤 운영자 소개', EN: 'Operator', JA: '運営者紹介', ZH_TW: '營運者介紹', ZH_CN: '运营者介绍', ES: 'Sobre nosotros', FR: 'À propos' })}
             </a>
             <a 
-              href="/about/terms"
+              href={buildLocalizedPath('/about/contact', language)}
+              onClick={(e) => {
+                e.preventDefault();
+                setCurrentTab('about');
+                setSiteSubPage('contact');
+                navigateToSpa(buildLocalizedPath('/about/contact', language), { tab: 'about', subPage: 'contact' });
+                window.scrollTo(0, 0);
+              }}
+              className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white hover:text-[#8EA85E] border border-[#8EA85E]/30 text-slate-700 font-bold text-xs transition-colors shadow-2xs backdrop-blur-sm cursor-pointer no-underline"
+            >
+              {pickLang(language, { KR: '✉️ 정보 오류 요청 제보 및 문의', EN: 'Inquiries & Edits', JA: '情報提供・お問い合わせ', ZH_TW: '勘誤回報與聯絡', ZH_CN: '勘误反馈与联系', ES: 'Contacto', FR: 'Contact' })}
+            </a>
+            <a 
+              href={buildLocalizedPath('/about/privacy', language)}
+              onClick={(e) => {
+                e.preventDefault();
+                setCurrentTab('about');
+                setSiteSubPage('privacy');
+                navigateToSpa(buildLocalizedPath('/about/privacy', language), { tab: 'about', subPage: 'privacy' });
+                window.scrollTo(0, 0);
+              }}
+              className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white hover:text-[#8EA85E] border border-[#8EA85E]/30 text-slate-700 font-bold text-xs transition-colors shadow-2xs backdrop-blur-sm cursor-pointer no-underline"
+            >
+              {pickLang(language, { KR: '🔒 개인정보처리방침', EN: 'Privacy', JA: 'プライバシーポリシー', ZH_TW: '隱私權政策', ZH_CN: '隐私政策', ES: 'Privacidad', FR: 'Confidentialité' })}
+            </a>
+            <a 
+              href={buildLocalizedPath('/about/terms', language)}
               onClick={(e) => {
                 e.preventDefault();
                 setCurrentTab('about');
                 setSiteSubPage('terms');
-                navigateToSpa('/about/terms', { tab: 'about', subPage: 'terms' });
+                navigateToSpa(buildLocalizedPath('/about/terms', language), { tab: 'about', subPage: 'terms' });
                 window.scrollTo(0, 0);
               }}
               className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white hover:text-[#8EA85E] border border-[#8EA85E]/30 text-slate-700 font-bold text-xs transition-colors shadow-2xs backdrop-blur-sm cursor-pointer no-underline"
             >
-              {language === 'KR' ? '📄 이용약관' : 'Terms'}
+              {pickLang(language, { KR: '📄 이용약관', EN: 'Terms', JA: '利用規約', ZH_TW: '服務條款', ZH_CN: '服务条款', ES: 'Términos', FR: 'Conditions' })}
             </a>
             <a 
-              href="/about/data-source"
+              href={buildLocalizedPath('/about/data-source', language)}
               onClick={(e) => {
                 e.preventDefault();
                 setCurrentTab('about');
                 setSiteSubPage('data-source');
-                navigateToSpa('/about/data-source', { tab: 'about', subPage: 'data-source' });
+                navigateToSpa(buildLocalizedPath('/about/data-source', language), { tab: 'about', subPage: 'data-source' });
                 window.scrollTo(0, 0);
               }}
               className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white hover:text-[#8EA85E] border border-[#8EA85E]/30 text-slate-700 font-bold text-xs transition-colors shadow-2xs backdrop-blur-sm cursor-pointer no-underline"
             >
-              {language === 'KR' ? '📊 데이터 출처' : 'Data Sources'}
+              {pickLang(language, { KR: '📊 데이터 출처', EN: 'Data Sources', JA: 'データ出典', ZH_TW: '資料來源', ZH_CN: '数据来源', ES: 'Fuentes de datos', FR: 'Sources' })}
             </a>
             <a 
               href="https://www.reddit.com/r/BusanTravelTips/" 
@@ -2657,7 +2800,7 @@ export default function App() {
               rel="noopener noreferrer"
               className="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white hover:text-orange-600 border border-[#8EA85E]/30 text-slate-700 font-bold text-xs transition-colors shadow-2xs backdrop-blur-sm cursor-pointer inline-flex items-center gap-1"
             >
-              <span>{language === 'KR' ? '레딧 커뮤니티' : 'Reddit'}</span>
+              <span>{pickLang(language, { KR: '레딧 커뮤니티', EN: 'Reddit', JA: 'Reddit', ZH_TW: 'Reddit', ZH_CN: 'Reddit', ES: 'Reddit', FR: 'Reddit' })}</span>
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>
@@ -2834,83 +2977,18 @@ export default function App() {
         </div>
       )}
 
-      {/* 🔍 Global Floating Bottom Search Bar (Always reachable on Mobile & PC) */}
-      <div 
-        id="global-floating-bottom-search"
-        className="fixed bottom-[60px] md:bottom-5 left-1/2 -translate-x-1/2 z-[990] w-full max-w-xl px-3 sm:px-4 pointer-events-none animate-fade-in"
-      >
-        <div className="pointer-events-auto bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.16)] p-1 transition-all">
-          <StationSearchBar
-            language={language}
-            searchQuery={searchQuery}
-            setSearchQuery={setSearchQuery}
-            onSelectStation={(stId, exitNum) => {
-              setSelectedStationId(stId);
-              if (exitNum) {
-                setExpandedExitNum(exitNum);
-              }
-              setSearchViewMode('DETAIL');
-              setCurrentTab('search');
-              setIsHomeLanding(false);
-              setTimeout(() => {
-                const targetEl = document.getElementById('search-station-detail-top') || document.getElementById('search-tab-map-container');
-                if (targetEl) {
-                  targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                } else {
-                  window.scrollTo(0, 0);
-                }
-              }, 100);
-            }}
-            onNavigateToSearch={(q) => {
-              if (q !== undefined) {
-                setSearchQuery(q);
-              }
-              const queryToUse = q !== undefined ? q : searchQuery;
-              if (queryToUse && queryToUse.trim().length > 0) {
-                const matches = searchStations(queryToUse, STATIONS);
-                if (matches.length > 0) {
-                  setSelectedStationId(matches[0].station.id);
-                  if (matches[0].matchedExit) {
-                    setExpandedExitNum(matches[0].matchedExit);
-                  }
-                  setSearchViewMode('DETAIL');
-                }
-              }
-              setCurrentTab('search');
-              setIsHomeLanding(false);
-              setTimeout(() => {
-                const targetEl = document.getElementById('search-station-detail-top') || document.getElementById('search-tab-map-container');
-                if (targetEl) {
-                  targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                } else {
-                  window.scrollTo(0, 0);
-                }
-              }, 100);
-            }}
-            dropdownPosition="top"
-            placeholder={pickLang(language, {
-              KR: '어디로 가시나요? 역 이름 검색 (예: 서면, 해운대)',
-              EN: 'Search any station... (e.g. Seomyeon, Haeundae)',
-              JA: 'どちらへ行かれますか？駅名を検索（例：西面、海雲台）',
-              ZH_TW: '請問您要去哪裡？搜尋站名（例：西面、海雲台）',
-              ZH_CN: '请问您要去哪里？搜索站名（例：西面、海云台）'
-            })}
-          />
-        </div>
-      </div>
-
       {/* 📱 Sticky Mobile Bottom Navigation Bar (At-a-glance 1-tap switching) */}
       <nav 
         className="md:hidden fixed bottom-0 left-0 right-0 z-[1000] bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-2 py-1.5 flex justify-around items-center"
         aria-label="Mobile Bottom Navigation"
       >
         {[
-          { id: 'home', label: pickLang(language, { KR: '홈', EN: 'Home', JA: 'ホーム', ZH_TW: '首頁', ZH_CN: '首页' }), icon: Compass },
-          { id: 'search', label: pickLang(language, { KR: '역 검색', EN: 'Stations', JA: '駅検索', ZH_TW: '車站搜尋', ZH_CN: '车站搜索' }), icon: Train },
-          { id: 'transit', label: pickLang(language, { KR: '교통 팁', EN: 'Transit', JA: '交通ヒント', ZH_TW: '交通指南', ZH_CN: '交通指南' }), icon: Bus },
-          { id: 'courses', label: pickLang(language, { KR: '추천 코스', EN: 'Courses', JA: 'コース', ZH_TW: '推薦路線', ZH_CN: '推荐路线' }), icon: Map },
-          { id: 'schedule', label: pickLang(language, { KR: '일정표', EN: 'Schedule', JA: '日程表', ZH_TW: '行事曆', ZH_CN: '日程表' }), icon: Calendar },
-          { id: 'exploration', label: pickLang(language, { KR: '탐구생활', EN: 'Explore', JA: '探求生活', ZH_TW: '探索生活', ZH_CN: '探索生活' }), icon: Sparkles },
+          { id: 'home', label: pickLang(language, { KR: '홈', EN: 'Home', JA: 'ホーム', ZH_TW: '首頁', ZH_CN: '首页', ES: 'Inicio', FR: 'Accueil' }), icon: Compass },
+          { id: 'search', label: pickLang(language, { KR: '역 검색', EN: 'Stations', JA: '駅検索', ZH_TW: '車站搜尋', ZH_CN: '车站搜索', ES: 'Metro', FR: 'Métro' }), icon: Train },
+          { id: 'transit', label: pickLang(language, { KR: '교통 팁', EN: 'Transit', JA: '交通ヒント', ZH_TW: '交通指南', ZH_CN: '交通指南', ES: 'Transporte', FR: 'Transport' }), icon: Bus },
+          { id: 'courses', label: pickLang(language, { KR: '추천 코스', EN: 'Courses', JA: 'コース', ZH_TW: '推薦路線', ZH_CN: '推荐路线', ES: 'Rutas', FR: 'Circuits' }), icon: Map },
+          { id: 'schedule', label: pickLang(language, { KR: '일정표', EN: 'Schedule', JA: '日程表', ZH_TW: '行事曆', ZH_CN: '日程表', ES: 'Eventos', FR: 'Agenda' }), icon: Calendar },
+          { id: 'exploration', label: pickLang(language, { KR: '탐구생활', EN: 'Explore', JA: '探求生活', ZH_TW: '探索生活', ZH_CN: '探索生活', ES: 'Explorar', FR: 'Explorer' }), icon: Sparkles },
         ].map(item => {
           const Icon = item.icon;
           const isActive = (item.id === currentTab) ||

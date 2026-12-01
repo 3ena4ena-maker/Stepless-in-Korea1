@@ -224,7 +224,7 @@ export function StationBarrierFreeCard({ station, language = 'KR' }: StationBarr
                             >
                               <span className="text-slate-900 font-extrabold break-keep">{formatExitNumberI18n(exit.number, language)}</span>
                               <span className="w-px h-3.5 bg-slate-200/90 shrink-0 hidden sm:inline-block" />
-                              <span className="inline-flex items-center gap-1.5 text-xs shrink-0">
+                              <span className="inline-flex items-center gap-1.5 text-xs shrink-0" translate="no" data-no-localize="true">
                                 <span className="inline-flex items-center gap-1 text-[#2E6B3E] font-bold">
                                   <ElevatorIcon className="w-3.5 h-3.5 text-[#2E6B3E]" />
                                   <span>EV</span>
@@ -251,7 +251,7 @@ export function StationBarrierFreeCard({ station, language = 'KR' }: StationBarr
                             >
                               <span className="text-slate-900 font-extrabold break-keep">{formatExitNumberI18n(exit.number, language)}</span>
                               <span className="w-px h-3.5 bg-slate-200/90 shrink-0 hidden sm:inline-block" />
-                              <span className="inline-flex items-center gap-1 text-[#55702E] font-bold text-xs shrink-0">
+                              <span className="inline-flex items-center gap-1 text-[#55702E] font-bold text-xs shrink-0" translate="no" data-no-localize="true">
                                 <ElevatorIcon className="w-3.5 h-3.5 text-[#55702E]" />
                                 <span>EV</span>
                               </span>
@@ -270,7 +270,7 @@ export function StationBarrierFreeCard({ station, language = 'KR' }: StationBarr
                             >
                               <span className="text-slate-900 font-extrabold break-keep">{formatExitNumberI18n(exit.number, language)}</span>
                               <span className="w-px h-3.5 bg-slate-200/90 shrink-0 hidden sm:inline-block" />
-                              <span className="inline-flex items-center gap-1.5 text-xs shrink-0">
+                              <span className="inline-flex items-center gap-1.5 text-xs shrink-0" translate="no" data-no-localize="true">
                                 <span className="inline-flex items-center gap-1 text-[#3B668F] font-bold">
                                   <EscalatorIcon className="w-3.5 h-3.5 text-[#3B668F]" />
                                   <span>ES</span>

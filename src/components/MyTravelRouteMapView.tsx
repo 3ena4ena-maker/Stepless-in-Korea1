@@ -1280,7 +1280,7 @@ export default function MyTravelRouteMapView({
         renderNaverMap();
       } else {
         const scriptId = 'naver-maps-script';
-        let script = document.getElementById(scriptId) as HTMLScriptElement;
+        let script = (document.getElementById(scriptId) || document.querySelector('script[src*="maps.googleapis.com/maps/api/js"]')) as HTMLScriptElement;
 
         if (script && !script.src.includes(`ncpClientId=${activeClientId}`)) {
           script.remove();

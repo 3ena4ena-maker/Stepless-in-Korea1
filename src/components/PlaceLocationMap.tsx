@@ -231,11 +231,12 @@ export default function PlaceLocationMap({
     }
 
     const scriptId = 'google-maps-script';
-    let script = document.getElementById(scriptId) as HTMLScriptElement;
+    let script = (document.getElementById(scriptId) ||
+      document.querySelector('script[src*="maps.googleapis.com/maps/api/js"]')) as HTMLScriptElement | null;
     if (!script) {
       script = document.createElement('script');
       script.id = scriptId;
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&hl=en&language=en`;
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&hl=en&language=en&libraries=places`;
       script.async = true;
       script.onload = () => {
         setTimeout(() => {

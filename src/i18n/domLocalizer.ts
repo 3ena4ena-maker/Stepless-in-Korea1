@@ -412,129 +412,23 @@ function loadCache(lang: TargetLang): Record<string, string> {
   if (!cacheLoadedFlags[lang]) {
     cacheLoadedFlags[lang] = true;
     try {
-      const raw = localStorage.getItem(`stepless_i18n_v4_${lang}`);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        Object.assign(memCache[lang], parsed);
-      }
+      // Purge legacy uncurated runtime cache from localStorage if present
+      localStorage.removeItem(`stepless_i18n_v4_${lang}`);
     } catch {}
   }
   return memCache[lang];
-}
-
-function saveCache(lang: TargetLang, newEntries: Record<string, string>) {
-  try {
-    const raw = localStorage.getItem(`stepless_i18n_v4_${lang}`);
-    const existing = raw ? JSON.parse(raw) : {};
-    Object.assign(existing, newEntries);
-    localStorage.setItem(`stepless_i18n_v4_${lang}`, JSON.stringify(existing));
-  } catch {}
 }
 
 /**
  * Two-WeakMap state machine:
  * - `reactBaseTextMap`: What React most recently wrote into `textNode.nodeValue`
  * - `domLocalizedTextMap`: What `domLocalizer` most recently wrote into `textNode.nodeValue`
+ *
+ * Uses strictly verified static dictionaries (`EXACT_PHRASE_DICTIONARY` + `staticPhraseCache.json` + deterministic pattern rules)
+ * with ZERO runtime calls to external machine-translation endpoints.
  */
 const reactBaseTextMap = new WeakMap<Text, string>();
 const domLocalizedTextMap = new WeakMap<Text, string>();
-const inFlightTexts = new Set<string>();
-
-/**
- * Translate a batch of up to 40 strings in a SINGLE HTTP request via clients5.google.com
- * (with automatic fallback to our own `/api/translate-batch` server endpoint).
- */
-async function fetchBatchNaturalTranslations(
-  texts: string[],
-  targetLang: TargetLang
-): Promise<Record<string, string>> {
-  const result: Record<string, string> = {};
-  if (texts.length === 0) return result;
-
-  const tl =
-    targetLang === 'JA' ? 'ja' :
-    targetLang === 'ZH_TW' ? 'zh-TW' :
-    targetLang === 'ZH_CN' ? 'zh-CN' :
-    targetLang === 'ES' ? 'es' : 'fr';
-
-  const parseBatchData = (data: unknown) => {
-    if (!Array.isArray(data)) return false;
-    for (let i = 0; i < texts.length; i++) {
-      const orig = texts[i];
-      const item = data[i];
-      if (Array.isArray(item) && typeof item[0] === 'string') {
-        const translated = item[0];
-        const detectedSrc = typeof item[1] === 'string' ? item[1].toLowerCase() : '';
-        if (detectedSrc === tl.toLowerCase()) {
-          result[orig] = orig;
-        } else if (translated.trim().length > 0) {
-          result[orig] = polishNativeTerminology(translated, targetLang);
-        }
-      } else if (typeof item === 'string' && item.trim().length > 0) {
-        result[orig] = polishNativeTerminology(item, targetLang);
-      }
-    }
-    return Object.keys(result).length > 0;
-  };
-
-  try {
-    const params = new URLSearchParams();
-    for (const t of texts) {
-      params.append('q', t);
-    }
-    const res = await fetch(
-      `https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=${tl}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: params.toString(),
-      }
-    );
-    if (res.ok) {
-      const data = await res.json();
-      if (parseBatchData(data)) {
-        return result;
-      }
-    }
-  } catch {}
-
-  try {
-    const res = await fetch('/api/translate-batch', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ texts, tl }),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      parseBatchData(data);
-    }
-  } catch {}
-
-  return result;
-}
-
-function shouldTranslateTextNode(raw: string, lang: TargetLang): boolean {
-  const t = raw.trim();
-  if (t.length < 2) return false;
-  if (/^[\d\s.,:/\-+~()%@#&*!?'"[\]{}|\\<>]+$/.test(t)) return false;
-  if (/^(https?:\/\/|floreur88@|STEPLESS\s+IN\s+BUSAN$|STEPLESS$|IN\s+BUSAN$|KR$|EN$|JA$|ZH$|ES$|FR$)/i.test(t)) return false;
-
-  if (/[가-힣]/.test(t)) return true;
-
-  if (lang === 'JA') {
-    if (/[\u3040-\u309F\u30A0-\u30FF]/.test(t) && !/[a-zA-Z]{3,}\s+[a-zA-Z]{3,}\s+[a-zA-Z]{3,}/.test(t)) {
-      return false;
-    }
-  }
-
-  if (lang === 'ZH_TW' || lang === 'ZH_CN') {
-    if (/[\u4E00-\u9FFF]/.test(t) && !/[a-zA-Z]{2,}\s+[a-zA-Z]{2,}/.test(t)) {
-      return false;
-    }
-  }
-
-  return /[a-zA-Z]{2,}/.test(t);
-}
 
 /**
  * React hook that keeps all visible DOM text nodes naturally localized
@@ -580,7 +474,11 @@ export function useDomLocalizer(language: Language) {
             parent.closest('[translate="no"]') ||
             parent.closest('[data-no-localize="true"]') ||
             parent.closest('[aria-label="Language switcher"]') ||
-            parent.closest('[aria-label="Select Language"]')
+            parent.closest('[aria-label="Select Language"]') ||
+            parent.closest('ins.adsbygoogle') ||
+            parent.closest('.adsbygoogle') ||
+            parent.closest('.gm-style') ||
+            parent.closest('.leaflet-container')
           ) {
             return NodeFilter.FILTER_REJECT;
           }
@@ -588,7 +486,6 @@ export function useDomLocalizer(language: Language) {
         }
       });
 
-      const pendingNodes: { node: Text; base: string; normKey: string }[] = [];
       let current: Node | null = walker.nextNode();
 
       while (current) {
@@ -615,8 +512,8 @@ export function useDomLocalizer(language: Language) {
           const trimmed = baseText.trim();
           const normKey = trimmed.replace(/\s+/g, ' ');
 
-          // Never localize the brand logo text "STEPLESS" / "IN BUSAN"
-          if (/^(STEPLESS|IN\s+BUSAN|STEPLESS\s+IN\s+BUSAN)$/i.test(normKey)) {
+          // Never localize protected brand names or short transit/size abbreviations
+          if (/^(STEPLESS|IN\s+BUSAN|STEPLESS\s+IN\s+BUSAN|스텝레스|스탭리스|EV|ES|S|M|L|XL|Peq\.|Med\.|Gde\.|KTX|SRT|BIFF|BEXCO|APEC)$/i.test(normKey)) {
             if (textNode.nodeValue !== baseText) {
               textNode.nodeValue = baseText;
             }
@@ -635,7 +532,7 @@ export function useDomLocalizer(language: Language) {
             }
             domLocalizedTextMap.set(textNode, replaced);
           } else if (cachedMatch) {
-            const replaced = baseText.replace(trimmed, cachedMatch);
+            const replaced = baseText.replace(trimmed, polishNativeTerminology(cachedMatch, targetLang));
             if (textNode.nodeValue !== replaced) {
               textNode.nodeValue = replaced;
             }
@@ -648,96 +545,10 @@ export function useDomLocalizer(language: Language) {
               }
               domLocalizedTextMap.set(textNode, patterned);
             }
-            if (shouldTranslateTextNode(patterned, targetLang)) {
-              pendingNodes.push({ node: textNode, base: baseText, normKey });
-            }
           }
         }
 
         current = walker.nextNode();
-      }
-
-      if (language !== 'KR' && language !== 'EN' && pendingNodes.length > 0) {
-        const targetLang: TargetLang = language;
-        const cache = loadCache(targetLang);
-
-        const uniqueToFetch: string[] = [];
-        const seenInPass = new Set<string>();
-
-        for (const item of pendingNodes) {
-          const key = item.normKey;
-          if (key && !cache[key] && !seenInPass.has(key) && !inFlightTexts.has(`${targetLang}:${key}`)) {
-            seenInPass.add(key);
-            uniqueToFetch.push(key);
-            inFlightTexts.add(`${targetLang}:${key}`);
-          }
-        }
-
-        if (uniqueToFetch.length > 0) {
-          const CHUNK_SIZE = 40;
-          const chunks: string[][] = [];
-          for (let i = 0; i < uniqueToFetch.length; i += CHUNK_SIZE) {
-            chunks.push(uniqueToFetch.slice(i, i + CHUNK_SIZE));
-          }
-
-          const newEntries: Record<string, string> = {};
-
-          Promise.all(
-            chunks.map(async (chunk) => {
-              try {
-                const batchMap = await fetchBatchNaturalTranslations(chunk, targetLang);
-                for (const rawKey of chunk) {
-                  inFlightTexts.delete(`${targetLang}:${rawKey}`);
-                  if (batchMap[rawKey]) {
-                    cache[rawKey] = batchMap[rawKey];
-                    newEntries[rawKey] = batchMap[rawKey];
-                  }
-                }
-              } catch {
-                for (const rawKey of chunk) {
-                  inFlightTexts.delete(`${targetLang}:${rawKey}`);
-                }
-              }
-            })
-          ).then(() => {
-            if (isCancelled) return;
-            if (Object.keys(newEntries).length > 0) {
-              saveCache(targetLang, newEntries);
-            }
-            for (const item of pendingNodes) {
-              const key = item.normKey;
-              const trimmed = item.base.trim();
-              if (cache[key] && item.node.isConnected) {
-                const updated = item.base.replace(trimmed, cache[key]);
-                if (item.node.nodeValue !== updated) {
-                  item.node.nodeValue = updated;
-                }
-                domLocalizedTextMap.set(item.node, updated);
-              }
-            }
-
-            // Pre-warm the other 4 languages in the background so switching to them is 0ms!
-            for (const otherLang of ALL_TARGET_LANGS) {
-              if (otherLang === targetLang) continue;
-              const otherCache = loadCache(otherLang);
-              const missingInOther = uniqueToFetch.filter(
-                (k) => !otherCache[k] && !inFlightTexts.has(`${otherLang}:${k}`)
-              );
-              if (missingInOther.length > 0) {
-                for (const k of missingInOther) inFlightTexts.add(`${otherLang}:${k}`);
-                fetchBatchNaturalTranslations(missingInOther.slice(0, 40), otherLang)
-                  .then((map) => {
-                    for (const k of missingInOther) inFlightTexts.delete(`${otherLang}:${k}`);
-                    Object.assign(otherCache, map);
-                    saveCache(otherLang, map);
-                  })
-                  .catch(() => {
-                    for (const k of missingInOther) inFlightTexts.delete(`${otherLang}:${k}`);
-                  });
-              }
-            }
-          });
-        }
       }
     };
 

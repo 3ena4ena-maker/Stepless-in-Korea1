@@ -161,7 +161,7 @@ export const renderLockerBadges = (data: LockerCount, lang: Language): React.Rea
   ] as const;
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 justify-start">
+    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 justify-start" translate="no" data-no-localize="true">
       {categories.map(({ key, labels, badgeClass, numClass, labelClass }) => {
         const val = data[key];
         if (!val) return null;
@@ -193,6 +193,10 @@ export const renderLockerInfo = (stationId: string, language: Language): React.R
           ? '站內寄物櫃資訊準備中 / 請於現場確認'
           : language === 'ZH_CN'
           ? '站内寄存柜信息准备中 / 请于现场确认'
+          : language === 'ES'
+          ? 'Información de consignas no disponible / Verificar en estación'
+          : language === 'FR'
+          ? 'Information consignes non disponible / Vérifier sur place'
           : 'No locker data available'}
       </div>
     );

@@ -545,7 +545,7 @@ export default function SubwayStationMap({ station, language, focusedExitCoords,
     }
 
     const scriptId = 'naver-maps-script';
-    let existingScript = document.getElementById(scriptId) as HTMLScriptElement;
+    let existingScript = (document.getElementById(scriptId) || document.querySelector('script[src*="maps.googleapis.com/maps/api/js"]')) as HTMLScriptElement;
 
     if (existingScript) {
       existingScript.remove();
@@ -668,7 +668,7 @@ export default function SubwayStationMap({ station, language, focusedExitCoords,
         if ((window as any).GOOGLE_MAPS_AUTH_FAILED) {
           handleAuthFailure('existing script auth failed');
           clearInterval(interval);
-        } else if (window.google && window.google.maps) {
+        } else if (window.google && window.google.maps && typeof window.google.maps.Map === 'function') {
           console.info('[Stepless Map] Google Maps script loaded successfully.');
           setGoogleMapsLoaded(true);
           setGoogleMapsFailed(false);
@@ -685,7 +685,7 @@ export default function SubwayStationMap({ station, language, focusedExitCoords,
     console.info('[Stepless Map] Google Maps script loading initiated for EN mode.');
     const script = document.createElement('script');
     script.id = scriptId;
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&hl=en&language=en`;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&hl=en&language=en&libraries=places`;
     script.async = true;
     script.onload = () => {
       setTimeout(() => {

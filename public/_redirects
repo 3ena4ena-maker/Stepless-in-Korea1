@@ -1,6 +1,13 @@
 # Redirect pages.dev default domain to custom domain stepless.kr
 https://steplessinkorea.pages.dev/* https://stepless.kr/:splat 301!
 
+# Redirect legacy static HTML legal paths to canonical SPA routes
+/about.html               /about                     301
+/privacy.html             /about/privacy             301
+/terms.html               /about/terms               301
+/privacy                  /about/privacy             301
+/terms                    /about/terms               301
+
 # Redirect legacy /search/:station aliases to canonical /station/:station across all 7 languages
 /search/:station          /station/:station          301
 /en/search/:station       /en/station/:station       301

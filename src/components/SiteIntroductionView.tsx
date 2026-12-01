@@ -219,13 +219,13 @@ export function SiteIntroductionView({
               </p>
               <p>
                 {pickLang(language, {
-                  KR: 'Stepless는 어떠한 대가나 상업적 광고 없이 100% 무료로 운영되는 순수 공익 지도입니다. 부산을 찾는 모든 분들이 지치지 않고 즐거운 추억만 안고 돌아가시길, 그리고 “참 정 많고 따뜻한 부산이었다”는 기억으로 다시 찾아주시길 바라는 진심 하나로 만듭니다.',
-                  EN: 'Stepless is a 100% free public guide with zero commercial bias. My only hope is that everyone visiting Busan enjoys a joyful, comfortable trip and remembers Busan as a warm and hospitable city they want to visit again.',
-                  JA: 'Steplessは商業的な広告や対価を一切受け取らず、100%無料で運営している公益ガイドです。釜山を訪れるすべての方が疲れずに楽しい思い出だけを持ち帰り、「本当に温かくて優しい街・釜山だった」とまた訪れてくださることを心から願っています。',
-                  ZH_TW: 'Stepless 是不收取任何商業贊助、100% 免費營運的純公益指南。我只有一個心願：願每位來到釜山的旅人都能輕鬆寫意地帶走美好回憶，並懷著「釜山真是個溫暖又有人情味的城市」的記憶再次造訪。',
-                  ZH_CN: 'Stepless 是不收取任何商业赞助、100% 免费运营的纯公益指南。我只有一个心愿：愿每位来到釜山的旅人都能轻松惬意地带走美好回忆，并怀着“釜山真是个温暖又有人情味的城市”的记忆再次造访。',
-                  ES: 'Stepless es una guía pública 100 % gratuita y sin sesgo comercial. Mi único deseo es que todos los que visiten Busan se lleven recuerdos felices y recuerden a Busan como una ciudad cálida y acogedora a la que siempre quieran volver.',
-                  FR: 'Stepless est un guide citoyen 100 % gratuit et sans parti pris commercial. Mon seul souhait est que chaque visiteur reparte avec de merveilleux souvenirs et garde l’image d’une ville de Busan chaleureuse et accueillante.',
+                  KR: 'Stepless는 유료 회원가입이나 별도의 이용료 없이 누구나 무료로 열람할 수 있는 열린 이동 가이드입니다. 지속적인 현장 동선 점검과 서버 운영을 위해 비침해적인 범위 내에서 최소한의 운영 광고만 게재하며, 부산을 찾는 모든 분들이 “참 정 많고 따뜻했던 부산”이라는 기억으로 다시 찾아주시길 바라는 진심으로 다듬어 가고 있습니다.',
+                  EN: 'Stepless is an open travel guide free for everyone to browse without sign-ups or subscription fees. To sustain ongoing field inspections and server hosting, only minimal non-intrusive ads are operated—with our sole hope being that every visitor remembers Busan as a warm, welcoming city.',
+                  JA: 'Steplessは会員登録や利用料金なしでどなたでも無料で閲覧できるオープンな移動ガイドです。継続的な現地調査とサーバー運営のため、閲覧の妨げにならない最小限の運営広告のみを掲載し、釜山を訪れる皆様が「本当に温かくて優しい街・釜山だった」とまた訪れてくださることを願って制作しています。',
+                  ZH_TW: 'Stepless 是無需註冊會員或支付任何費用、任何人都能免費瀏覽的公開移動指南。為維持長期的實地路線勘查與伺服器營運，僅於不干擾閱讀的範圍內配置最低限度的營運廣告，期盼每位來到釜山的旅人都能帶著溫暖美好的回憶再次造訪。',
+                  ZH_CN: 'Stepless 是无需注册会员或支付任何费用、任何人都能免费浏览的公开出行指南。为维持长期的实地路线勘查与服务器运营，仅在不干扰阅读的范围内配置最低限度的运营广告，期盼每位来到釜山的旅人都能带着温暖美好的回忆再次造访。',
+                  ES: 'Stepless es una guía abierta y gratuita para todos los viajeros, sin registros ni cuotas de suscripción. Para sostener las inspecciones continuas en terreno y el mantenimiento del servidor, solo mostramos publicidad mínima no intrusiva, con el deseo de que todos recuerden a Busán como una ciudad cálida y acogedora.',
+                  FR: 'Stepless est un guide ouvert et gratuit pour tous les voyageurs, sans inscription ni abonnement payant. Afin de financer les vérifications régulières sur le terrain et l’hébergement du serveur, seules des annonces discrètes et minimales sont diffusées, avec le souhait que chacun garde le souvenir d’une ville de Busan chaleureuse et accueillante.',
                 })}
               </p>
             </div>

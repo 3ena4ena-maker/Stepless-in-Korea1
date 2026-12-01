@@ -1543,6 +1543,27 @@ function buildLocalizedStationPage(stationId: string, lang: Language): StaticRou
     FR: `Guide complet des sorties avec ascenseur (${recExits}), escalators et itinéraires sans marche pour poussettes, fauteuils roulants et valises à ${stTitle} (${lineNames}, Métro de Busan).`,
   });
 
+  const lblDir = pickLang(lang, { KR: '방면 및 연계 랜드마크', EN: 'Direction / Landmarks', JA: '方面・周辺ランドマーク', ZH_TW: '方向與周邊地標', ZH_CN: '方向与周边地标', ES: 'Dirección y puntos de referencia', FR: 'Direction et repères' });
+  const lblTip = pickLang(lang, { KR: '무장애 이동 팁', EN: 'Step-Free Tip', JA: '段差なし移動のポイント', ZH_TW: '無障礙移動提示', ZH_CN: '无障碍出行提示', ES: 'Consejo sin escalones', FR: 'Conseil sans marche' });
+  const lblSummary = pickLang(lang, { KR: '무장애 및 엘리베이터 요약', EN: 'Step-Free & Elevator Summary', JA: 'エレベーター＆バリアフリー概要', ZH_TW: '電梯與無障礙重點摘要', ZH_CN: '直梯与无障碍重点摘要', ES: 'Resumen de Ascensores y Accesibilidad', FR: 'Résumé Ascenseurs & Accessibilité' });
+  const lblLines = pickLang(lang, { KR: '운행 노선', EN: 'Subway Lines', JA: '乗り入れ路線', ZH_TW: '途經路線', ZH_CN: '途经线路', ES: 'Líneas de metro', FR: 'Lignes de métro' });
+  const lblRecExits = pickLang(lang, { KR: '추천 엘리베이터/에스컬레이터 출구', EN: 'Recommended Elevator / Escalator Exits', JA: '推奨エレベーター・エスカレーター出口', ZH_TW: '推薦電梯／電扶梯出口', ZH_CN: '推荐直梯／扶梯出口', ES: 'Salidas recomendadas con ascensor / escalera', FR: 'Sorties recommandées avec ascenseur / escalator' });
+  const lblElevLoc = pickLang(lang, { KR: '엘리베이터 위치', EN: 'Elevator Location', JA: 'エレベーター設置場所', ZH_TW: '電梯位置', ZH_CN: '直梯位置', ES: 'Ubicación del ascensor', FR: 'Emplacement de l’ascenseur' });
+  const lblMoveTime = pickLang(lang, { KR: '평균 이동 소요 시간', EN: 'Average Transfer / Exit Time', JA: '平均移動所要時間', ZH_TW: '平均移動時間', ZH_CN: '平均移动时间', ES: 'Tiempo medio de traslado / salida', FR: 'Temps moyen de correspondance / sortie' });
+  const lblTransfer = pickLang(lang, { KR: '무장애 환승 동선', EN: 'Step-Free Transfer Route', JA: '段差なし乗換ルート', ZH_TW: '無障礙轉乘動線', ZH_CN: '无障碍换乘路线', ES: 'Ruta de transbordo sin escalones', FR: 'Itinéraire de correspondance sans marche' });
+  const lblFacilities = pickLang(lang, {
+    KR: `편의 설비: 엘리베이터 ${st.elevatorCount}대 / 에스컬레이터 ${st.escalatorCount}대`,
+    EN: `Facilities: ${st.elevatorCount} Elevators / ${st.escalatorCount} Escalators`,
+    JA: `昇降設備：エレベーター ${st.elevatorCount}基 ／ エスカレーター ${st.escalatorCount}基`,
+    ZH_TW: `升降設施：電梯 ${st.elevatorCount} 座 ／ 電扶梯 ${st.escalatorCount} 座`,
+    ZH_CN: `升降设施：直梯 ${st.elevatorCount} 部 ／ 自动扶梯 ${st.escalatorCount} 部`,
+    ES: `Instalaciones: ${st.elevatorCount} ascensores / ${st.escalatorCount} escaleras mecánicas`,
+    FR: `Équipements : ${st.elevatorCount} ascenseurs / ${st.escalatorCount} escalators`,
+  });
+  const lblNote = pickLang(lang, { KR: '이용 주의사항', EN: 'Traveler Note', JA: 'ご利用時の注意点', ZH_TW: '乘車注意事項', ZH_CN: '乘车注意事项', ES: 'Nota para viajeros', FR: 'Conseil voyageurs' });
+  const lblExitGuide = pickLang(lang, { KR: '출구별 무장애 상세 안내', EN: 'Exit-by-Exit Accessibility Guide', JA: '出口別バリアフリー詳細ガイド', ZH_TW: '各出口無障礙詳細指南', ZH_CN: '各出口无障碍详细指南', ES: 'Guía de accesibilidad salida por salida', FR: 'Guide d’accessibilité sortie par sortie' });
+  const lblAllStations = pickLang(lang, { KR: `부산 주요 ${STATIONS.length}개 지하철역 바로가기`, EN: `All ${STATIONS.length} Busan Subway Stations`, JA: `釜山地下鉄 主要${STATIONS.length}駅一覧`, ZH_TW: `釜山地鐵主要 ${STATIONS.length} 站總覽`, ZH_CN: `釜山地铁主要 ${STATIONS.length} 站总览`, ES: `Las ${STATIONS.length} estaciones principales del metro de Busán`, FR: `Les ${STATIONS.length} principales stations du métro de Busan` });
+
   const exitsHtml = st.exits.map(ex => {
     const exNum = formatExitNumberI18n(ex.number, lang);
     const dir = translateExitDirectionI18n(ex, lang);
@@ -1550,8 +1571,8 @@ function buildLocalizedStationPage(stationId: string, lang: Language): StaticRou
     return `
             <article style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 12px; padding: 16px; margin-bottom: 12px;">
               <h3 style="font-size: 16px; font-weight: 800; color: #11161B; margin: 0 0 6px 0;">${escapeHtml(stTitle)} — ${escapeHtml(exNum)}</h3>
-              <p style="font-size: 14px; color: #334155; margin: 0 0 6px 0;"><strong>Direction / Landmarks:</strong> ${escapeHtml(dir)}</p>
-              <p style="font-size: 13.5px; color: #475569; margin: 0;"><strong>Step-Free Tip:</strong> ${escapeHtml(tip)}</p>
+              <p style="font-size: 14px; color: #334155; margin: 0 0 6px 0;"><strong>${escapeHtml(lblDir)}:</strong> ${escapeHtml(dir)}</p>
+              <p style="font-size: 13.5px; color: #475569; margin: 0;"><strong>${escapeHtml(lblTip)}:</strong> ${escapeHtml(tip)}</p>
             </article>`;
   }).join('\n');
 
@@ -1563,23 +1584,23 @@ function buildLocalizedStationPage(stationId: string, lang: Language): StaticRou
 
   const bodyHtml = `
           <section style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-            <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">${escapeHtml(stTitle)} (${escapeHtml(lineNames)}) — Step-Free &amp; Elevator Summary</h2>
+            <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">${escapeHtml(stTitle)} (${escapeHtml(lineNames)}) — ${escapeHtml(lblSummary)}</h2>
             <ul style="font-size: 14px; color: #334155; padding-left: 20px; margin-bottom: 0;">
-              <li><strong>Subway Lines:</strong> ${escapeHtml(lineNames)}</li>
-              <li><strong>Recommended Elevator / Escalator Exits:</strong> ${escapeHtml(recExits)}</li>
-              <li><strong>Elevator Location:</strong> ${escapeHtml(elevDesc)}</li>
-              <li><strong>Average Transfer / Exit Time:</strong> ${escapeHtml(moveTime)}</li>
-              <li><strong>Step-Free Transfer Route:</strong> ${escapeHtml(transferDesc)}</li>
-              <li><strong>Facilities:</strong> ${st.elevatorCount} Elevators / ${st.escalatorCount} Escalators</li>
-              <li><strong>Traveler Note:</strong> ${escapeHtml(precautions)}</li>
+              <li><strong>${escapeHtml(lblLines)}:</strong> ${escapeHtml(lineNames)}</li>
+              <li><strong>${escapeHtml(lblRecExits)}:</strong> ${escapeHtml(trEn(recExits, lang))}</li>
+              <li><strong>${escapeHtml(lblElevLoc)}:</strong> ${escapeHtml(trEn(elevDesc, lang))}</li>
+              <li><strong>${escapeHtml(lblMoveTime)}:</strong> ${escapeHtml(trEn(moveTime, lang))}</li>
+              <li><strong>${escapeHtml(lblTransfer)}:</strong> ${escapeHtml(trEn(transferDesc, lang))}</li>
+              <li>${escapeHtml(lblFacilities)}</li>
+              <li><strong>${escapeHtml(lblNote)}:</strong> ${escapeHtml(trEn(precautions, lang))}</li>
             </ul>
           </section>
           <section style="margin-bottom: 24px;">
-            <h2 style="font-size: 20px; font-weight: 800; color: #11161B; margin-bottom: 14px;">${escapeHtml(stTitle)} Exit-by-Exit Accessibility Guide</h2>
+            <h2 style="font-size: 20px; font-weight: 800; color: #11161B; margin-bottom: 14px;">${escapeHtml(stTitle)} — ${escapeHtml(lblExitGuide)}</h2>
             ${exitsHtml}
           </section>
           <section style="background: #F4F6F0; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-            <h2 style="font-size: 18px; font-weight: 800; margin-top: 0; color: #11161B;">All 22 Busan Subway Stations</h2>
+            <h2 style="font-size: 18px; font-weight: 800; margin-top: 0; color: #11161B;">${escapeHtml(lblAllStations)}</h2>
             <div>${otherStationsHtml}</div>
           </section>`;
 
@@ -1923,6 +1944,7 @@ function buildLocalizedCoursePage(course: ItineraryCourse, cleanRoutePath: strin
         FR: `[Itinéraire Recommandé à Busan] ${courseTitle} : ${courseSub} — ${courseTip}`,
       });
 
+  const lblCourseTip = pickLang(lang, { KR: '이동 팁', EN: 'Tip', JA: 'ポイント', ZH_TW: '旅遊提示', ZH_CN: '出行提示', ES: 'Consejo', FR: 'Conseil' });
   const stepsHtml = course.steps.length > 0
     ? course.steps.map((step, idx) => {
         const sTitle = trEn(step.titleEn, lang);
@@ -1935,7 +1957,7 @@ function buildLocalizedCoursePage(course: ItineraryCourse, cleanRoutePath: strin
               <h3 style="font-size: 18px; font-weight: 800; color: #11161B; margin: 0 0 6px 0;">${idx + 1}. ${escapeHtml(sTitle)}</h3>
               ${sStation || sAddr ? `<p style="font-size: 13px; color: #5B7332; font-weight: 700; margin: 0 0 8px 0;">${escapeHtml(sStation)} ${sAddr ? `· ${escapeHtml(sAddr)}` : ''}</p>` : ''}
               <p style="font-size: 14px; color: #334155; margin: 0 0 8px 0;">${escapeHtml(sDesc)}</p>
-              ${sTip ? `<p style="font-size: 13px; color: #1E293B; background: #F4F6F0; padding: 10px 12px; border-radius: 8px; margin: 0;"><strong>Tip:</strong> ${escapeHtml(sTip)}</p>` : ''}
+              ${sTip ? `<p style="font-size: 13px; color: #1E293B; background: #F4F6F0; padding: 10px 12px; border-radius: 8px; margin: 0;"><strong>${escapeHtml(lblCourseTip)}:</strong> ${escapeHtml(sTip)}</p>` : ''}
             </article>`;
       }).join('\n')
     : STATIONS.map((st, idx) => {
@@ -2011,6 +2033,14 @@ function buildLocalizedBarrierFreePage(cleanRoutePath: string, lang: Language): 
         FR: 'Guide vérifié par l’Organisation du Tourisme de Corée (TourAPI) de 22 sites sans barrières à Busan : rampes, ascenseurs, toilettes accessibles et location de fauteuils roulants.',
       });
 
+  const bfSubwayLbl = pickLang(lang, { KR: '연계 지하철역', EN: 'Subway', JA: '最寄り駅', ZH_TW: '鄰近地鐵站', ZH_CN: '邻近地铁站', ES: 'Metro', FR: 'Métro' });
+  const bfRouteLbl = pickLang(lang, { KR: '무장애 동선', EN: 'Step-Free Route', JA: '段差なしルート', ZH_TW: '無障礙動線', ZH_CN: '无障碍路线', ES: 'Ruta sin escalones', FR: 'Parcours sans marche' });
+  const bfElevLbl = pickLang(lang, { KR: '엘리베이터', EN: 'Elevator', JA: 'エレベーター', ZH_TW: '無障礙電梯', ZH_CN: '无障碍直梯', ES: 'Ascensor', FR: 'Ascenseur' });
+  const bfRestroomLbl = pickLang(lang, { KR: '장애인 화장실', EN: 'Accessible Restroom', JA: '多目的トイレ', ZH_TW: '無障礙廁所', ZH_CN: '无障碍卫生间', ES: 'Baño accesible', FR: 'Toilettes accessibles' });
+  const bfLoanLbl = pickLang(lang, { KR: '휠체어·유모차 대여', EN: 'Wheelchair / Stroller', JA: '車椅子・ベビーカー', ZH_TW: '輪椅／嬰兒車', ZH_CN: '轮椅／婴儿车', ES: 'Silla de ruedas / Cochecito', FR: 'Fauteuil roulant / Poussette' });
+  const bfParkingLbl = pickLang(lang, { KR: '장애인 주차구역', EN: 'Accessible Parking', JA: '思いやり駐車場', ZH_TW: '無障礙停車位', ZH_CN: '无障碍停车位', ES: 'Estacionamiento accesible', FR: 'Stationnement PMR' });
+  const bfTipLbl = pickLang(lang, { KR: '이동 팁', EN: 'Transit Tip', JA: 'アクセスポイント', ZH_TW: '交通提示', ZH_CN: '交通提示', ES: 'Consejo de acceso', FR: 'Conseil d’accès' });
+
   const spotsHtml = BUSAN_TOUR_API_SPOTS.map((spot, i) => {
     const sTitle = trEn(spot.titleEn, lang);
     const sDistrict = trEn(spot.districtEn, lang);
@@ -2018,7 +2048,7 @@ function buildLocalizedBarrierFreePage(cleanRoutePath: string, lang: Language): 
     const sOverview = trEn(spot.overviewEn, lang);
     const sStationHref = buildLocalizedPath(`/station/${spot.nearestStationId}`, lang);
     const sStationName = trEn(spot.nearestStationNameEn, lang);
-    const sExit = trEn(spot.recommendedElevatorExitEn, lang);
+    const sExit = formatExitNumberI18n(spot.recommendedElevatorExit, lang);
     const rDesc = trEn(spot.barrierFree.route.descEn, lang);
     const eDesc = trEn(spot.barrierFree.elevator.descEn, lang);
     const tDesc = trEn(spot.barrierFree.toilet.descEn, lang);
@@ -2033,16 +2063,16 @@ function buildLocalizedBarrierFreePage(cleanRoutePath: string, lang: Language): 
                 ${i + 1}. ${escapeHtml(sTitle)} — ${escapeHtml(sDistrict)}
               </h3>
               <p style="font-size: 13px; color: #5B7332; font-weight: 700; margin: 0 0 8px 0;">
-                ${escapeHtml(sAddr)} · Subway: <a href="${escapeHtml(sStationHref)}">${escapeHtml(sStationName)}</a> (${escapeHtml(sExit)})
+                ${escapeHtml(sAddr)} · ${escapeHtml(bfSubwayLbl)}: <a href="${escapeHtml(sStationHref)}">${escapeHtml(sStationName)}</a>${sExit ? ` (${escapeHtml(sExit)})` : ''}
               </p>
               <p style="font-size: 14px; color: #334155; margin: 0 0 10px 0;">${escapeHtml(sOverview)}</p>
               <ul style="font-size: 13px; color: #1E293B; background: #F4F6F0; padding: 12px 16px 12px 32px; border-radius: 8px; margin: 0;">
-                <li><strong>Step-Free Route:</strong> ${escapeHtml(rDesc)}</li>
-                <li><strong>Elevator:</strong> ${escapeHtml(eDesc)}</li>
-                <li><strong>Accessible Restroom:</strong> ${escapeHtml(tDesc)}</li>
-                <li><strong>Wheelchair / Stroller:</strong> ${escapeHtml(wDesc)} / ${escapeHtml(stDesc)}</li>
-                <li><strong>Accessible Parking:</strong> ${escapeHtml(pDesc)}</li>
-                <li><strong>Transit Tip:</strong> ${escapeHtml(tipDesc)}</li>
+                <li><strong>${escapeHtml(bfRouteLbl)}:</strong> ${escapeHtml(rDesc)}</li>
+                <li><strong>${escapeHtml(bfElevLbl)}:</strong> ${escapeHtml(eDesc)}</li>
+                <li><strong>${escapeHtml(bfRestroomLbl)}:</strong> ${escapeHtml(tDesc)}</li>
+                <li><strong>${escapeHtml(bfLoanLbl)}:</strong> ${escapeHtml(wDesc)} / ${escapeHtml(stDesc)}</li>
+                <li><strong>${escapeHtml(bfParkingLbl)}:</strong> ${escapeHtml(pDesc)}</li>
+                <li><strong>${escapeHtml(bfTipLbl)}:</strong> ${escapeHtml(tipDesc)}</li>
               </ul>
             </article>`;
   }).join('\n');
@@ -2056,7 +2086,7 @@ function buildLocalizedBarrierFreePage(cleanRoutePath: string, lang: Language): 
     lead: description,
     bodyHtml: `
           <section style="margin-bottom: 24px;">
-            <h2 style="font-size: 20px; font-weight: 800; color: #11161B; margin-bottom: 14px;">${escapeHtml(h1)} (${BUSAN_TOUR_API_SPOTS.length} Verified Spots)</h2>
+            <h2 style="font-size: 20px; font-weight: 800; color: #11161B; margin-bottom: 14px;">${escapeHtml(h1)}</h2>
             ${spotsHtml}
           </section>`,
   };
@@ -2944,8 +2974,10 @@ function generateRouteHtml(
   const isAliasRoute = isSearchAlias || isBarrierFreeCourseAlias;
   const isNoAdUtilityOrPolicyRoute =
     isAliasRoute ||
+    cleanRoutePath === '/search' ||
     cleanRoutePath === '/my-route' ||
     cleanRoutePath === '/tips' ||
+    cleanRoutePath === '/about' ||
     cleanRoutePath === '/about/privacy' ||
     cleanRoutePath === '/about/terms' ||
     cleanRoutePath === '/about/contact' ||
@@ -3110,13 +3142,8 @@ function generateRouteHtml(
 
   const aeoHubHtml = buildAeoAnswerHubHtml(page, lang, cleanRoutePath);
 
-  // 5. Replace <div id="root">...</div> inner content with route-specific visible semantic HTML (NO hidden/duplicate <details> archive)
+  // 5. Replace <div id="root">...</div> inner content with route-specific visible semantic HTML (no 100vh curtain, no duplicate archive)
   const rootReplacement = `<div id="root">
-      <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px 16px; background-color: #FBFBF9; color: #11161B;">
-        <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #5B7332; background: #F3F7EC; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;">STEPLESS IN BUSAN</div>
-        <div style="font-size: 24px; font-weight: 900; line-height: 1.35; margin: 0 0 10px 0; color: #11161B; max-width: 680px;">${escapeHtml(page.h1)}</div>
-        <p style="font-size: 14px; color: #64748B; margin: 0; max-width: 560px;">${escapeHtml(page.lead)}</p>
-      </div>
       <div class="prerender-seo-shell" style="max-width: 1120px; margin: 0 auto; padding: 24px 16px; line-height: 1.65;">
         ${buildCommonHeader(page.h1, page.lead, page.h1, cleanRoutePath, lang)}
         <main>
@@ -3213,25 +3240,10 @@ function main() {
         continue;
       }
 
-      // 1. Write dist/<relPath>/index.html
+      // Write canonical dist/<relPath>/index.html only (avoid duplicate .html sibling files)
       const outDir = path.join(distDir, relPath);
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.join(outDir, 'index.html'), outHtml, 'utf-8');
-
-      // 2. Also write dist/<relPath>.html
-      const flatFilePath = path.join(distDir, `${relPath}.html`);
-      fs.mkdirSync(path.dirname(flatFilePath), { recursive: true });
-      fs.writeFileSync(flatFilePath, outHtml, 'utf-8');
-
-      if (lang === 'KR') {
-        if (cleanRoutePath === '/about') {
-          fs.writeFileSync(path.join(distDir, 'about.html'), outHtml, 'utf-8');
-        } else if (cleanRoutePath === '/about/privacy') {
-          fs.writeFileSync(path.join(distDir, 'privacy.html'), outHtml, 'utf-8');
-        } else if (cleanRoutePath === '/about/terms') {
-          fs.writeFileSync(path.join(distDir, 'terms.html'), outHtml, 'utf-8');
-        }
-      }
 
       generatedCount++;
     }

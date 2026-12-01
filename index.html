@@ -1,10 +1,17 @@
 <!doctype html>
 <html lang="ko">
   <head>
-    <!-- Auto redirect from pages.dev to custom domain stepless.kr -->
+    <!-- Auto redirect from mirror domains (pages.dev, github.io) to canonical domain stepless.kr -->
     <script>
-      if (window.location.hostname === 'steplessinkorea.pages.dev') {
-        window.location.replace('https://stepless.kr' + window.location.pathname + window.location.search + window.location.hash);
+      if (
+        window.location.hostname &&
+        window.location.hostname !== 'stepless.kr' &&
+        window.location.hostname !== 'www.stepless.kr' &&
+        window.location.hostname !== 'localhost' &&
+        window.location.hostname !== '127.0.0.1'
+      ) {
+        var cleanPath = window.location.pathname.replace(/^\/Stepless-in-Korea1(?=\/|$)/i, '') || '/';
+        window.location.replace('https://stepless.kr' + cleanPath + window.location.search + window.location.hash);
       }
     </script>
 
@@ -51,8 +58,7 @@
         }
       };
     </script>
-    <!-- Google Maps Platform JavaScript API (hl=en and libraries=places parameter configured for English output and auto-search) -->
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDEKgT4EZLHN5agdtkadl7q8NHaeO_g4DE&hl=en&language=en&libraries=places&loading=async"></script>
+    <link rel="preconnect" href="https://maps.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin />
     <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" />
@@ -74,7 +80,6 @@
     </script>
     <!-- Google AdSense Official Script -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1023768343506419" crossorigin="anonymous"></script>
-    <link rel="modulepreload" href="/src/main.tsx" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="canonical" href="https://stepless.kr/" />
@@ -360,11 +365,6 @@
   <body style="margin: 0; background-color: #FBFBF9; color: #11161B; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
     <!-- React Root Mount Target with Pre-rendered Publisher Content for Search Engines & AdSense Crawlers -->
     <div id="root">
-      <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px 16px; background-color: #FBFBF9; color: #11161B;">
-        <div style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #5B7332; background: #F3F7EC; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;">STEPLESS IN BUSAN</div>
-        <div style="font-size: 28px; font-weight: 900; line-height: 1.35; margin: 0 0 10px 0; color: #11161B;">계단 없는 부산여행<br />로컬 가이드 <span style="color: #8EA85E;">스탭리스</span>와 함께</div>
-        <p style="font-size: 15px; color: #64748B; margin: 0;">부산의 진짜 매력을 한눈에 느껴보세요!</p>
-      </div>
       <div class="prerender-seo-shell" style="max-width: 1120px; margin: 0 auto; padding: 24px 16px; line-height: 1.65;">
         <header style="border-bottom: 1px solid #E5E2DC; padding-bottom: 16px; margin-bottom: 24px;">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
