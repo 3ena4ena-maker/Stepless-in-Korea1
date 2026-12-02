@@ -1,6 +1,7 @@
 import { Language } from '../i18n/dictionary';
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Navigation } from 'lucide-react';
+import { loadGoogleMapsApi, subscribeGoogleMapsAuthFailure, isGoogleMapsReady } from '../utils/googleMapsHelper';
 
 interface PlaceLocationMapProps {
   latitude: number;
@@ -35,6 +36,20 @@ export default function PlaceLocationMap({
 
   const [useLeaflet, setUseLeaflet] = useState<boolean>(false);
   const [mapLoaded, setMapLoaded] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (language === 'KR') {
+      if (!(window as any).NAVER_MAPS_AUTH_FAILED) {
+        setUseLeaflet(false);
+      }
+    } else {
+      if (!(window as any).GOOGLE_MAPS_AUTH_FAILED) {
+        setUseLeaflet(false);
+      } else {
+        setUseLeaflet(true);
+      }
+    }
+  }, [language]);
 
   // Helper to check if Google Maps origin is authorized
   const isGoogleOriginAuthorized = () => {
@@ -184,21 +199,26 @@ export default function PlaceLocationMap({
     };
   }, [language, latitude, longitude, placeName, useLeaflet]);
 
-  // 2. 영어 모드: Google Maps 로드 및 초기화
+  // 2. 외국어 모드: Google Maps 로드 및 초기화
   useEffect(() => {
     if (language === 'KR' || useLeaflet) return;
 
     let isMounted = true;
-    const defaultKey = 'AIzaSyDEKgT4EZLHN5agdtkadl7q8NHaeO_g4DE';
-    const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || defaultKey).trim();
 
-    if (!apiKey || (window as any).GOOGLE_MAPS_AUTH_FAILED || !isGoogleOriginAuthorized()) {
+    if ((window as any).GOOGLE_MAPS_AUTH_FAILED || !isGoogleOriginAuthorized()) {
       setUseLeaflet(true);
       return;
     }
 
+    const unsubscribeAuth = subscribeGoogleMapsAuthFailure(() => {
+      if (isMounted) {
+        cleanupMaps();
+        setUseLeaflet(true);
+      }
+    });
+
     const initGoogleMap = () => {
-      if (!isMounted || !mapContainerRef.current || !window.google?.maps) return;
+      if (!isMounted || !mapContainerRef.current || !isGoogleMapsReady()) return;
 
       cleanupMaps();
 
@@ -223,49 +243,26 @@ export default function PlaceLocationMap({
       setMapLoaded(true);
     };
 
-    if (window.google?.maps) {
+    if (isGoogleMapsReady()) {
       initGoogleMap();
       return () => {
         isMounted = false;
+        unsubscribeAuth();
       };
     }
 
-    const scriptId = 'google-maps-script';
-    let script = (document.getElementById(scriptId) ||
-      document.querySelector('script[src*="maps.googleapis.com/maps/api/js"]')) as HTMLScriptElement | null;
-    if (!script) {
-      script = document.createElement('script');
-      script.id = scriptId;
-      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&hl=en&language=en&libraries=places`;
-      script.async = true;
-      script.onload = () => {
-        setTimeout(() => {
-          if (window.google?.maps && !(window as any).GOOGLE_MAPS_AUTH_FAILED) {
-            initGoogleMap();
-          } else {
-            setUseLeaflet(true);
-          }
-        }, 200);
-      };
-      script.onerror = () => {
+    loadGoogleMapsApi(language).then((loaded) => {
+      if (!isMounted) return;
+      if (loaded && isGoogleMapsReady()) {
+        initGoogleMap();
+      } else {
         setUseLeaflet(true);
-      };
-      document.head.appendChild(script);
-    } else {
-      const interval = setInterval(() => {
-        if (window.google?.maps) {
-          clearInterval(interval);
-          initGoogleMap();
-        }
-      }, 100);
-      return () => {
-        clearInterval(interval);
-        isMounted = false;
-      };
-    }
+      }
+    });
 
     return () => {
       isMounted = false;
+      unsubscribeAuth();
     };
   }, [language, latitude, longitude, placeName, useLeaflet]);
 
@@ -365,7 +362,7 @@ export default function PlaceLocationMap({
   return (
     <div className="space-y-1.5">
       <div className="relative w-full h-52 sm:h-64 rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-        <div ref={mapContainerRef} className="w-full h-full" />
+        <div ref={mapContainerRef} className="w-full h-full" translate="no" data-no-localize="true" />
 
         {/* 외부 지도 바로가기 버튼 */}
         <div className="absolute bottom-2.5 right-2.5 z-10">

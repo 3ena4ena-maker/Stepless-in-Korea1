@@ -29,12 +29,20 @@
 
             if (
               str.includes('RefererNotAllowedMapError') ||
-              str.includes('Google Maps JavaScript API error') ||
-              str.includes('maps.googleapis.com')
+              str.includes('InvalidKeyMapError') ||
+              str.includes('ApiNotActivatedMapError') ||
+              str.includes('BillingNotEnabledMapError') ||
+              str.includes('ExpiredKeyMapError') ||
+              str.includes('OverQuotaMapError')
             ) {
               window.GOOGLE_MAPS_AUTH_FAILED = true;
               if (typeof window.onGoogleMapsAuthFailed === 'function') {
                 window.onGoogleMapsAuthFailed();
+              }
+              if (Array.isArray(window.__googleMapsAuthListeners)) {
+                window.__googleMapsAuthListeners.forEach(function(fn) {
+                  try { fn(); } catch (err) {}
+                });
               }
               return; // Suppress from console so automated runners don't flag as unhandled fatal error
             }
@@ -55,6 +63,11 @@
         window.GOOGLE_MAPS_AUTH_FAILED = true;
         if (typeof window.onGoogleMapsAuthFailed === 'function') {
           window.onGoogleMapsAuthFailed();
+        }
+        if (Array.isArray(window.__googleMapsAuthListeners)) {
+          window.__googleMapsAuthListeners.forEach(function(fn) {
+            try { fn(); } catch (err) {}
+          });
         }
       };
     </script>

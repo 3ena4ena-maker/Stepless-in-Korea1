@@ -616,7 +616,7 @@ const BUSAN_EVENTS_DATA: BusanEvent[] = [
     categoryKo: '겨울 빛축제',
     categoryEn: 'Winter Light Festival',
     startDate: '2026-11-28',
-    endDate: '2027-01-31',
+    endDate: '2027-01-10',
     stationId: 'haeundae',
     exitNumber: '3번 출구',
     stationKo: '해운대역 (2호선)',
@@ -637,13 +637,13 @@ const BUSAN_EVENTS_DATA: BusanEvent[] = [
   // --- 12월 ---
   {
     id: 'gwangbok-tree-festival-2026',
-    titleKo: '부산 크리스마스트리문화축제',
-    titleEn: 'Busan Christmas Tree Cultural Festival',
+    titleKo: '광복로 겨울빛 트리축제',
+    titleEn: 'Gwangbok-ro Winter Light Tree Festival',
     category: 'festival',
     categoryKo: '거리 빛축제',
     categoryEn: 'Street Festival',
-    startDate: '2026-12-05',
-    endDate: '2027-01-10',
+    startDate: '2026-12-04',
+    endDate: '2027-01-31',
     stationId: 'jagalchi',
     exitNumber: '7번 출구',
     stationKo: '남포역 / 자갈치역 (1호선)',
@@ -861,8 +861,15 @@ export default function BusanEventsCalendarView({ language, onSelectStation }: B
           const data = await res.json();
           if (Array.isArray(data.events) && data.events.length > 0 && isMounted) {
             const map = new Map<string, BusanEvent>();
+            const curatedTitles = new Set(
+              BUSAN_EVENTS_DATA.map(ev => ev.titleKo.replace(/^제\d+회\s*/, '').replace(/\s+/g, ''))
+            );
             BUSAN_EVENTS_DATA.forEach(e => map.set(e.id, e));
             data.events.forEach((e: BusanEvent) => {
+              const normTitle = (e.titleKo || '').replace(/^제\d+회\s*/, '').replace(/\s+/g, '');
+              if (normTitle && curatedTitles.has(normTitle) && !map.has(e.id)) {
+                return;
+              }
               // Ensure color classes use green palette family
               const adaptedEvent: BusanEvent = {
                 ...e,

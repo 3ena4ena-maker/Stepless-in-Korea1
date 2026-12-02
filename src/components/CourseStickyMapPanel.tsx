@@ -3,6 +3,7 @@ import { Compass, MapPin, RotateCcw, ExternalLink } from 'lucide-react';
 import { Language } from '../i18n/dictionary';
 import { ItineraryCourse } from '../data/itineraries';
 import { resolvePlaceLocationInfo } from '../services/myRouteService';
+import { loadGoogleMapsApi, subscribeGoogleMapsAuthFailure, isGoogleMapsReady } from '../utils/googleMapsHelper';
 
 interface CourseStickyMapPanelProps {
   course: ItineraryCourse;
@@ -130,6 +131,14 @@ export const CourseStickyMapPanel: React.FC<CourseStickyMapPanelProps> = ({
       setProvider(window.GOOGLE_MAPS_AUTH_FAILED || googleAuthFailed ? 'LEAFLET' : 'GOOGLE');
     }
   }, [language, naverAuthFailed, googleAuthFailed]);
+
+  useEffect(() => {
+    return subscribeGoogleMapsAuthFailure(() => {
+      cleanupAllMaps();
+      setGoogleAuthFailed(true);
+      setProvider('LEAFLET');
+    });
+  }, []);
 
   const naverMapRef = useRef<any>(null);
   const naverMarkersRef = useRef<any[]>([]);
@@ -545,11 +554,18 @@ export const CourseStickyMapPanel: React.FC<CourseStickyMapPanelProps> = ({
         };
       }
     } else if (provider === 'GOOGLE') {
-      if (window.google?.maps) {
+      if (isGoogleMapsReady()) {
         renderGoogleMap();
       } else {
-        setGoogleAuthFailed(true);
-        setProvider('LEAFLET');
+        loadGoogleMapsApi(language).then((loaded) => {
+          if (!isMounted) return;
+          if (loaded && isGoogleMapsReady()) {
+            renderGoogleMap();
+          } else {
+            setGoogleAuthFailed(true);
+            setProvider('LEAFLET');
+          }
+        });
       }
     } else {
       // LEAFLET
@@ -664,6 +680,8 @@ export const CourseStickyMapPanel: React.FC<CourseStickyMapPanelProps> = ({
       <div className="relative rounded-xl overflow-hidden border border-black/[0.06] bg-slate-100">
         <div
           ref={mapContainerRef}
+          translate="no"
+          data-no-localize="true"
           className="w-full h-[280px] sm:h-[340px] lg:h-[400px] route-map-canvas"
         />
       </div>

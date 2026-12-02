@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Station, ExitInfo, translateExitNumber, getTranslatedStationName } from '../types';
 import { Language, pickLang } from '../i18n/dictionary';
 import { getStationCrosswalkPoints } from '../utils/crosswalkData';
-import { createGoogleMapExitMarker, createGoogleMapCrosswalkMarker, getLocalizedCrosswalkTitle } from '../utils/googleMapsHelper';
+import { createGoogleMapExitMarker, createGoogleMapCrosswalkMarker, getLocalizedCrosswalkTitle, loadGoogleMapsApi, subscribeGoogleMapsAuthFailure, isGoogleMapsReady } from '../utils/googleMapsHelper';
 
 export function CrosswalkIcon({ size = 18, className = '' }: { size?: number; className?: string }) {
   return (
@@ -104,9 +104,11 @@ export default function SubwayStationMap({ station, language, focusedExitCoords,
       } else if (!isOriginAuthorizedForGoogleMaps()) {
         console.warn('[Stepless Map] Current origin is not an authorized Google Maps domain. Using Leaflet fallback.');
         setUseLeaflet(true);
+      } else if (!googleMapsFailed) {
+        setUseLeaflet(false);
       }
     }
-  }, [language, naverAuthFailed]);
+  }, [language, naverAuthFailed, googleMapsFailed]);
 
   // Coordinate inspector & Admin mode detection (props, localStorage, sessionStorage, or window global)
   const [sessionAdmin, setSessionAdmin] = useState<boolean>(() => {
@@ -501,8 +503,9 @@ export default function SubwayStationMap({ station, language, focusedExitCoords,
     }
   };
 
-  // 1. Asynchronously Load Naver Maps API script
+  // 1. Asynchronously Load Naver Maps API script (KR mode only)
   useEffect(() => {
+    if (language !== 'KR') return;
     // Read client ID from state, or env with extensive fallbacks (defaulting to user-registered jig5o1hthp)
     const env = (import.meta as any).env || {};
     let clientId = naverClientId;
@@ -545,7 +548,7 @@ export default function SubwayStationMap({ station, language, focusedExitCoords,
     }
 
     const scriptId = 'naver-maps-script';
-    let existingScript = (document.getElementById(scriptId) || document.querySelector('script[src*="maps.googleapis.com/maps/api/js"]')) as HTMLScriptElement;
+    let existingScript = document.getElementById(scriptId) as HTMLScriptElement;
 
     if (existingScript) {
       existingScript.remove();
@@ -578,7 +581,7 @@ export default function SubwayStationMap({ station, language, focusedExitCoords,
     return () => {
       window.navermaps_auth_error = undefined;
     };
-  }, [naverClientId]);
+  }, [naverClientId, language]);
 
   // 1-B. Asynchronously Load Google Maps API script when language !== 'KR'
   useEffect(() => {
@@ -586,127 +589,54 @@ export default function SubwayStationMap({ station, language, focusedExitCoords,
       return;
     }
 
-    // Check if Google Maps is already loaded and functioning
-    if (window.google && window.google.maps) {
-      setGoogleMapsLoaded(true);
-      setGoogleMapsFailed(false);
-      return;
-    }
-
-    const defaultKey = 'AIzaSyDEKgT4EZLHN5agdtkadl7q8NHaeO_g4DE';
-    const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || defaultKey).trim();
-
-    // 1. Check prerequisites before attempting Google Maps script loading
-    if (!apiKey) {
-      console.warn('[Stepless Map] Google Maps API key missing (import.meta.env.VITE_GOOGLE_MAPS_API_KEY is empty). Falling back to Leaflet.');
-      destroyGoogleMap();
-      setGoogleMapsFailed(true);
-      setUseLeaflet(true);
-      return;
-    }
-
-    if ((window as any).GOOGLE_MAPS_AUTH_FAILED) {
-      console.warn('[Stepless Map] Google Maps authentication previously failed on this session. Using Leaflet fallback.');
-      destroyGoogleMap();
-      setGoogleMapsFailed(true);
-      setUseLeaflet(true);
-      return;
-    }
-
-    if (!isOriginAuthorizedForGoogleMaps()) {
-      console.warn('[Stepless Map] Current origin is unauthorized for Google Maps. Falling back to Leaflet.');
-      destroyGoogleMap();
-      setGoogleMapsFailed(true);
-      setUseLeaflet(true);
-      return;
-    }
-
-    if (googleMapsFailed) {
-      destroyGoogleMap();
-      setUseLeaflet(true);
-      return;
-    }
+    let isMounted = true;
 
     const handleAuthFailure = (reason?: string) => {
       console.warn(`[Stepless Map] Google Maps authentication failure (${reason || 'unspecified'}). Falling back to Leaflet.`);
       (window as any).GOOGLE_MAPS_AUTH_FAILED = true;
       destroyGoogleMap();
-      const existingScript = document.getElementById('google-maps-script');
-      if (existingScript && existingScript.parentNode) {
-        existingScript.parentNode.removeChild(existingScript);
-      }
       setGoogleMapsFailed(true);
       setUseLeaflet(true);
     };
 
-    // 4 & 2. Handle gm_authFailure callback (invalid key or auth issue)
-    window.gm_authFailure = () => handleAuthFailure('gm_authFailure');
-    (window as any).onGoogleMapsAuthFailed = () => handleAuthFailure('onGoogleMapsAuthFailed');
-
-    // 3. Handle RefererNotAllowedMapError or other maps error events
-    const handleErrorEvent = (event: ErrorEvent) => {
-      if (
-        event &&
-        (event.message?.includes?.('Google Maps') ||
-          event.message?.includes?.('RefererNotAllowed') ||
-          event.filename?.includes?.('maps.googleapis.com'))
-      ) {
-        try {
-          event.preventDefault();
-          event.stopImmediatePropagation?.();
-        } catch (e) {}
-        handleAuthFailure('RefererNotAllowed or script error event');
+    const unsubscribeAuth = subscribeGoogleMapsAuthFailure(() => {
+      if (isMounted) {
+        handleAuthFailure('authFailureSubscription');
       }
-    };
-    window.addEventListener('error', handleErrorEvent);
+    });
 
-    const scriptId = 'google-maps-script';
-    let existingScript = document.getElementById(scriptId) as HTMLScriptElement;
-    if (existingScript) {
-      console.info('[Stepless Map] Reusing existing Google Maps script tag...');
-      const interval = setInterval(() => {
-        if ((window as any).GOOGLE_MAPS_AUTH_FAILED) {
-          handleAuthFailure('existing script auth failed');
-          clearInterval(interval);
-        } else if (window.google && window.google.maps && typeof window.google.maps.Map === 'function') {
-          console.info('[Stepless Map] Google Maps script loaded successfully.');
-          setGoogleMapsLoaded(true);
-          setGoogleMapsFailed(false);
-          clearInterval(interval);
-        }
-      }, 100);
+    if (isGoogleMapsReady()) {
+      setGoogleMapsLoaded(true);
+      setGoogleMapsFailed(false);
       return () => {
-        clearInterval(interval);
-        window.removeEventListener('error', handleErrorEvent);
+        isMounted = false;
+        unsubscribeAuth();
       };
     }
 
-    // 5. Script creation and load failure (onerror)
-    console.info('[Stepless Map] Google Maps script loading initiated for EN mode.');
-    const script = document.createElement('script');
-    script.id = scriptId;
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&hl=en&language=en&libraries=places`;
-    script.async = true;
-    script.onload = () => {
-      setTimeout(() => {
-        if (window.google && window.google.maps && !(window as any).GOOGLE_MAPS_AUTH_FAILED) {
-          console.info('[Stepless Map] Google Maps script loaded and initialized successfully.');
-          setGoogleMapsLoaded(true);
-          setGoogleMapsFailed(false);
-        } else {
-          handleAuthFailure('loaded but window.google.maps missing or auth failed');
-        }
-      }, 300);
-    };
-    script.onerror = () => {
-      // Script failed to load (network error, blocked, 404)
-      console.warn('[Stepless Map] Google Maps script load error (network error or blocked). Falling back to Leaflet.');
-      handleAuthFailure('script.onerror');
-    };
-    document.head.appendChild(script);
+    if ((window as any).GOOGLE_MAPS_AUTH_FAILED || !isOriginAuthorizedForGoogleMaps() || googleMapsFailed) {
+      destroyGoogleMap();
+      setGoogleMapsFailed(true);
+      setUseLeaflet(true);
+      return () => {
+        isMounted = false;
+        unsubscribeAuth();
+      };
+    }
+
+    loadGoogleMapsApi(language).then((loaded) => {
+      if (!isMounted) return;
+      if (loaded && isGoogleMapsReady()) {
+        setGoogleMapsLoaded(true);
+        setGoogleMapsFailed(false);
+      } else {
+        handleAuthFailure('loadGoogleMapsApi failed');
+      }
+    });
 
     return () => {
-      window.removeEventListener('error', handleErrorEvent);
+      isMounted = false;
+      unsubscribeAuth();
     };
   }, [language, useLeaflet, googleMapsFailed]);
 
@@ -1909,7 +1839,7 @@ export default function SubwayStationMap({ station, language, focusedExitCoords,
         ) : null}
 
         {/* Permanent Map Container DOM Node */}
-        <div className="w-full h-full" ref={mapElement} id="subway-map-container" />
+        <div className="w-full h-full" ref={mapElement} id="subway-map-container" translate="no" data-no-localize="true" />
       </div>
 
       {/* Information Tip Bar & Map Outlinks */}

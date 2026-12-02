@@ -63,6 +63,7 @@ import {
 import { SpotTicketBookingRow } from './BusanAffiliateQuickBar';
 import { BUSAN_TOUR_API_SPOTS } from '../data/tourApiSpots';
 import { KOREA_TOUR_API_PLACE_DETAILS } from '../data/koreaTourApiPlaceDetails';
+import { loadGoogleMapsApi, subscribeGoogleMapsAuthFailure, isGoogleMapsReady } from '../utils/googleMapsHelper';
 
 interface MyTravelRouteMapViewProps {
   language: Language;
@@ -1262,15 +1263,13 @@ export default function MyTravelRouteMapView({
       }
     };
 
-    // Handle Google Maps Auth Error
-    window.gm_authFailure = () => {
-      console.warn('[MyTravelRouteMap] Google Maps auth failure on origin:', window.location.origin);
+    const unsubscribeGoogleAuth = subscribeGoogleMapsAuthFailure(() => {
       if (isMounted) {
+        unsubscribeGoogleAuth(); cleanupAllMaps();
         setGoogleAuthFailed(true);
-        window.GOOGLE_MAPS_AUTH_FAILED = true;
         setProvider('LEAFLET');
       }
-    };
+    });
 
     // 1. NAVER MAPS
     if (provider === 'NAVER') {
@@ -1280,7 +1279,7 @@ export default function MyTravelRouteMapView({
         renderNaverMap();
       } else {
         const scriptId = 'naver-maps-script';
-        let script = (document.getElementById(scriptId) || document.querySelector('script[src*="maps.googleapis.com/maps/api/js"]')) as HTMLScriptElement;
+        let script = document.getElementById(scriptId) as HTMLScriptElement;
 
         if (script && !script.src.includes(`ncpClientId=${activeClientId}`)) {
           script.remove();
@@ -1325,47 +1324,18 @@ export default function MyTravelRouteMapView({
 
     // 2. GOOGLE MAPS
     if (provider === 'GOOGLE') {
-      const defaultKey = 'AIzaSyDEKgT4EZLHN5agdtkadl7q8NHaeO_g4DE';
-      const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || defaultKey).trim();
-
-      if (window.google?.maps) {
+      if (isGoogleMapsReady()) {
         renderGoogleMap();
       } else {
-        const scriptId = 'google-maps-script';
-        let script = document.getElementById(scriptId) as HTMLScriptElement;
-        if (!script) {
-          script = document.createElement('script');
-          script.id = scriptId;
-          script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&hl=en&language=en&libraries=places`;
-          script.async = true;
-          script.onload = () => {
-            setTimeout(() => {
-              if (isMounted) {
-                if (window.google?.maps && !window.GOOGLE_MAPS_AUTH_FAILED) {
-                  renderGoogleMap();
-                } else {
-                  setGoogleAuthFailed(true);
-                  setProvider('LEAFLET');
-                }
-              }
-            }, 200);
-          };
-          script.onerror = () => {
-            if (isMounted) {
-              setGoogleAuthFailed(true);
-              setProvider('LEAFLET');
-            }
-          };
-          document.head.appendChild(script);
-        } else {
-          const timer = setInterval(() => {
-            if (window.google?.maps) {
-              clearInterval(timer);
-              if (isMounted) renderGoogleMap();
-            }
-          }, 100);
-          setTimeout(() => clearInterval(timer), 3000);
-        }
+        loadGoogleMapsApi(language).then((loaded) => {
+          if (!isMounted) return;
+          if (loaded && isGoogleMapsReady()) {
+            renderGoogleMap();
+          } else {
+            setGoogleAuthFailed(true);
+            setProvider('LEAFLET');
+          }
+        });
       }
     }
 
@@ -1410,7 +1380,7 @@ export default function MyTravelRouteMapView({
 
     return () => {
       isMounted = false;
-      cleanupAllMaps();
+      unsubscribeGoogleAuth(); cleanupAllMaps();
     };
   }, [provider, displayPlaces, customClientId]);
 

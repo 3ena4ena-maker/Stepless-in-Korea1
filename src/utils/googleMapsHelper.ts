@@ -2,6 +2,142 @@ import { Station, translateExitNumber } from '../types';
 import { Language } from '../i18n/dictionary';
 import { getStationCrosswalkPoints, CrosswalkPoint } from './crosswalkData';
 
+const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyDEKgT4EZLHN5agdtkadl7q8NHaeO_g4DE';
+
+let googleMapsLoadPromise: Promise<boolean> | null = null;
+
+export function getGoogleMapsLocale(language: Language): string {
+  switch (language) {
+    case 'KR':
+      return 'ko';
+    case 'JA':
+      return 'ja';
+    case 'ZH_TW':
+      return 'zh-TW';
+    case 'ZH_CN':
+      return 'zh-CN';
+    case 'ES':
+      return 'es';
+    case 'FR':
+      return 'fr';
+    default:
+      return 'en';
+  }
+}
+
+export function subscribeGoogleMapsAuthFailure(listener: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const win = window as Window & { __googleMapsAuthListeners?: Array<() => void> };
+  if (!Array.isArray(win.__googleMapsAuthListeners)) {
+    win.__googleMapsAuthListeners = [];
+  }
+  win.__googleMapsAuthListeners.push(listener);
+  return () => {
+    if (!Array.isArray(win.__googleMapsAuthListeners)) return;
+    win.__googleMapsAuthListeners = win.__googleMapsAuthListeners.filter((fn) => fn !== listener);
+  };
+}
+
+export function isGoogleMapsReady(): boolean {
+  if (typeof window === 'undefined') return false;
+  const win = window as Window & { GOOGLE_MAPS_AUTH_FAILED?: boolean; google?: { maps?: { Map?: unknown } } };
+  if (win.GOOGLE_MAPS_AUTH_FAILED) return false;
+  return Boolean(win.google?.maps && typeof win.google.maps.Map === 'function');
+}
+
+export function loadGoogleMapsApi(language: Language = 'EN'): Promise<boolean> {
+  if (typeof window === 'undefined') return Promise.resolve(false);
+
+  const win = window as Window & {
+    GOOGLE_MAPS_AUTH_FAILED?: boolean;
+    __googleMapsAuthListeners?: Array<() => void>;
+    gm_authFailure?: () => void;
+    onGoogleMapsAuthFailed?: () => void;
+    google?: { maps?: { Map?: unknown } };
+  };
+
+  if (win.GOOGLE_MAPS_AUTH_FAILED) {
+    return Promise.resolve(false);
+  }
+
+  if (isGoogleMapsReady()) {
+    return Promise.resolve(true);
+  }
+
+  if (googleMapsLoadPromise) {
+    return googleMapsLoadPromise;
+  }
+
+  const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || DEFAULT_GOOGLE_MAPS_API_KEY).trim();
+  if (!apiKey) {
+    return Promise.resolve(false);
+  }
+
+  googleMapsLoadPromise = new Promise<boolean>((resolve) => {
+    let settled = false;
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      if (!ok) {
+        googleMapsLoadPromise = null;
+      }
+      resolve(ok);
+    };
+
+    const unsubscribeAuth = subscribeGoogleMapsAuthFailure(() => {
+      finish(false);
+    });
+
+    const waitUntilMapReady = (maxWaitMs = 5000) => {
+      const startedAt = Date.now();
+      const timer = window.setInterval(() => {
+        if (win.GOOGLE_MAPS_AUTH_FAILED) {
+          window.clearInterval(timer);
+          unsubscribeAuth();
+          finish(false);
+          return;
+        }
+        if (isGoogleMapsReady()) {
+          window.clearInterval(timer);
+          unsubscribeAuth();
+          finish(true);
+          return;
+        }
+        if (Date.now() - startedAt >= maxWaitMs) {
+          window.clearInterval(timer);
+          unsubscribeAuth();
+          finish(false);
+        }
+      }, 60);
+    };
+
+    const scriptId = 'google-maps-script';
+    const existingScript = (document.getElementById(scriptId) ||
+      document.querySelector('script[src*="maps.googleapis.com/maps/api/js"]')) as HTMLScriptElement | null;
+
+    if (existingScript) {
+      waitUntilMapReady(6000);
+      return;
+    }
+
+    const locale = getGoogleMapsLocale(language === 'KR' ? 'EN' : language);
+    const script = document.createElement('script');
+    script.id = scriptId;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&hl=${encodeURIComponent(locale)}&language=${encodeURIComponent(locale)}&libraries=places`;
+    script.async = true;
+    script.onload = () => {
+      waitUntilMapReady(4000);
+    };
+    script.onerror = () => {
+      unsubscribeAuth();
+      finish(false);
+    };
+    document.head.appendChild(script);
+  });
+
+  return googleMapsLoadPromise;
+}
+
 export function getLocalizedCrosswalkTitle(pt: CrosswalkPoint, language: Language): string {
   if (language === 'KR') return pt.nameKr;
   if (language === 'JA') return pt.nameEn.replace(/Crosswalk/gi, '横断歩道').replace(/Exit\s*(\d+)/gi, '$1番出口');
