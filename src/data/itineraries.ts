@@ -1863,21 +1863,6 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         stationInfoKo: '부산 수영구 광안해변로 237 2층 (광안역 3번 출구)',
         stationInfoEn: '2F, 237 Gwanganhaebyeon-ro, Suyeong-gu, Busan'
       },
-      {
-        regionId: 'gwangalli_centum',
-        regionNameKo: '광안리 · 센텀',
-        regionNameEn: 'Gwangalli & Centum',
-        foodCategory: 'cafe',
-        time: '카페',
-        foodCategories: ["cafe","dessert"],
-        titleKo: '커피프론트 센텀시티',
-        titleEn: 'Coffee Front Centum City',
-        descKo: '벡스코 인근에서 수준 높은 필터커피와 에스프레소를 선보이는 스페셜티 카페입니다.',
-        descEn: '1F, 25 Centum 2-ro, Haeundae-gu, Busan',
-        icon: 'Coffee',
-        stationInfoKo: '부산 해운대구 센텀2로 25 1층 (센텀시티역 9번 출구)',
-        stationInfoEn: '1F, 25 Centum 2-ro, Haeundae-gu, Busan'
-      },
 
       // --- 3. 서면 · 전포 ---
       // [음식점]
@@ -2034,22 +2019,6 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         icon: 'Coffee',
         stationInfoKo: '부산 부산진구 전포대로246번길 15 1층 (전포역 8번 출구)',
         stationInfoEn: '1F, 15 Jeonpo-daero 246beongil, Busanjin-gu, Busan'
-      },
-      {
-        regionId: 'seomyeon_jeonpo',
-        regionNameKo: '서면 · 전포',
-        regionNameEn: 'Seomyeon & Jeonpo',
-        foodCategory: 'cafe',
-        time: '카페',
-        foodCategories: ["cafe","bakery","dessert"],
-        titleKo: '스트럿커피',
-        titleEn: 'Strut Coffee',
-        descKo: '바리스타의 정성이 담긴 플랫화이트와 필터커피가 유명한 전포 스페셜티 로스터리 카페입니다.\n⚠️ 입구 턱이 있으므로 방문 전 확인 권장',
-        descEn: '1F, 28 Dongseong-ro 39beon-gil, Busanjin-gu, Busan\n⚠️ Has a step at entrance; contacting in advance is recommended.',
-        icon: 'Coffee',
-        hasStep: true,
-        stationInfoKo: '부산 부산진구 동성로39번길 28 1층 (전포역 8번 출구)',
-        stationInfoEn: '1F, 28 Dongseong-ro 39beon-gil, Busanjin-gu, Busan'
       },
       {
         regionId: 'seomyeon_jeonpo',

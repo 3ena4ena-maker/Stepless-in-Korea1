@@ -237,8 +237,6 @@ export const KNOWN_COORDINATES: Record<string, { lat: number; lng: number; addre
   '알로이삥삥': { lat: 35.154820, lng: 129.132850, addressKo: '부산광역시 수영구 민락수변로 125', categoryKo: '식도락/맛집' },
   '할매재첩국부산본점': { lat: 35.150850, lng: 129.112450, addressKo: '부산광역시 수영구 광남로120번길 8', categoryKo: '식도락/맛집' },
   '할매재첩국집': { lat: 35.150850, lng: 129.112450, addressKo: '부산광역시 수영구 광남로120번길 8', categoryKo: '식도락/맛집' },
-  '커피프론트 센텀시티': { lat: 35.166950, lng: 129.132180, addressKo: '부산광역시 해운대구 센텀2로 25', categoryKo: '식도락/카페' },
-  '커피프론트': { lat: 35.166950, lng: 129.132180, addressKo: '부산광역시 해운대구 센텀2로 25', categoryKo: '식도락/카페' },
   '양산도 본점': { lat: 35.141920, lng: 129.062340, addressKo: '부산광역시 부산진구 골드테마길 61', categoryKo: '식도락/맛집' },
   '양산도': { lat: 35.141920, lng: 129.062340, addressKo: '부산광역시 부산진구 골드테마길 61', categoryKo: '식도락/맛집' },
   '솔솥 서면점': { lat: 35.153980, lng: 129.062810, addressKo: '부산광역시 부산진구 동천로 58', categoryKo: '식도락/맛집' },
