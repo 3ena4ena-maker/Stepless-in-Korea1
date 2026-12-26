@@ -53,30 +53,7 @@ export interface TourApiSearchResponse {
   error?: string;
 }
 
-const HEALTH_PING_SESSION_KEY = 'stepless_tourapi_health_pinged_v1';
-
-/**
- * 세션당 1회 백그라운드에서 /api/tourapi/health 를 호출하여
- * 실서버(Cloudflare Pages Functions) 및 로컬 서버에서 한국관광공사 OpenAPI 호출 실적을 유지합니다.
- */
-export function pingTourApiLiveHealth(): void {
-  if (typeof window === 'undefined') return;
-  try {
-    if (window.sessionStorage.getItem(HEALTH_PING_SESSION_KEY) === '1') {
-      return;
-    }
-    window.sessionStorage.setItem(HEALTH_PING_SESSION_KEY, '1');
-  } catch {
-    // sessionStorage 차단 환경 무시
-  }
-
-  fetch('/api/tourapi/health', {
-    method: 'GET',
-    headers: { Accept: 'application/json' },
-  }).catch(() => {
-    // 백그라운드 헬스체크 실패 시 UI/콘솔 영향 없이 무시
-  });
-}
+export { pingTourApiLiveHealth } from './tourApiHealthPing';
 
 /**
  * 관광지 상세 정보를 한국관광공사 OpenAPI 프록시(/api/tourapi/detail/:id)를 통해 비동기로 가져옵니다.

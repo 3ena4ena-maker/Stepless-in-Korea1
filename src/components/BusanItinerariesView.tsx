@@ -61,10 +61,9 @@ import { SpotTicketBookingRow } from './BusanAffiliateQuickBar';
 import { matchTourApiSpotId, resolvePlaceTargetId } from '../services/tourApiCommon';
 import { getKoreaTourApiPlaceDetail } from '../data/koreaTourApiPlaceDetails';
 import { useMyRoute } from '../services/myRouteService';
-import BusanEventsCalendarView from './BusanEventsCalendarView';
-import BarrierFreeTourApiView from './BarrierFreeTourApiView';
-import CommunityTravelGuideSection from './CommunityTravelGuideSection';
-import MyTravelRouteMapView from './MyTravelRouteMapView';
+const BusanEventsCalendarView = React.lazy(() => import('./BusanEventsCalendarView'));
+const BarrierFreeTourApiView = React.lazy(() => import('./BarrierFreeTourApiView'));
+const MyTravelRouteMapView = React.lazy(() => import('./MyTravelRouteMapView'));
 
 export const getStepIllustrationType = (titleKo: string, cat: string): 'temple' | 'park' | 'food' | 'cafe' | 'sea' | 'transit' | 'village' | 'history' | 'culture' | 'default' => {
   const normalized = titleKo.toLowerCase();

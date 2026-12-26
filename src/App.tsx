@@ -5,7 +5,7 @@
  */
 
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
-import { pingTourApiLiveHealth } from './services/tourApiService';
+import { pingTourApiLiveHealth } from './services/tourApiHealthPing';
 import { 
   Train,
   Bus, 
@@ -109,10 +109,13 @@ export function categoryToUrlSlug(cat: string | null | undefined): string {
 
 import StationSearchBar, { searchStations } from './components/StationSearchBar';
 import { AdSenseUnit, AdEligibilityParams } from './components/AdSenseManager';
-import BusanItinerariesView from './components/BusanItinerariesView';
-import SiteIntroductionView from './components/SiteIntroductionView';
-import SubwayStationMap from './components/SubwayStationMap';
-import { StationBarrierFreeCard } from './components/StationBarrierFreeCard';
+
+const BusanItinerariesView = lazy(() => import('./components/BusanItinerariesView'));
+const SiteIntroductionView = lazy(() => import('./components/SiteIntroductionView'));
+const SubwayStationMap = lazy(() => import('./components/SubwayStationMap'));
+const StationBarrierFreeCard = lazy(() =>
+  import('./components/StationBarrierFreeCard').then((m) => ({ default: m.StationBarrierFreeCard }))
+);
 
 // Dynamic tab loading fallback component for code-split views
 const TabLoadingFallback = ({ text = "정보를 신속하게 불러오는 중..." }: { text?: string }) => (
@@ -454,7 +457,33 @@ export default function App() {
     const timer = window.setTimeout(() => {
       pingTourApiLiveHealth();
     }, 1500);
-    return () => window.clearTimeout(timer);
+
+    // Idle background prefetch of major subviews AFTER initial screen is painted & interactive
+    const idlePrefetch = () => {
+      import('./components/BusanItinerariesView').catch(() => {});
+      import('./components/SubwayStationMap').catch(() => {});
+    };
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId: number | null = null;
+    let prefetchTimer: number | null = null;
+    if (typeof win.requestIdleCallback === 'function') {
+      idleId = win.requestIdleCallback(idlePrefetch, { timeout: 2500 });
+    } else {
+      prefetchTimer = window.setTimeout(idlePrefetch, 1800);
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+      if (idleId !== null && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleId);
+      }
+      if (prefetchTimer !== null) {
+        window.clearTimeout(prefetchTimer);
+      }
+    };
   }, []);
 
   useEffect(() => {
