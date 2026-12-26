@@ -1080,7 +1080,7 @@ export const KOREA_TOUR_API_PLACE_DETAILS: Record<string, OpenApiPlaceDetail> = 
     categoryEn: 'Transit/Tour',
     districtKo: '동구',
     districtEn: 'Dong-gu',
-    firstImage: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80',
+    firstImage: '/images/busan_city_tour_bus.jpg',
     additionalImages: [],
     addressRoadKo: '부산광역시 동구 중앙대로 206 KTX 부산역 광장 시티투어 승차장',
     addressRoadEn: 'KTX Busan Station Plaza, 206 Jungang-daero, Dong-gu, Busan',
@@ -1885,14 +1885,14 @@ export const KOREA_TOUR_API_PLACE_DETAILS: Record<string, OpenApiPlaceDetail> = 
   // 15. 자갈치시장 & 유라리광장 수변데크
   'spot-107': {
     id: 'spot-107',
-    contentId: '126087',
+    contentId: '132190',
     nameKo: '자갈치시장 & 유라리광장 수변데크',
     nameEn: 'Jagalchi Market & Yurari Plaza',
     categoryKo: '쇼핑/복합문화',
     categoryEn: 'Shopping/Market',
     districtKo: '중구',
     districtEn: 'Jung-gu',
-    firstImage: 'https://tong.visitkorea.or.kr/cms/resource/70/3495570_image2_1.jpg',
+    firstImage: 'https://tong.visitkorea.or.kr/cms/resource_photo/05/4108305_image2_1.JPG',
     additionalImages: [],
     addressRoadKo: '부산광역시 중구 자갈치해안로 52',
     addressRoadEn: '52 Jagalchihaean-ro, Jung-gu, Busan',
@@ -2437,7 +2437,7 @@ export const KOREA_TOUR_API_PLACE_DETAILS: Record<string, OpenApiPlaceDetail> = 
   // 19. F1963 복합문화공간
   'spot-f1963': {
     id: 'spot-f1963',
-    contentId: '2496738',
+    contentId: '2456767',
     nameKo: 'F1963 복합문화공간',
     nameEn: 'F1963 Cultural Complex',
     categoryKo: '문화시설',
@@ -2560,7 +2560,7 @@ export const KOREA_TOUR_API_PLACE_DETAILS: Record<string, OpenApiPlaceDetail> = 
     categoryEn: 'Transit/Station',
     districtKo: '동구',
     districtEn: 'Dong-gu',
-    firstImage: '',
+    firstImage: '/images/busan_station_ktx.jpg',
     additionalImages: [],
     addressRoadKo: '부산광역시 동구 중앙대로 206',
     addressRoadEn: '206 Jungang-daero, Dong-gu, Busan',
@@ -2762,7 +2762,7 @@ export const KOREA_TOUR_API_PLACE_DETAILS: Record<string, OpenApiPlaceDetail> = 
   },
   'spot-yonggungsa': {
     id: 'spot-yonggungsa',
-    contentId: '128509',
+    contentId: '126848',
     nameKo: '해동 용궁사',
     nameEn: 'Haedong Yonggungsa Temple',
     categoryKo: '사찰/명소',
@@ -2889,15 +2889,17 @@ export const KOREA_TOUR_API_PLACE_DETAILS: Record<string, OpenApiPlaceDetail> = 
   },
   'spot-igidae': {
     id: 'spot-igidae',
-    contentId: '1266072',
+    contentId: '1945309',
     nameKo: '이기대 해안산책로',
     nameEn: 'Igidae Coastal Walk (Igidae Park)',
     categoryKo: '해안산책/명소',
     categoryEn: 'Coastal Walk/Attraction',
     districtKo: '남구',
     districtEn: 'Nam-gu',
-    firstImage: 'https://tong.visitkorea.or.kr/cms/resource/72/1266072_image2_1.jpg',
-    additionalImages: [],
+    firstImage: 'https://tong.visitkorea.or.kr/cms/resource/11/4096311_image2_1.jpg',
+    additionalImages: [
+      'https://tong.visitkorea.or.kr/cms/resource_photo/69/4140369_image2_1.JPG',
+    ],
     addressRoadKo: '부산광역시 남구 이기대공원로 105-20',
     addressRoadEn: '105-20 Igidaegongwon-ro, Nam-gu, Busan',
     addressLotKo: '부산광역시 남구 용호동 산25',
@@ -3034,14 +3036,14 @@ export const KOREA_TOUR_API_PLACE_DETAILS: Record<string, OpenApiPlaceDetail> = 
   },
   'spot-oncheoncheon': {
     id: 'spot-oncheoncheon',
-    contentId: 'spot-oncheoncheon',
+    contentId: '2789280',
     nameKo: '온천천 자전거 코스',
     nameEn: 'Oncheoncheon Stream Bicycle Course',
     categoryKo: '체험/레저/자연',
     categoryEn: 'Experience/Leisure',
     districtKo: '동래구·금정구·연제구',
     districtEn: 'Dongnae & Geumjeong',
-    firstImage: 'https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=1200&q=80',
+    firstImage: 'https://tong.visitkorea.or.kr/cms/resource/18/3498718_image2_1.jpg',
     additionalImages: [],
     addressRoadKo: '부산광역시 동래구 온천천로 (온천2호인도교 하부)',
     addressRoadEn: 'Oncheoncheon-ro, Dongnae-gu, Busan',
@@ -3555,14 +3557,14 @@ export const KOREA_TOUR_API_PLACE_DETAILS: Record<string, OpenApiPlaceDetail> = 
   },
   'spot-osige-market': {
     id: 'spot-osige-market',
-    contentId: '1303759',
+    contentId: 'spot-osige-market',
     nameKo: '노포동 오시게장',
     nameEn: 'Nopo-dong Osige 5-Day Market',
     categoryKo: '쇼핑/전통시장',
     categoryEn: '5-Day Traditional Market',
     districtKo: '금정구',
     districtEn: 'Geumjeong-gu',
-    firstImage: 'https://tong.visitkorea.or.kr/cms/resource/75/1982175_image2_1.jpg',
+    firstImage: '/images/osige_market_nopo.jpg',
     additionalImages: [],
     addressRoadKo: '부산광역시 금정구 중앙대로 2238 (노포동)',
     addressRoadEn: '2238 Jungang-daero, Geumjeong-gu, Busan',
@@ -3698,7 +3700,7 @@ export const KOREA_TOUR_API_PLACE_DETAILS: Record<string, OpenApiPlaceDetail> = 
     categoryEn: '5-Day Traditional Market',
     districtKo: '기장군',
     districtEn: 'Gijang-gun',
-    firstImage: 'https://tong.visitkorea.or.kr/cms/resource/30/2852230_image2_1.jpg',
+    firstImage: '/images/songjeong_market_cheolma.jpg',
     additionalImages: [],
     addressRoadKo: '부산광역시 기장군 철마면 두송길 7-31',
     addressRoadEn: '7-31 Dusong-gil, Cheolma-myeon, Gijang-gun, Busan',
@@ -3766,7 +3768,7 @@ export const KOREA_TOUR_API_PLACE_DETAILS: Record<string, OpenApiPlaceDetail> = 
     categoryEn: '5-Day Coastal Market',
     districtKo: '기장군',
     districtEn: 'Gijang-gun',
-    firstImage: '',
+    firstImage: '/images/wolnae_market_gijang.jpg',
     additionalImages: [],
     addressRoadKo: '부산광역시 기장군 장안읍 월내해변길 12 (월내리)',
     addressRoadEn: '12 Wolnaehaebyeon-gil, Jangan-eup, Gijang-gun, Busan',
@@ -4658,8 +4660,7 @@ export function getKoreaTourApiPlaceDetail(targetId: string): OpenApiPlaceDetail
     normId === '2456837' ||
     normId === 'spot-cinema-center' ||
     normId === 'cinema-center' ||
-    normClean.includes('영화의전당') ||
-    normClean.includes('cinemacenter')
+    ((normClean.includes('영화의전당') || normClean.includes('cinemacenter')) && !normClean.includes('라이브러리'))
   ) {
     return KOREA_TOUR_API_PLACE_DETAILS['spot-112'] || null;
   }

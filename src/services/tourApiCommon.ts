@@ -66,7 +66,10 @@ export function matchTourApiSpotId(titleOrText: string): string | null {
   if (clean.includes('비프광장') || clean.includes('biff광장')) {
     return 'spot-biff';
   }
-  if (clean.includes('영화의전당') || clean.includes('cinemacenter')) {
+  if (clean.includes('더베이101') || clean.includes('thebay101')) {
+    return 'spot-thebay101';
+  }
+  if ((clean.includes('영화의전당') || clean.includes('cinemacenter')) && !clean.includes('라이브러리')) {
     return 'spot-112';
   }
   if (clean.includes('과학관') || clean.includes('부산과학관')) {
@@ -125,6 +128,9 @@ export function matchTourApiSpotId(titleOrText: string): string | null {
   }
   if (clean.includes('광안리') || clean.includes('민락수변') || clean.includes('민락더마켓')) {
     return 'spot-111';
+  }
+  if (clean.includes('송정시장')) {
+    return 'spot-songjeong-market';
   }
   if (clean.includes('송정해수욕장') || clean.includes('송정')) {
     return 'spot-songjeong';
@@ -219,14 +225,11 @@ export function matchTourApiSpotId(titleOrText: string): string | null {
   if (clean.includes('다대씨파크') || clean.includes('다대포시장')) {
     return 'spot-dadaepo-market';
   }
-  if (clean.includes('송정시장')) {
-    return 'spot-songjeong-market';
-  }
   if (clean.includes('월내시장') || clean.includes('월내')) {
     return 'spot-wolnae-market';
   }
   if (clean.includes('허심청') || clean.includes('동래온천')) {
-    return 'spot-hurshimcheong';
+    return 'spot-heosimcheong';
   }
   if (clean.includes('온천천')) {
     return 'spot-oncheoncheon';
