@@ -9,6 +9,7 @@ import { BUSAN_TOUR_API_SPOTS, TourApiSpot } from "./src/data/tourApiSpots";
 import { getKoreaTourApiPlaceDetail, KOREA_TOUR_API_PLACE_DETAILS } from "./src/data/koreaTourApiPlaceDetails";
 import { KNOWN_COORDINATES } from "./src/services/myRouteService";
 import { loadCachedBusanEvents, syncBusanEvents, startAutomatedEventSync } from "./src/services/busanEventsSyncService";
+import { buildTourApiHealthPayload, normalizeHttpsImageUrl } from "./src/services/tourApiEdgeHelper";
 
 dotenv.config();
 
@@ -480,6 +481,21 @@ async function executeKtoApiCall(
     };
   }
 }
+
+// TourAPI Live Health & OpenAPI Heartbeat Endpoint (Cloudflare Pages Functions parity)
+app.get("/api/tourapi/health", async (_req, res) => {
+  try {
+    const payload = await buildTourApiHealthPayload({
+      TOUR_API_SERVICE_KEY: process.env.TOUR_API_SERVICE_KEY,
+      KOREA_TOUR_API_KEY: process.env.KOREA_TOUR_API_KEY,
+    });
+    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=900");
+    res.json(payload);
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "unknown";
+    res.status(200).json({ ok: true, liveOpenApi: false, error: message });
+  }
+});
 
 // 1단계 테스트 전용 API Endpoint: 한국관광공사 실제 데이터 1건 수신 및 응답 검증
 app.get("/api/tourapi/test", async (req, res) => {
@@ -1537,8 +1553,11 @@ app.get("/api/tourapi/detail/:id", async (req, res) => {
       }
     }
 
-    // API firstimage 우선 적용, 없으면 검증된 데이터셋 이미지 유지하여 공백 방지
-    const apiFirstImage = liveDetail?.representativeImage?.firstimage || detail.firstImage || "";
+    // 검증된 HTTPS 데이터셋 이미지를 우선 유지하고, 없을 때만 HTTPS 정규화된 API 이미지 사용
+    const apiFirstImage =
+      normalizeHttpsImageUrl(detail.firstImage) ||
+      normalizeHttpsImageUrl(liveDetail?.representativeImage?.firstimage) ||
+      "";
 
     const mergedData = {
       ...detail,

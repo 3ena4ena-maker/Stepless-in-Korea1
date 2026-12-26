@@ -5,6 +5,7 @@
  */
 
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
+import { pingTourApiLiveHealth } from './services/tourApiService';
 import { 
   Train,
   Bus, 
@@ -449,6 +450,13 @@ export default function App() {
   };
 
   // Handling Path-based Client-side routing on mount and popstate
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      pingTourApiLiveHealth();
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     const handleUrlRouting = () => {
       let pathname = window.location.pathname;

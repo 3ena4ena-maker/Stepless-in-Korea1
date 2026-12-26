@@ -1,0 +1,74 @@
+name: Stepless Busan Keep-Alive & TourAPI Heartbeat
+
+on:
+  schedule:
+    # Runs twice daily (09:20 KST & 21:20 KST) to prevent Supabase 7-day auto-pause
+    # and maintain daily Korea Tourism Organization OpenAPI (TourAPI 4.0) call logs
+    - cron: "20 0,12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_BUSAN_URL: "https://nkhquvxowolyobbfttgy.supabase.co"
+      SUPABASE_BUSAN_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_BUSAN_PUBLISHABLE_KEY || 'sb_publishable_J9SdzLWf0vzcyuL0Qshj4g_xpxdYkaO' }}
+      TOUR_API_KEY: ${{ secrets.TOUR_API_SERVICE_KEY || secrets.KOREA_TOUR_API_KEY }}
+    steps:
+      - name: 1. Keep Busan Supabase project active (prevent 7-day Free Tier pause)
+        run: |
+          echo "Checking Busan Supabase Auth & REST health..."
+          AUTH_CODE=$(curl -sS -o /tmp/sb_auth.json -w "%{http_code}" \
+            -H "apikey: ${SUPABASE_BUSAN_PUBLISHABLE_KEY}" \
+            "${SUPABASE_BUSAN_URL}/auth/v1/health" || echo "000")
+          echo "Supabase Auth health HTTP ${AUTH_CODE}"
+
+          REST_CODE=$(curl -sS -o /tmp/sb_rest.json -w "%{http_code}" \
+            -H "apikey: ${SUPABASE_BUSAN_PUBLISHABLE_KEY}" \
+            "${SUPABASE_BUSAN_URL}/rest/v1/extracted_posts?select=*&limit=1" || echo "000")
+          echo "Supabase PostgREST HTTP ${REST_CODE}"
+
+      - name: 2. Warm live stepless.kr and trigger Cloudflare Pages TourAPI Functions
+        run: |
+          TS=$(date +%s)
+          for URL in \
+            "https://stepless.kr/" \
+            "https://stepless.kr/barrier-free" \
+            "https://stepless.kr/api/tourapi/health?t=${TS}" \
+            "https://stepless.kr/api/tourapi/detail/spot-101?t=${TS}" \
+            "https://stepless.kr/api/tourapi/search?keyword=%ED%95%B4%EC%9A%B4%EB%8C%80&t=${TS}"
+          do
+            CODE=$(curl -sS -L -o /tmp/stepless_resp.txt -w "%{http_code}" "${URL}" || echo "000")
+            echo "${URL} -> HTTP ${CODE}"
+          done
+          echo "Health payload preview:"
+          head -c 300 /tmp/stepless_resp.txt || true
+          echo ""
+
+      - name: 3. Direct Korea Tourism OpenAPI call (when GitHub Secret TOUR_API_SERVICE_KEY is set)
+        run: |
+          if [ -z "${TOUR_API_KEY}" ]; then
+            echo "TOUR_API_SERVICE_KEY secret not set in GitHub Actions; relying on Cloudflare Pages Function /api/tourapi/health."
+            exit 0
+          fi
+          node -e '
+            const raw = (process.env.TOUR_API_KEY || "").trim();
+            const key = raw.includes("%") ? raw : encodeURIComponent(raw);
+            const urls = [
+              ["KorService2", `https://apis.data.go.kr/B551011/KorService2/areaBasedList2?serviceKey=${key}&numOfRows=1&pageNo=1&MobileOS=ETC&MobileApp=SteplessBusan&_type=json&areaCode=6`],
+              ["KorWithService2", `https://apis.data.go.kr/B551011/KorWithService2/detailWithTour2?serviceKey=${key}&MobileOS=ETC&MobileApp=SteplessBusan&_type=json&contentId=126081`],
+              ["EngService2", `https://apis.data.go.kr/B551011/EngService2/areaBasedList2?serviceKey=${key}&numOfRows=1&pageNo=1&MobileOS=ETC&MobileApp=SteplessBusan&_type=json&areaCode=6`],
+            ];
+            (async () => {
+              for (const [label, url] of urls) {
+                const res = await fetch(url);
+                const text = await res.text();
+                const ok = text.includes("\"resultCode\":\"0000\"");
+                console.log(`${label}: HTTP ${res.status}, resultCode0000=${ok}`);
+              }
+            })();
+          '
