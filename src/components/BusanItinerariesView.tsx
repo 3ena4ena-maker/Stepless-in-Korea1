@@ -743,7 +743,7 @@ const REGION_RECOMMENDATIONS: RegionDetail[] = [
         addressEn: '1629 Gangbyeon-daero, Buk-gu, Busan',
         tipKo: '공원 전 구역이 계단 없는 평탄한 흙길과 목재 데크로 조성되어 있어 휠체어와 유아차 산책에 최적이며, 화명역 2번 출구 엘리베이터를 이용해 진입로로 연결됩니다.',
         tipEn: 'Features flat dirt paths and wooden boardwalks without steps, ideal for wheelchairs and strollers. Exit 2 has elevator access.',
-        imageUrl: 'https://cdn.visitkorea.or.kr/img/call?cmd=VIEW&id=54c84f31-742f-46f5-b0a8-ace5b3d853e6',
+        imageUrl: 'https://tong.visitkorea.or.kr/cms/resource/60/3497060_image2_1.jpg',
         isTourApi: true
       },
       {

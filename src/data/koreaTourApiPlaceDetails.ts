@@ -94,17 +94,15 @@ export interface OpenApiPlaceDetail {
 export const KOREA_TOUR_API_PLACE_DETAILS: Record<string, OpenApiPlaceDetail> = {
   'spot-hwamyeong-ecopark': {
     id: 'spot-hwamyeong-ecopark',
-    contentId: '2488018',
+    contentId: '2487931',
     nameKo: '화명생태공원',
     nameEn: 'Hwamyeong Ecological Park',
     categoryKo: '자연/생태공원',
     categoryEn: 'Ecological Park',
     districtKo: '북구',
     districtEn: 'Buk-gu',
-    firstImage: 'https://cdn.visitkorea.or.kr/img/call?cmd=VIEW&id=54c84f31-742f-46f5-b0a8-ace5b3d853e6',
-    additionalImages: [
-      'https://cdn.visitkorea.or.kr/img/call?cmd=VIEW&id=1c0b89ca-0d16-4816-975d-ddb7119eb039'
-    ],
+    firstImage: 'https://tong.visitkorea.or.kr/cms/resource/60/3497060_image2_1.jpg',
+    additionalImages: [],
     addressRoadKo: '부산광역시 북구 강변대로 1629 (화명동)',
     addressRoadEn: '1629 Gangbyeon-daero, Buk-gu, Busan',
     addressLotKo: '부산광역시 북구 화명동 1718-17',
