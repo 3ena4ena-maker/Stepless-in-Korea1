@@ -3163,7 +3163,7 @@ function generateRouteHtml(
 }
 
 function generateMultilingualSitemapXml(basePages: StaticRoutePage[]): string {
-  const today = '2026-11-12';
+  const today = new Date().toISOString().slice(0, 10);
   const allLangs: Language[] = ['KR', 'EN', 'JA', 'ZH_TW', 'ZH_CN', 'ES', 'FR'];
   const urlBlocks: string[] = [];
 

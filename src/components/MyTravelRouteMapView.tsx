@@ -299,7 +299,7 @@ export default function MyTravelRouteMapView({
     };
   }, []);
 
-  // 언어/지도 모드에 따른 실시간 자동 완성 검색 (EN: Google Maps, KR: Naver Maps)
+  // 언어/지도 모드에 따른 실시간 자동 완성 검색 (EN: Google Maps, KR: Naver Maps; 로컬 백엔드 환경에서만 외부 프록시 호출)
   useEffect(() => {
     const trimmed = searchQuery.trim();
     if (!trimmed) {
@@ -309,8 +309,20 @@ export default function MyTravelRouteMapView({
       return;
     }
 
-    setIsSearching(true);
+    const isLocalBackend =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+      window.location.port === '3000';
+
     setIsSearchOpen(true);
+
+    if (!isLocalBackend) {
+      setSearchResults([]);
+      setIsSearching(false);
+      return;
+    }
+
+    setIsSearching(true);
 
     const controller = new AbortController();
     const timer = setTimeout(async () => {

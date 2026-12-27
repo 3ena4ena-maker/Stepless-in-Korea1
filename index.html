@@ -17,58 +17,73 @@
 
     <!-- Intercept and handle any map script errors or referrer restrictions before anything else -->
     <script>
+      window.triggerGoogleMapsAuthFailure = function(reason) {
+        if (!window.GOOGLE_MAPS_AUTH_FAILED) {
+          window.GOOGLE_MAPS_AUTH_FAILED = true;
+        }
+        if (typeof window.onGoogleMapsAuthFailed === 'function') {
+          try { window.onGoogleMapsAuthFailed(); } catch (err) {}
+        }
+        if (Array.isArray(window.__googleMapsAuthListeners)) {
+          window.__googleMapsAuthListeners.slice().forEach(function(fn) {
+            try { fn(); } catch (err) {}
+          });
+        }
+      };
+
       (function() {
-        const _origConsoleError = console.error;
-        console.error = function(...args) {
+        function isGoogleMapsFailureMessage(args) {
           try {
-            const str = args.map(a => {
+            const str = args.map(function(a) {
               if (!a) return '';
               if (typeof a === 'object') return (a.message || a.stack || String(a));
               return String(a);
             }).join(' ');
-
-            if (
+            return (
+              str.includes('Google Maps JavaScript API error') ||
               str.includes('RefererNotAllowedMapError') ||
               str.includes('InvalidKeyMapError') ||
               str.includes('ApiNotActivatedMapError') ||
               str.includes('BillingNotEnabledMapError') ||
               str.includes('ExpiredKeyMapError') ||
-              str.includes('OverQuotaMapError')
-            ) {
-              window.GOOGLE_MAPS_AUTH_FAILED = true;
-              if (typeof window.onGoogleMapsAuthFailed === 'function') {
-                window.onGoogleMapsAuthFailed();
-              }
-              if (Array.isArray(window.__googleMapsAuthListeners)) {
-                window.__googleMapsAuthListeners.forEach(function(fn) {
-                  try { fn(); } catch (err) {}
-                });
-              }
-              return; // Suppress from console so automated runners don't flag as unhandled fatal error
-            }
-          } catch (e) {}
+              str.includes('OverQuotaMapError') ||
+              str.includes('MissingKeyMapError') ||
+              str.includes('NoApiKeys') ||
+              str.includes('You must enable Billing on the Google Cloud Project') ||
+              str.includes('g.co/dev/maps-no-account')
+            );
+          } catch (e) {
+            return false;
+          }
+        }
+
+        const _origConsoleError = console.error;
+        console.error = function(...args) {
+          if (isGoogleMapsFailureMessage(args)) {
+            window.triggerGoogleMapsAuthFailure('console.error');
+            return;
+          }
           _origConsoleError.apply(console, args);
+        };
+
+        const _origConsoleWarn = console.warn;
+        console.warn = function(...args) {
+          if (isGoogleMapsFailureMessage(args)) {
+            window.triggerGoogleMapsAuthFailure('console.warn');
+            return;
+          }
+          _origConsoleWarn.apply(console, args);
         };
       })();
 
       window.navermaps_auth_error = function() {
-        console.warn('Naver Maps authentication failed on domain:', window.location.origin);
         window.NAVER_MAPS_AUTH_FAILED = true;
         if (typeof window.onNaverMapsAuthFailed === 'function') {
           window.onNaverMapsAuthFailed();
         }
       };
       window.gm_authFailure = function() {
-        console.warn('Google Maps authentication failed on domain:', window.location.origin);
-        window.GOOGLE_MAPS_AUTH_FAILED = true;
-        if (typeof window.onGoogleMapsAuthFailed === 'function') {
-          window.onGoogleMapsAuthFailed();
-        }
-        if (Array.isArray(window.__googleMapsAuthListeners)) {
-          window.__googleMapsAuthListeners.forEach(function(fn) {
-            try { fn(); } catch (err) {}
-          });
-        }
+        window.triggerGoogleMapsAuthFailure('gm_authFailure');
       };
     </script>
     <link rel="preconnect" href="https://maps.googleapis.com" crossorigin />

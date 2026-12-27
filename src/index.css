@@ -49,6 +49,24 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Non-spaced CJK scripts (Japanese & Traditional/Simplified Chinese) must wrap naturally at character boundaries so cards never overflow horizontally */
+html:lang(ja) body,
+html:lang(zh) body,
+html:lang(zh-Hant) body,
+html:lang(zh-Hans) body,
+html:lang(zh-TW) body,
+html:lang(zh-CN) body,
+html:lang(ja) .break-keep,
+html:lang(zh) .break-keep,
+html:lang(zh-Hant) .break-keep,
+html:lang(zh-Hans) .break-keep,
+html:lang(zh-TW) .break-keep,
+html:lang(zh-CN) .break-keep {
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 h1, h2, .font-heading {
@@ -128,6 +146,14 @@ button, a, input, select, textarea, [role="button"], .smooth-transition {
 /* Mobile map canvas touch optimization */
 .route-map-canvas {
   touch-action: pan-x pan-y pinch-zoom;
+}
+
+/* Suppress flash of Google Maps auth/billing error dialog before Leaflet fallback mounts */
+.gm-err-container,
+.gm-err-autocomplete {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* Collapse unfilled or empty Google AdSense containers so they never create blank whitespace */

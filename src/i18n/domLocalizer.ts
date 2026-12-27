@@ -223,10 +223,40 @@ const EXACT_PHRASE_DICTIONARY: Record<string, LocalizedTargetMap> = {
   'Privacy': { JA: '🔒 プライバシーポリシー', ZH_TW: '🔒 隱私權政策', ZH_CN: '🔒 隐私政策', ES: '🔒 Privacidad', FR: '🔒 Confidentialité' },
   'Terms': { JA: '📄 利用規約', ZH_TW: '📄 服務條款', ZH_CN: '📄 服务条款', ES: '📄 Términos', FR: '📄 Conditions' },
   'Data Sources': { JA: '📊 データ出典', ZH_TW: '📊 資料來源', ZH_CN: '📊 数据来源', ES: '📊 Fuentes de datos', FR: '📊 Sources des données' },
+
+  // Map Panel, Market, Gourmet, Experience, Barrier-Free & Calendar UI Controls
+  'Course Route Map': { JA: 'コース全体ルートマップ', ZH_TW: '路線全覽地圖', ZH_CN: '路线全览地图', ES: 'Mapa completo de la ruta', FR: 'Carte complète du parcours' },
+  'Traditional Markets Map': { JA: '釜山 伝統市場マップ', ZH_TW: '釜山傳統市場位置地圖', ZH_CN: '釜山传统市场位置地图', ES: 'Mapa de Mercados Tradicionales', FR: 'Carte des Marchés Traditionnels' },
+  'Gourmet Spots Map': { JA: '釜山 グルメ＆カフェマップ', ZH_TW: '釜山美食＆咖啡廳地圖', ZH_CN: '釜山美食＆咖啡厅地图', ES: 'Mapa Gastronómico de Busan', FR: 'Carte Gastronomique de Busan' },
+  'Museums & Experiences Map': { JA: '体験＆ミュージアムマップ', ZH_TW: '體驗＆博物館位置地圖', ZH_CN: '体验＆博物馆位置地图', ES: 'Mapa de Museos y Experiencias', FR: 'Carte des Musées & Expériences' },
+  'Busan Attractions Map': { JA: '釜山 代表名所マップ', ZH_TW: '釜山代表景點地圖', ZH_CN: '釜山代表景点地图', ES: 'Mapa de Atracciones de Busan', FR: 'Carte des Sites Incontournables' },
+  'Busan Traditional Markets': { JA: '釜山 伝統市場ガイド', ZH_TW: '釜山傳統市場指南', ZH_CN: '釜山传统市场指南', ES: 'Mercados Tradicionales de Busan', FR: 'Marchés Traditionnels de Busan' },
+  'Fit all stops': { JA: '全体ルートを表示', ZH_TW: '顯示完整路線', ZH_CN: '显示完整路线', ES: 'Ver toda la ruta', FR: 'Voir tout le parcours' },
+  'Reset': { JA: '全体表示', ZH_TW: '顯示全部', ZH_CN: '显示全部', ES: 'Ver todo', FR: 'Tout voir' },
+  'All Days': { JA: '全日程', ZH_TW: '全部天數', ZH_CN: '全部天数', ES: 'Todos los días', FR: 'Tous les jours' },
+  'All': { JA: 'すべて', ZH_TW: '全部', ZH_CN: '全部', ES: 'Todos', FR: 'Tous' },
+  '5-Day Market': { JA: '5日市（定期市）', ZH_TW: '五日市集', ZH_CN: '五日大集', ES: 'Mercado cada 5 días', FR: 'Marché des 5 jours' },
+  'Market Day': { JA: '開催日', ZH_TW: '開市日', ZH_CN: '赶集日', ES: 'Días de mercado', FR: 'Jours de marché' },
+  'Add': { JA: 'ルート追加', ZH_TW: '加入行程', ZH_CN: '加入行程', ES: 'Añadir', FR: 'Ajouter' },
+  'In Route': { JA: '追加済み', ZH_TW: '已加入', ZH_CN: '已加入', ES: 'En ruta', FR: 'Ajouté' },
+  'Open Naver Map': { JA: 'NAVERマップを開く', ZH_TW: '開啟 NAVER 地圖', ZH_CN: '打开 NAVER 地图', ES: 'Abrir Naver Map', FR: 'Ouvrir Naver Map' },
+  'Open Google Maps': { JA: 'Googleマップを開く', ZH_TW: '開啟 Google 地圖', ZH_CN: '打开 Google 地图', ES: 'Abrir Google Maps', FR: 'Ouvrir Google Maps' },
+  'Open in Google Maps': { JA: 'Googleマップで開く', ZH_TW: '在 Google 地圖開啟', ZH_CN: '在 Google 地图打开', ES: 'Abrir en Google Maps', FR: 'Ouvrir dans Google Maps' },
+  'View location on Google Maps': { JA: 'Googleマップで位置を見る', ZH_TW: '在 Google 地圖查看位置', ZH_CN: '在 Google 地图查看位置', ES: 'Ver ubicación en Google Maps', FR: 'Voir l’emplacement sur Google Maps' },
+  'Dadaepo Market (Dadae Sea Park)': { JA: '多大浦市場（多大シーパーク）', ZH_TW: '多大浦市場（多大海洋公園）', ZH_CN: '多大浦市场（多大海洋公园）', ES: 'Mercado Dadaepo (Dadae Sea Park)', FR: 'Marché Dadaepo (Dadae Sea Park)' },
+  'Songjeong Market': { JA: '松亭市場', ZH_TW: '松亭市場', ZH_CN: '松亭市场', ES: 'Mercado Songjeong', FR: 'Marché Songjeong' },
+  'MUSEUM & EXPERIENCE TIP': { JA: '体験＆ミュージアム訪問のヒント', ZH_TW: '體驗＆博物館參觀小撇步', ZH_CN: '体验＆博物馆参观贴士', ES: 'CONSEJO PARA MUSEOS Y EXPERIENCIAS', FR: 'CONSEIL MUSÉES & EXPÉRIENCES' },
+  'Hide': { JA: '閉じる', ZH_TW: '收起', ZH_CN: '收起', ES: 'Ocultar', FR: 'Masquer' },
+  'Show': { JA: '表示する', ZH_TW: '展開', ZH_CN: '展开', ES: 'Mostrar', FR: 'Afficher' },
+  'Back': { JA: '戻る', ZH_TW: '返回', ZH_CN: '返回', ES: 'Volver', FR: 'Retour' },
+  'Back to Top': { JA: 'トップへ戻る', ZH_TW: '回到頂部', ZH_CN: '回到顶部', ES: 'Volver arriba', FR: 'Haut de page' },
+  'Back to previous page': { JA: '前のページへ戻る', ZH_TW: '返回上一頁', ZH_CN: '返回上一页', ES: 'Volver a la página anterior', FR: 'Retour à la page précédente' },
+  '← Back to course list': { JA: '← コース一覧へ戻る', ZH_TW: '← 返回路線列表', ZH_CN: '← 返回路线列表', ES: '← Volver a la lista de rutas', FR: '← Retour aux parcours' },
+  'Back to Barrier-Free Travel': { JA: 'バリアフリー旅行トップへ戻る', ZH_TW: '返回無障礙旅遊首頁', ZH_CN: '返回无障碍旅游首页', ES: 'Volver a Turismo Accesible', FR: 'Retour au Tourisme Accessible' },
 };
 
 /**
- * Pattern replacements for common composite strings (Exit numbers, Lines, Walking times, etc.)
+ * Pattern replacements for common composite strings (Exit numbers, Lines, Walking times, periodic market days, Day N, Busan districts, etc.)
  */
 function applyPatternLocalization(text: string, lang: TargetLang): string {
   let out = text;
@@ -234,6 +264,68 @@ function applyPatternLocalization(text: string, lang: TargetLang): string {
   const trimmed = out.trim();
   if (EXACT_PHRASE_DICTIONARY[trimmed]) {
     return out.replace(trimmed, EXACT_PHRASE_DICTIONARY[trimmed][lang]);
+  }
+
+  // Periodic 5-day market ordinal date schedules (e.g. "2nd, 7th, 12th, 17th, 22nd, 27th")
+  if (/^\d+(?:st|nd|rd|th)(?:,\s*\d+(?:st|nd|rd|th))+$/.test(trimmed)) {
+    const nums = trimmed.match(/\d+/g) || [];
+    if (nums.length > 0) {
+      const formatted =
+        lang === 'JA' ? `毎月 ${nums.join('・')}日` :
+        lang === 'ZH_TW' ? `每月 ${nums.join('、')} 日` :
+        lang === 'ZH_CN' ? `每月 ${nums.join('、')} 日` :
+        lang === 'ES' ? `Días ${nums.join(', ')}` :
+        `Les ${nums.join(', ')} du mois`;
+      return out.replace(trimmed, formatted);
+    }
+  }
+
+  // Day N itinerary filter pills (e.g. "Day 1", "Day 2")
+  const dayPillMatch = trimmed.match(/^Day\s+(\d+)$/i);
+  if (dayPillMatch) {
+    const n = dayPillMatch[1];
+    const formatted =
+      lang === 'JA' ? `${n}日目` :
+      lang === 'ZH_TW' ? `第 ${n} 天` :
+      lang === 'ZH_CN' ? `第 ${n} 天` :
+      lang === 'ES' ? `Día ${n}` :
+      `Jour ${n}`;
+    return out.replace(trimmed, formatted);
+  }
+
+  // Localize Busan district suffixes in romanized addresses for CJK languages
+  if ((lang === 'JA' || lang === 'ZH_TW' || lang === 'ZH_CN') && /,\s*Busan\b/.test(out)) {
+    const districtMap: Record<string, { JA: string; ZH_TW: string; ZH_CN: string }> = {
+      'Busanjin-gu': { JA: '釜山鎮区', ZH_TW: '釜山鎮區', ZH_CN: '釜山镇区' },
+      'Haeundae-gu': { JA: '海雲台区', ZH_TW: '海雲臺區', ZH_CN: '海云台区' },
+      'Jung-gu': { JA: '中区', ZH_TW: '中區', ZH_CN: '中区' },
+      'Dong-gu': { JA: '東区', ZH_TW: '東區', ZH_CN: '东区' },
+      'Seo-gu': { JA: '西区', ZH_TW: '西區', ZH_CN: '西区' },
+      'Nam-gu': { JA: '南区', ZH_TW: '南區', ZH_CN: '南区' },
+      'Buk-gu': { JA: '北区', ZH_TW: '北區', ZH_CN: '北区' },
+      'Sasang-gu': { JA: '沙上区', ZH_TW: '沙上區', ZH_CN: '沙上区' },
+      'Saha-gu': { JA: '沙下区', ZH_TW: '沙下區', ZH_CN: '沙下区' },
+      'Suyeong-gu': { JA: '水営区', ZH_TW: '水營區', ZH_CN: '水营区' },
+      'Yeonje-gu': { JA: '蓮堤区', ZH_TW: '蓮堤區', ZH_CN: '莲堤区' },
+      'Dongnae-gu': { JA: '東莱区', ZH_TW: '東萊區', ZH_CN: '东莱区' },
+      'Geumjeong-gu': { JA: '金井区', ZH_TW: '金井區', ZH_CN: '金井区' },
+      'Yeongdo-gu': { JA: '影島区', ZH_TW: '影島區', ZH_CN: '影岛区' },
+      'Gangseo-gu': { JA: '江西区', ZH_TW: '江西區', ZH_CN: '江西区' },
+      'Gijang-gun': { JA: '機張郡', ZH_TW: '機張郡', ZH_CN: '机张郡' },
+      'Gijang-eup': { JA: '機張邑', ZH_TW: '機張邑', ZH_CN: '机张邑' },
+      'Jangan-eup': { JA: '長安邑', ZH_TW: '長安邑', ZH_CN: '长安邑' },
+      'Cheolma-myeon': { JA: '鉄馬面', ZH_TW: '鐵馬面', ZH_CN: '铁马面' },
+    };
+    const m = trimmed.match(/^(.+?),\s*(?:(Gijang-eup|Jangan-eup|Cheolma-myeon),\s*)?(Busanjin-gu|Haeundae-gu|Jung-gu|Dong-gu|Seo-gu|Nam-gu|Buk-gu|Sasang-gu|Saha-gu|Suyeong-gu|Yeonje-gu|Dongnae-gu|Geumjeong-gu|Yeongdo-gu|Gangseo-gu|Gijang-gun),\s*Busan(?:\s*\((.+)\))?$/);
+    if (m) {
+      const streetPart = m[1];
+      const subTown = m[2] ? districtMap[m[2]]?.[lang] || m[2] : '';
+      const dist = districtMap[m[3]]?.[lang] || m[3];
+      const city = lang === 'JA' ? '釜山広域市' : lang === 'ZH_TW' ? '釜山廣域市' : '釜山广域市';
+      const note = m[4] ? ` (${applyPatternLocalization(m[4], lang)})` : '';
+      const formattedAddr = `${city} ${dist}${subTown ? ' ' + subTown : ''} ${streetPart}${note}`;
+      return out.replace(trimmed, formattedAddr);
+    }
   }
 
   if (lang === 'JA') {
@@ -378,15 +470,29 @@ const memCache: Record<TargetLang, Record<string, string>> = {
 let staticCacheLoaded = false;
 let staticCachePromise: Promise<void> | null = null;
 
-function ensureStaticPhraseCacheLoaded(): Promise<void> {
+export function ensureStaticPhraseCacheLoaded(): Promise<void> {
   if (staticCacheLoaded) return Promise.resolve();
   if (!staticCachePromise) {
     staticCachePromise = import('./staticPhraseCache.json')
       .then((mod) => {
         const data = mod.default || mod;
         for (const lang of ALL_TARGET_LANGS) {
-          if (data[lang]) {
-            memCache[lang] = { ...(data[lang] as Record<string, string>), ...memCache[lang] };
+          const langSource = data[lang] as Record<string, string> | undefined;
+          if (langSource) {
+            const expanded: Record<string, string> = { ...langSource };
+            // Also index parenthetical-stripped keys (e.g. clean street addresses & short map chip titles)
+            for (const [k, v] of Object.entries(langSource)) {
+              if (k.includes('(')) {
+                const strippedKey = k.replace(/\s*\([^)]*\)/g, '').trim();
+                if (strippedKey && !expanded[strippedKey]) {
+                  const strippedVal = v.replace(/\s*[（(][^）)]*[）)]\s*/g, ' ').replace(/\s+/g, ' ').trim();
+                  if (strippedVal) {
+                    expanded[strippedKey] = strippedVal;
+                  }
+                }
+              }
+            }
+            memCache[lang] = { ...expanded, ...memCache[lang] };
           }
         }
         staticCacheLoaded = true;
@@ -429,6 +535,8 @@ function loadCache(lang: TargetLang): Record<string, string> {
  */
 const reactBaseTextMap = new WeakMap<Text, string>();
 const domLocalizedTextMap = new WeakMap<Text, string>();
+const inputBasePlaceholderMap = new WeakMap<HTMLInputElement, string>();
+const inputLocalizedPlaceholderMap = new WeakMap<HTMLInputElement, string>();
 
 /**
  * React hook that keeps all visible DOM text nodes naturally localized
@@ -550,6 +658,43 @@ export function useDomLocalizer(language: Language) {
 
         current = walker.nextNode();
       }
+
+      // Also localize input placeholders (e.g. search bars in Barrier-Free & Festival Calendar views)
+      const inputs = root.querySelectorAll<HTMLInputElement>('input[placeholder]');
+      inputs.forEach((inp) => {
+        if (inp.closest('[translate="no"]') || inp.closest('[data-no-localize="true"]')) return;
+        const curPh = inp.getAttribute('placeholder') || '';
+        if (!inputBasePlaceholderMap.has(inp) || curPh !== inputLocalizedPlaceholderMap.get(inp)) {
+          inputBasePlaceholderMap.set(inp, curPh);
+          inputLocalizedPlaceholderMap.delete(inp);
+        }
+        const basePh = inputBasePlaceholderMap.get(inp) ?? curPh;
+        if (language === 'KR' || language === 'EN') {
+          if (inputLocalizedPlaceholderMap.has(inp)) {
+            if (inp.getAttribute('placeholder') !== basePh) {
+              inp.setAttribute('placeholder', basePh);
+            }
+            inputLocalizedPlaceholderMap.delete(inp);
+          }
+        } else {
+          const targetLang: TargetLang = language;
+          const cache = loadCache(targetLang);
+          const trimmedPh = basePh.trim();
+          const exactMatch = EXACT_PHRASE_DICTIONARY[trimmedPh];
+          const cachedMatch = cache[trimmedPh];
+          const nextPh = exactMatch
+            ? exactMatch[targetLang]
+            : cachedMatch
+              ? polishNativeTerminology(cachedMatch, targetLang)
+              : applyPatternLocalization(basePh, targetLang);
+          if (nextPh !== basePh) {
+            if (inp.getAttribute('placeholder') !== nextPh) {
+              inp.setAttribute('placeholder', nextPh);
+            }
+            inputLocalizedPlaceholderMap.set(inp, nextPh);
+          }
+        }
+      });
     };
 
     processDomTree();

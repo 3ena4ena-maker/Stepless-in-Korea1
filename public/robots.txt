@@ -63,12 +63,18 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-# 5. Google AdSense Review & Ad Crawler (구글 애드센스 심사 및 광고 크롤러)
+# 5. Google AdSense Review, Ads.txt & Ad Crawler (구글 애드센스 심사·ads.txt·광고 크롤러)
+User-agent: Google-adstxt
+Allow: /
+Allow: /ads.txt
 User-agent: Mediapartners-Google
 Allow: /
+Allow: /ads.txt
 User-agent: Mediapartners-Google*
 Allow: /
 User-agent: Google-Display-Ads-Bot
+Allow: /
+User-agent: GoogleOther
 Allow: /
 
 # 6. AI Search & Generative Engine Optimization (GEO): ChatGPT, Perplexity, Gemini, Claude, Copilot, Meta AI

@@ -1380,19 +1380,17 @@ export default function SubwayStationMap({ station, language, focusedExitCoords,
       {/* Map display block */}
       <div className="w-full h-[320px] relative bg-slate-50 border-b border-slate-100 transition-all duration-300">
         
-        {/* Floating Map Control Panel - ONLY show retry in fallback Leaflet mode */}
+        {/* Floating Map Control Panel - ONLY show retry in KR admin/custom client ID fallback mode */}
         <div className="absolute top-3 left-3 z-[1000] flex flex-wrap gap-2">
-          {useLeaflet && (language === 'KR' || isOriginAuthorizedForGoogleMaps()) && (
+          {useLeaflet && language === 'KR' && (
             <button
               onClick={() => {
                 setUseLeaflet(false);
                 setNaverAuthFailed(false);
-                setGoogleMapsFailed(false);
-                (window as any).GOOGLE_MAPS_AUTH_FAILED = false;
               }}
               className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white shadow-md hover:bg-blue-700 rounded-full text-xs font-bold transition-all cursor-pointer"
             >
-              🗺️ {language === 'KR' ? '네이버 지도로 다시 시도' : 'Retry Google Maps'}
+              🗺️ 네이버 지도로 다시 시도
             </button>
           )}
 

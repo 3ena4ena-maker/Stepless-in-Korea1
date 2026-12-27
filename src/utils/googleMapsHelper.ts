@@ -5,6 +5,71 @@ import { getStationCrosswalkPoints, CrosswalkPoint } from './crosswalkData';
 const DEFAULT_GOOGLE_MAPS_API_KEY = 'AIzaSyDEKgT4EZLHN5agdtkadl7q8NHaeO_g4DE';
 
 let googleMapsLoadPromise: Promise<boolean> | null = null;
+let googleMapsDomObserverInstalled = false;
+
+interface GoogleMapsWindow extends Window {
+  GOOGLE_MAPS_AUTH_FAILED?: boolean;
+  __googleMapsAuthListeners?: Array<() => void>;
+  triggerGoogleMapsAuthFailure?: (reason?: string) => void;
+  gm_authFailure?: () => void;
+  onGoogleMapsAuthFailed?: () => void;
+  google?: { maps?: { Map?: unknown } };
+}
+
+export function triggerGoogleMapsAuthFailure(reason?: string): void {
+  if (typeof window === 'undefined') return;
+  const win = window as GoogleMapsWindow;
+  if (typeof win.triggerGoogleMapsAuthFailure === 'function') {
+    win.triggerGoogleMapsAuthFailure(reason);
+    return;
+  }
+  win.GOOGLE_MAPS_AUTH_FAILED = true;
+  if (typeof win.onGoogleMapsAuthFailed === 'function') {
+    try { win.onGoogleMapsAuthFailed(); } catch {}
+  }
+  if (Array.isArray(win.__googleMapsAuthListeners)) {
+    win.__googleMapsAuthListeners.slice().forEach((fn) => {
+      try { fn(); } catch {}
+    });
+  }
+}
+
+function hasBrokenGoogleMapsDomOverlay(): boolean {
+  if (typeof document === 'undefined') return false;
+  return Boolean(
+    document.querySelector(
+      '.gm-err-container, .gm-err-content, .gm-err-autocomplete, .gm-style .dismissButton, a[href*="g.co/dev/maps"]'
+    )
+  );
+}
+
+export function installGoogleMapsDomErrorWatch(): void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  const win = window as GoogleMapsWindow;
+  if (win.GOOGLE_MAPS_AUTH_FAILED) return;
+
+  if (hasBrokenGoogleMapsDomOverlay()) {
+    triggerGoogleMapsAuthFailure('dom-overlay-detected');
+    return;
+  }
+
+  if (googleMapsDomObserverInstalled) return;
+  const target = document.body || document.documentElement;
+  if (!target) return;
+
+  googleMapsDomObserverInstalled = true;
+  const observer = new MutationObserver(() => {
+    if (win.GOOGLE_MAPS_AUTH_FAILED) {
+      observer.disconnect();
+      return;
+    }
+    if (hasBrokenGoogleMapsDomOverlay()) {
+      observer.disconnect();
+      triggerGoogleMapsAuthFailure('dom-mutation-gm-err');
+    }
+  });
+  observer.observe(target, { childList: true, subtree: true });
+}
 
 export function getGoogleMapsLocale(language: Language): string {
   switch (language) {
@@ -27,11 +92,17 @@ export function getGoogleMapsLocale(language: Language): string {
 
 export function subscribeGoogleMapsAuthFailure(listener: () => void): () => void {
   if (typeof window === 'undefined') return () => {};
-  const win = window as Window & { __googleMapsAuthListeners?: Array<() => void> };
+  const win = window as GoogleMapsWindow;
+  installGoogleMapsDomErrorWatch();
   if (!Array.isArray(win.__googleMapsAuthListeners)) {
     win.__googleMapsAuthListeners = [];
   }
   win.__googleMapsAuthListeners.push(listener);
+  if (win.GOOGLE_MAPS_AUTH_FAILED) {
+    queueMicrotask(() => {
+      try { listener(); } catch {}
+    });
+  }
   return () => {
     if (!Array.isArray(win.__googleMapsAuthListeners)) return;
     win.__googleMapsAuthListeners = win.__googleMapsAuthListeners.filter((fn) => fn !== listener);
@@ -40,21 +111,25 @@ export function subscribeGoogleMapsAuthFailure(listener: () => void): () => void
 
 export function isGoogleMapsReady(): boolean {
   if (typeof window === 'undefined') return false;
-  const win = window as Window & { GOOGLE_MAPS_AUTH_FAILED?: boolean; google?: { maps?: { Map?: unknown } } };
-  if (win.GOOGLE_MAPS_AUTH_FAILED) return false;
-  return Boolean(win.google?.maps && typeof win.google.maps.Map === 'function');
+  const win = window as GoogleMapsWindow;
+  if (win.GOOGLE_MAPS_AUTH_FAILED || hasBrokenGoogleMapsDomOverlay()) {
+    if (!win.GOOGLE_MAPS_AUTH_FAILED) {
+      triggerGoogleMapsAuthFailure('isGoogleMapsReady-overlay');
+    }
+    return false;
+  }
+  const ready = Boolean(win.google?.maps && typeof win.google.maps.Map === 'function');
+  if (ready) {
+    installGoogleMapsDomErrorWatch();
+  }
+  return ready;
 }
 
 export function loadGoogleMapsApi(language: Language = 'EN'): Promise<boolean> {
   if (typeof window === 'undefined') return Promise.resolve(false);
 
-  const win = window as Window & {
-    GOOGLE_MAPS_AUTH_FAILED?: boolean;
-    __googleMapsAuthListeners?: Array<() => void>;
-    gm_authFailure?: () => void;
-    onGoogleMapsAuthFailed?: () => void;
-    google?: { maps?: { Map?: unknown } };
-  };
+  const win = window as GoogleMapsWindow;
+  installGoogleMapsDomErrorWatch();
 
   if (win.GOOGLE_MAPS_AUTH_FAILED) {
     return Promise.resolve(false);

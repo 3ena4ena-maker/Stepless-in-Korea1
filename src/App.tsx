@@ -109,11 +109,12 @@ export function categoryToUrlSlug(cat: string | null | undefined): string {
 
 import StationSearchBar, { searchStations } from './components/StationSearchBar';
 import { AdSenseUnit, AdEligibilityParams } from './components/AdSenseManager';
+import { lazyPreloadable } from './utils/lazyPreloadable';
 
-const BusanItinerariesView = lazy(() => import('./components/BusanItinerariesView'));
-const SiteIntroductionView = lazy(() => import('./components/SiteIntroductionView'));
-const SubwayStationMap = lazy(() => import('./components/SubwayStationMap'));
-const StationBarrierFreeCard = lazy(() =>
+export const BusanItinerariesView = lazyPreloadable(() => import('./components/BusanItinerariesView'));
+export const SiteIntroductionView = lazyPreloadable(() => import('./components/SiteIntroductionView'));
+export const SubwayStationMap = lazyPreloadable(() => import('./components/SubwayStationMap'));
+export const StationBarrierFreeCard = lazyPreloadable(() =>
   import('./components/StationBarrierFreeCard').then((m) => ({ default: m.StationBarrierFreeCard }))
 );
 
@@ -320,7 +321,7 @@ export default function App() {
   useEffect(() => {
     if (
       typeof window === 'undefined' ||
-      (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')
+      ((window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') || window.location.port !== '3000')
     ) {
       return;
     }
@@ -460,8 +461,10 @@ export default function App() {
 
     // Idle background prefetch of major subviews AFTER initial screen is painted & interactive
     const idlePrefetch = () => {
-      import('./components/BusanItinerariesView').catch(() => {});
-      import('./components/SubwayStationMap').catch(() => {});
+      BusanItinerariesView.preload().catch(() => {});
+      SubwayStationMap.preload().catch(() => {});
+      StationBarrierFreeCard.preload().catch(() => {});
+      SiteIntroductionView.preload().catch(() => {});
     };
     const win = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
@@ -1333,8 +1336,33 @@ export default function App() {
     translatingIdsRef.current = translatingIds;
   }, [translatingIds]);
 
+  const isLocalBackendHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+    window.location.port === '3000';
+
   useEffect(() => {
     if (language !== 'EN') return;
+
+    // On static production hosting (Cloudflare Pages), resolve synchronously via verified local translator with 0 network requests
+    if (!isLocalBackendHost) {
+      let changed = false;
+      const nextMap = { ...translatedRecsRef.current };
+      recommendations.forEach((rec) => {
+        if (!nextMap[rec.id]) {
+          nextMap[rec.id] = translateRecommendation(rec, 'EN');
+          changed = true;
+        }
+      });
+      if (changed) {
+        translatedRecsRef.current = nextMap;
+        setTranslatedRecs(nextMap);
+        try {
+          localStorage.setItem('busan_traveler_recs_en', JSON.stringify(nextMap));
+        } catch {}
+      }
+      return;
+    }
 
     // Use a local copy to prevent duplicate network calls in the exact same loop tick
     const currentFetching = { ...translatingIdsRef.current };
@@ -1393,10 +1421,20 @@ export default function App() {
         translatingIdsRef.current[rec.id] = false;
       });
     });
-  }, [language, recommendations]);
+  }, [language, recommendations, isLocalBackendHost]);
 
   const handleManualTranslate = (rec: TravelerRecommendation) => {
     if (translatingIds[rec.id]) return;
+
+    if (!isLocalBackendHost) {
+      const fallback = translateRecommendation(rec, 'EN');
+      setTranslatedRecs(prev => {
+        const updated = { ...prev, [rec.id]: fallback };
+        try { localStorage.setItem('busan_traveler_recs_en', JSON.stringify(updated)); } catch {}
+        return updated;
+      });
+      return;
+    }
 
     setTranslatingIds(prev => ({ ...prev, [rec.id]: true }));
     translatingIdsRef.current[rec.id] = true;
@@ -1481,6 +1519,16 @@ export default function App() {
     setNewRecStation('');
     setNewRecContent('');
 
+    if (!isLocalBackendHost) {
+      const fallback = translateRecommendation(newRec, 'EN');
+      setTranslatedRecs(prev => {
+        const updated = { ...prev, [newId]: fallback };
+        try { localStorage.setItem('busan_traveler_recs_en', JSON.stringify(updated)); } catch {}
+        return updated;
+      });
+      return;
+    }
+
     // 2. Synchronize with server-side JSON database in the background
     fetch("/api/recommendations", {
       method: "POST",
@@ -1537,13 +1585,19 @@ export default function App() {
 
   const handleDeleteRecommendation = (id: string) => {
     // Delete from state immediately (Optimistic UI)
-    setRecommendations(prev => prev.filter(rec => rec.id !== id));
+    setRecommendations(prev => {
+      const updated = prev.filter(rec => rec.id !== id);
+      try { localStorage.setItem('busan_traveler_recs', JSON.stringify(updated)); } catch {}
+      return updated;
+    });
     setMyRecIds(prev => {
       const updated = prev.filter(item => item !== id);
       localStorage.setItem('busan_my_rec_ids', JSON.stringify(updated));
       return updated;
     });
     setDeleteConfId(null);
+
+    if (!isLocalBackendHost) return;
 
     // Call server to persist deletion
     fetch(`/api/recommendations/${id}`, {
@@ -1558,8 +1612,18 @@ export default function App() {
     const isUpvoting = !hasUpvoted[id];
 
     // Optimistic UI updates
-    setHasUpvoted(prev => ({ ...prev, [id]: isUpvoting }));
-    setRecommendations(prev => prev.map(rec => rec.id === id ? { ...rec, upvotes: Math.max(0, rec.upvotes + (isUpvoting ? 1 : -1)) } : rec));
+    setHasUpvoted(prev => {
+      const updated = { ...prev, [id]: isUpvoting };
+      try { localStorage.setItem('busan_traveler_upvotes', JSON.stringify(updated)); } catch {}
+      return updated;
+    });
+    setRecommendations(prev => {
+      const updated = prev.map(rec => rec.id === id ? { ...rec, upvotes: Math.max(0, rec.upvotes + (isUpvoting ? 1 : -1)) } : rec);
+      try { localStorage.setItem('busan_traveler_recs', JSON.stringify(updated)); } catch {}
+      return updated;
+    });
+
+    if (!isLocalBackendHost) return;
 
     // Persist upvote count on server
     fetch(`/api/recommendations/${id}/upvote`, {

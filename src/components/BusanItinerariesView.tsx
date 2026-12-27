@@ -61,9 +61,14 @@ import { SpotTicketBookingRow } from './BusanAffiliateQuickBar';
 import { matchTourApiSpotId, resolvePlaceTargetId } from '../services/tourApiCommon';
 import { getKoreaTourApiPlaceDetail } from '../data/koreaTourApiPlaceDetails';
 import { useMyRoute } from '../services/myRouteService';
-const BusanEventsCalendarView = React.lazy(() => import('./BusanEventsCalendarView'));
-const BarrierFreeTourApiView = React.lazy(() => import('./BarrierFreeTourApiView'));
-const MyTravelRouteMapView = React.lazy(() => import('./MyTravelRouteMapView'));
+import { lazyPreloadable } from '../utils/lazyPreloadable';
+
+export const BusanEventsCalendarViewLazy = lazyPreloadable(() => import('./BusanEventsCalendarView'));
+export const BarrierFreeTourApiViewLazy = lazyPreloadable(() => import('./BarrierFreeTourApiView'));
+export const MyTravelRouteMapViewLazy = lazyPreloadable(() => import('./MyTravelRouteMapView'));
+const BusanEventsCalendarView = BusanEventsCalendarViewLazy;
+const BarrierFreeTourApiView = BarrierFreeTourApiViewLazy;
+const MyTravelRouteMapView = MyTravelRouteMapViewLazy;
 
 export const getStepIllustrationType = (titleKo: string, cat: string): 'temple' | 'park' | 'food' | 'cafe' | 'sea' | 'transit' | 'village' | 'history' | 'culture' | 'default' => {
   const normalized = titleKo.toLowerCase();
@@ -5643,7 +5648,7 @@ case 'EXPERIENCE': {
                               {/* Market Day (장날) - 5일장에만 표시, 상설시장은 표시 생략 */}
                               {isFiveDayMarket(step) && (step.marketDayKo || step.marketDayEn) && (
                                 <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-left">
-                                  <span className="font-semibold text-slate-500">
+                                  <span className="font-semibold text-slate-500 shrink-0 whitespace-nowrap">
                                     {language === 'KR' ? '장날' : 'Market Day'}
                                   </span>
                                   <span className="text-slate-300">·</span>
