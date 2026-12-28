@@ -156,8 +156,8 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         icon: 'Compass',
         addressRoadKo: '부산광역시 해운대구 우동 해운대해변로 264',
         addressRoadEn: '264 Haeundaehaebyeon-ro, Haeundae-gu, Busan',
-        stationInfoKo: '지하철 2호선 해운대역 3·5번 출구 도보 7분, 무단차 해변 데크길',
-        stationInfoEn: 'Subway Line 2 Haeundae Station Exit 3 or 5, 7 mins flat walk to the beach boardwalk.',
+        stationInfoKo: '지하철 2호선 해운대역 5·7번(2·4·5·7번) 출구 엘리베이터 도보 7분, 무단차 해변 데크길',
+        stationInfoEn: 'Subway Line 2 Haeundae Station Exits 5 & 7 (2/4/5/7) elevators, 7 mins flat walk to the beach boardwalk.',
         firstImage: 'https://tong.visitkorea.or.kr/cms/resource/47/4105447_image2_1.jpg',
         naverMapUrl: 'https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5',
         googleMapUrl: 'https://maps.google.com/?q=%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5'
@@ -236,8 +236,8 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         icon: 'Sunset',
         addressRoadKo: '부산광역시 수영구 광안해변로 219',
         addressRoadEn: '219 Gwanganhaebyeon-ro, Suyeong-gu, Busan',
-        stationInfoKo: '지하철 2호선 광안역 3·5번 출구 도보 10분, 해변 평탄 산책로',
-        stationInfoEn: 'Subway Line 2 Gwangan Station Exit 3 or 5, 10 mins flat walk to the beach.',
+        stationInfoKo: '지하철 2호선 광안역 5·6번 출구 엘리베이터 도보 10분, 해변 평탄 산책로',
+        stationInfoEn: 'Subway Line 2 Gwangan Station Exits 5 & 6 elevators, 10 mins flat walk to the beach.',
         firstImage: 'https://tong.visitkorea.or.kr/cms/resource/45/3311245_image2_1.jpg',
         naverMapUrl: 'https://map.naver.com/p/search/%EA%B4%91%EC%95%88%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5',
         googleMapUrl: 'https://maps.google.com/?q=%EA%B4%91%EC%95%88%EB%A6%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5'
@@ -468,8 +468,8 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         icon: 'Coffee',
         addressRoadKo: '부산광역시 수영구 광안해변로 179 1층',
         addressRoadEn: '1F, 179 Gwanganhaebyeon-ro, Suyeong-gu, Busan',
-        stationInfoKo: '지하철 2호선 금련산역 1·3번 출구 · 광안역 3·5번 출구 도보 7분 (광안리 해변 평지 산책로)',
-        stationInfoEn: 'Subway Line 2 Geumnyeonsan Station Exit 1/3 or Gwangan Station Exit 3/5, 7 mins flat walk.',
+        stationInfoKo: '지하철 2호선 금련산역 3·4번 출구 · 광안역 5·6번 출구 엘리베이터 도보 7분 (광안리 해변 평지 산책로)',
+        stationInfoEn: 'Subway Line 2 Geumnyeonsan Station Exits 3 & 4 or Gwangan Station Exits 5 & 6 elevators, 7 mins flat walk.',
         firstImage: 'https://tong.visitkorea.or.kr/cms/resource/45/3311245_image2_1.jpg',
         naverMapUrl: 'https://map.naver.com/p/search/%EA%B9%8C%EC%82%AC%EB%B6%80%EC%82%AC%EB%85%B8%20%EA%B4%91%EC%95%88',
         googleMapUrl: 'https://maps.google.com/?q=%EA%B9%8C%EC%82%AC%EB%B6%80%EC%82%AC%EB%85%B8%20%EA%B4%91%EC%95%88'
@@ -529,8 +529,8 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         descKo: '남포동 광복로 시내로 돌아와 에스컬레이터를 타고 용두산공원에 올라 화려하게 빛나는 부산타워와 원도심 밤바다 야경을 관람하며 첫날을 마무리합니다.',
         descEn: 'Return to Nampo-dong, take the escalator up to Yongdusan Park, and enjoy panoramic night views from Busan Tower.',
         icon: 'Night',
-        stationInfoKo: '남포역(1호선) 1번, 3번 출구 인근 에스컬레이터 이용',
-        stationInfoEn: 'Nampo Station (Line 1) Exit 1 or 3, direct escalator access.'
+        stationInfoKo: '남포역(1호선) 7번 출구 에스컬레이터 및 광복로 용두산공원 에스컬레이터 연계',
+        stationInfoEn: 'Nampo Station (Line 1) Exit 7 escalator and Gwangbok-ro Yongdusan escalator access.'
       },
       {
         time: 'Day 2 (09:30 - 12:00)',
@@ -539,8 +539,8 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         descKo: '2호선을 타고 광안리로 이동하여 드넓은 광안대교를 배경으로 시원한 바닷바람과 함께 모래사장 데크길을 여유롭게 산책하고 예쁜 해변 카페에서 아침 여유를 누립니다.',
         descEn: 'Head to Gwangalli via Line 2. Stroll along the flat boardwalk with stunning views of Gwangan Bridge and relax at beachfront cafes.',
         icon: 'Walk',
-        stationInfoKo: '광안역(2호선) 3번, 5번 출구 해변 방향 도보 10분',
-        stationInfoEn: 'Gwangan Station (Line 2) Exit 3 or 5, 10 mins walk to beach.'
+        stationInfoKo: '광안역(2호선) 5번, 6번 출구 엘리베이터 해변 방향 도보 10분',
+        stationInfoEn: 'Gwangan Station (Line 2) Exits 5 & 6 elevators, 10 mins walk to beach.'
       },
       {
         time: 'Day 2 (12:30 - 15:00)',
@@ -549,8 +549,8 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         descKo: '광안리에서 해운대로 이동해 해변 송림공원 산책로와 동백섬 데크길을 따라 걸으며 누리마루 APEC하우스를 탐방하고 구남로 맛집거리에서 맛있는 점심 식사를 즐깁니다.',
         descEn: 'Move to Haeundae, stroll around Dongbaekseom pine-tree trails to APEC House, and have lunch along Gunam-ro food street.',
         icon: 'Food',
-        stationInfoKo: '해운대역(2호선) 3번, 5번 출구 또는 동백역 1번 출구',
-        stationInfoEn: 'Haeundae Station (Line 2) Exit 3 or 5, or Dongbaek Station Exit 1.'
+        stationInfoKo: '해운대역(2호선) 5·7번(2·4·5·7번) 출구 엘리베이터 또는 동백역 4번 출구 엘리베이터',
+        stationInfoEn: 'Haeundae Station (Line 2) Exits 5 & 7 elevators, or Dongbaek Station Exit 4 elevator.'
       },
       {
         time: 'Day 2 (15:30 - 18:00)',
@@ -618,8 +618,8 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         descKo: '에스컬레이터와 엘리베이터로 편안하게 올라가 부산 원도심과 바다의 화려한 밤바다 야경을 감상합니다.',
         descEn: 'Ascend via escalator to enjoy night vistas of Busan harbour.',
         icon: 'Sunset',
-        stationInfoKo: '지하철 1호선 남포역 1번 출구 에스컬레이터',
-        stationInfoEn: 'Line 1 Nampo Stn Exit 1.'
+        stationInfoKo: '남포역(1호선) 7번 출구 에스컬레이터 및 광복로 용두산공원 에스컬레이터 연계',
+        stationInfoEn: 'Nampo Station (Line 1) Exit 7 escalator and Gwangbok-ro Yongdusan escalator access.'
       },
       // Day 2: 서면 & 광안리 권역
       {
@@ -640,8 +640,8 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         descKo: '드넓은 광안대교 오션뷰가 펼쳐진 모래사장 산책로를 거닐며 턱 없는 오션뷰 카페에서 여유로운 티타임을 가집니다.',
         descEn: 'Enjoy unobstructed ocean views of Gwangan Bridge from flat beachfront promenades and barrier-free cafes.',
         icon: 'Walk',
-        stationInfoKo: '지하철 2호선 광안역 3번, 5번 출구 해변 방향',
-        stationInfoEn: 'Line 2 Gwangan Stn Exit 3 or 5 toward beach.'
+        stationInfoKo: '지하철 2호선 광안역 5번, 6번 출구 엘리베이터 해변 방향',
+        stationInfoEn: 'Line 2 Gwangan Stn Exits 5 & 6 elevators toward beach.'
       },
       {
         time: 'Day 2 (17:00 - 20:00)',
@@ -740,8 +740,8 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         descKo: '에스컬레이터와 엘리베이터로 편안하게 올라가 부산 원도심과 밤바다의 야경을 감상합니다.',
         descEn: 'Ascend via escalator to enjoy breathtaking night vistas of Busan harbour.',
         icon: 'Sunset',
-        stationInfoKo: '지하철 1호선 남포역 1번 출구 에스컬레이터',
-        stationInfoEn: 'Line 1 Nampo Exit 1 escalator link.'
+        stationInfoKo: '남포역(1호선) 7번 출구 에스컬레이터 및 광복로 용두산공원 에스컬레이터 연계',
+        stationInfoEn: 'Nampo Station (Line 1) Exit 7 escalator and Gwangbok-ro Yongdusan escalator access.'
       },
 
       // Day 2: 서면 & 센텀·해운대
@@ -827,8 +827,8 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
         descKo: '주말 밤 광안리 하늘을 수놓는 드론쇼와 밤바다 버스킹을 턱 없는 넓은 광장에서 편안하게 관람합니다.',
         descEn: 'Watch the brilliant weekend drone choreography from flat barrier-free beach plazas.',
         icon: 'Sunset',
-        stationInfoKo: '지하철 2호선 광안역 3번·5번 출구',
-        stationInfoEn: 'Line 2 Gwangan Exit 3 or 5.'
+        stationInfoKo: '지하철 2호선 광안역 5번·6번 출구 엘리베이터',
+        stationInfoEn: 'Line 2 Gwangan Exits 5 & 6 elevators.'
       },
 
       // Day 4: 서부산 & 출발
@@ -1375,8 +1375,8 @@ export const BUSAN_ITINERARIES: ItineraryCourse[] = [
             nameEn: 'Gwangalli Branch',
             addressKo: '부산 수영구 광안로 63',
             addressEn: '63 Gwangan-ro, Suyeong-gu, Busan',
-            stationInfoKo: '지하철 2호선 광안역 3·5번 출구 / 광안리 해변 사거리',
-            stationInfoEn: 'Subway Line 2 Gwangan Station Exit 3/5',
+            stationInfoKo: '지하철 2호선 광안역 5·6번 출구 엘리베이터 / 광안리 해변 사거리',
+            stationInfoEn: 'Subway Line 2 Gwangan Station Exits 5 & 6 elevators',
             naverMapUrl: 'https://map.naver.com/v5/search/%EC%88%98%EB%B3%80%EC%B5%9C%EA%B3%A0%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EA%B4%91%EC%95%88%EC%A0%90',
             googleMapUrl: 'https://www.google.com/maps/search/?api=1&query=%EC%88%98%EB%B3%80%EC%B5%9C%EA%B3%A0%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EA%B4%91%EC%95%88%EC%A0%90'
           },

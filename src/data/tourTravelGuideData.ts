@@ -190,13 +190,13 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
     whyRecommendDescKo: '광안리 해변 도로는 차도와 보도의 단차가 완전히 분리된 평지 보행로로 조성되어 있습니다. 해변을 따라 펼쳐진 수많은 오션뷰 카페와 레스토랑의 1층이 턱 없는 개방형 구조를 갖추고 있어 휠체어와 유모차도 손쉽게 테라스 좌석을 이용할 수 있습니다. 특히 매주 토요일 밤 펼쳐지는 광안리 M 드론라이트쇼를 해변 전 구역의 평탄 보도 어디서나 편안하게 관람할 수 있습니다.',
     whyRecommendDescEn: 'Gwangalli features completely level sidewalks separated from road traffic. Many ground-floor cafes along the promenade offer step-free terrace seating for wheelchairs and strollers. The Saturday night Drone Light Show can be viewed from anywhere along the flat boardwalk.',
     steplessKeyValuesKo: [
-      '광안역 1번 EV ➔ 광안로 600m 완만 일직선 보도로 해변 진입',
+      '광안역 5·6번 EV ➔ 광안로 600m 완만 일직선 보도로 해변 진입',
       '해변 전체 1.2km 구간 단차 없는 수평 테라스 보행로',
       '해변 중앙 및 만남의 광장에 장애인 전용 화장실 3곳 밀집',
       '광안리 관광안내소 수동 휠체어 무료 대여 지원'
     ],
     steplessKeyValuesEn: [
-      'Direct 600m gentle straight walk from Gwangan Stn Exit 1 EV to the beach',
+      'Direct 600m gentle straight walk from Gwangan Stn Exits 5 & 6 EV to the beach',
       '1.2km step-free seaside promenade stretching across the entire shore',
       '3 accessible handicap restrooms located at central beach and Meeting Plaza',
       'Free manual wheelchair rentals at Gwangalli Tourist Information Desk'
@@ -240,10 +240,10 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
         step: 1,
         typeKo: '지하철 하차',
         typeEn: 'Subway Exit',
-        titleKo: '광안역(2호선) 1번 출구 엘리베이터',
-        titleEn: 'Gwangan Station (Line 2) Exit 1 Elevator',
-        descKo: '1번 출구 엘리베이터를 이용해 지상으로 올라와 바다 방향(남쪽)으로 돌아섭니다.',
-        descEn: 'Take Line 2 Gwangan Station Exit 1 elevator to ground level and head south toward the sea.',
+        titleKo: '광안역(2호선) 5·6번 출구 엘리베이터',
+        titleEn: 'Gwangan Station (Line 2) Exits 5 & 6 Elevators',
+        descKo: '5·6번 출구 엘리베이터를 이용해 지상으로 올라와 바다 방향(남쪽)으로 돌아섭니다.',
+        descEn: 'Take Line 2 Gwangan Station Exit 5 or 6 elevator to ground level and head south toward the sea.',
         icon: 'Train'
       },
       {
@@ -269,7 +269,7 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
     ],
     preVisitChecklistKo: [
       '토요일 저녁 드론쇼 관람 시(하절기 20시/22시, 동절기 19시/21시) 인파가 집중되므로 30분 전 도착 권장',
-      '광안역 1번 출구에서 해변까지는 도보 약 8분이 소요되므로 날씨가 더운 날에는 양산/모자 지참',
+      '광안역 5·6번 출구에서 해변까지는 도보 약 8분이 소요되므로 날씨가 더운 날에는 양산/모자 지참',
       '해변 횡단보도 건널 때 유도블록과 턱 낮춤 경사로 위치 확인'
     ],
     preVisitChecklistEn: [
@@ -307,7 +307,7 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
     ],
     steplessKeyValuesEn: [
       'Direct 120m flat route from BEXCO Station Exit 7 EV to Exhibition Hall 1',
-      'Direct ramp connection from Exit 5 EV to Busan Museum of Art',
+      'Direct ramp connection from Exit 6 EV to Busan Museum of Art',
       '12 large elevators across all floors & electric wheelchair fast chargers',
       'Accessible automatic restrooms and nursery rooms on every floor'
     ],
@@ -520,13 +520,13 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
     whyRecommendDescKo: '산 위에 위치한 공원이지만, 광복로 쇼핑거리에서 공원 정상 광장까지 연결되는 수직 엘리베이터 타워가 설치되어 있어 계단을 오를 필요가 전혀 없습니다. 공원 정상부는 완전히 평평한 광장으로 조성되어 있으며, 부산타워 120m 전망대까지 고속 승강기로 올라가 360도 부산 원도심과 영도, 부산항 대교의 파노라마를 감상할 수 있습니다.',
     whyRecommendDescEn: 'Though located on a hill, a vertical elevator tower links Gwangbok-ro shopping street directly to the park top, requiring zero hill climbing. The hilltop is a flat plaza, and Busan Tower high-speed elevators transport visitors up 120m for 360-degree port panoramas.',
     steplessKeyValuesKo: [
-      '남포역 1번 EV ➔ 광복로 완만 보도 ➔ 용두산 수직 엘리베이터 타워 탑승',
+      '남포역 4·8·10번 EV(7번 에스컬레이터) ➔ 광복로 완만 보도 ➔ 용두산 수직 엘리베이터 타워 탑승',
       '공원 정상 광장 전체 100% 수평 보행로 조성',
       '부산타워 전망대 관람 전용 고속 승강기 가동',
       '공원 관리사무소 수동 휠체어 대여 및 장애인 화장실 완비'
     ],
     steplessKeyValuesEn: [
-      'Nampo Stn Exit 1 EV ➔ Gwangbok-ro path ➔ Vertical park elevator tower to summit',
+      'Nampo Stn Exits 4/8/10 EV (Exit 7 Escalator) ➔ Gwangbok-ro path ➔ Vertical park elevator tower to summit',
       '100% level ground across the entire summit plaza',
       'High-speed accessible elevators to Busan Tower observation deck',
       'Wheelchair rentals at park office and accessible restrooms on plaza'
@@ -570,10 +570,10 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
         step: 1,
         typeKo: '지하철 하차',
         typeEn: 'Subway Exit',
-        titleKo: '남포역(1호선) 1번 출구 엘리베이터',
-        titleEn: 'Nampo Station Exit 1 Elevator',
-        descKo: '1번 출구 엘리베이터로 지상에 나와 광복로 패션거리 방향으로 완만하게 직진합니다.',
-        descEn: 'Take Exit 1 elevator to ground level and proceed along gentle Gwangbok-ro street.',
+        titleKo: '남포역(1호선) 4번·8·10번 출구 엘리베이터 (7번 에스컬레이터)',
+        titleEn: 'Nampo Station Exits 4, 8 & 10 Elevators (Exit 7 Escalator)',
+        descKo: '4번 출구 엘리베이터(또는 7번 에스컬레이터)로 지상에 나와 광복로 패션거리 방향으로 완만하게 직진합니다.',
+        descEn: 'Take Exit 4 elevator (or Exit 7 escalator) to ground level and proceed along gentle Gwangbok-ro street.',
         icon: 'Train'
       },
       {
@@ -627,16 +627,16 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
     oneLineSummaryEn: 'A magical sunset coastal wetland featuring 100% flat boardwalks right from the subway exit.',
     whyRecommendTitleKo: 'Stepless가 다대포해수욕장을 추천하는 이유',
     whyRecommendTitleEn: 'Why Stepless Recommends Dadaepo Beach',
-    whyRecommendDescKo: '부산의 지하철 종착역 중 바다와 가장 완벽하게 맞닿아 있는 곳입니다. 다대포해수욕장역 1번 출구 엘리베이터를 나서자마자 단 1cm의 턱도 없이 고우니 생태길 목재 데크로드가 시작됩니다. 갈대 습지 위로 수 킬로미터 이어진 데크길 전체가 경사도 1% 미만의 완전한 수평 평지여서 휠체어와 유모차도 바다 한가운데까지 편안하게 나아가 대한민국 최고의 황금빛 낙조를 만끽할 수 있습니다.',
-    whyRecommendDescEn: 'The most accessible coastal terminus in Busan. Exiting Line 1 Dadaepo Beach Station Exit 1 elevator leads directly to Gouni Wetland boardwalk with 0cm step. Kilometers of wooden decks over wetlands are under 1% slope, allowing effortless rolling to view Korea’s finest sunsets.',
+    whyRecommendDescKo: '부산의 지하철 종착역 중 바다와 가장 완벽하게 맞닿아 있는 곳입니다. 다대포해수욕장역 2·3·4번 출구 엘리베이터를 나서자마자 단 1cm의 턱도 없이 고우니 생태길 목재 데크로드가 시작됩니다. 갈대 습지 위로 수 킬로미터 이어진 데크길 전체가 경사도 1% 미만의 완전한 수평 평지여서 휠체어와 유모차도 바다 한가운데까지 편안하게 나아가 대한민국 최고의 황금빛 낙조를 만끽할 수 있습니다.',
+    whyRecommendDescEn: 'The most accessible coastal terminus in Busan. Exiting Line 1 Dadaepo Beach Station Exits 2, 3 & 4 elevators leads directly to Gouni Wetland boardwalk with 0cm step. Kilometers of wooden decks over wetlands are under 1% slope, allowing effortless rolling to view Korea’s finest sunsets.',
     steplessKeyValuesKo: [
-      '다대포해수욕장역 1번 EV ➔ 고우니 생태길 데크로드 100% 무단차 직결 (100m)',
+      '다대포해수욕장역 2·3·4번 EV ➔ 고우니 생태길 데크로드 100% 무단차 직결 (100m)',
       '갈대 습지 위 수 킬로미터 목재 데크로드 전체 완벽 평지',
       '해변 입구 및 세계 최대 꿈의 낙조분수 인근 장애인 전용 화장실 2곳',
       '다대포 해변 관리센터 휠체어 무료 대여 운영'
     ],
     steplessKeyValuesEn: [
-      '100m step-free direct walk from Dadaepo Beach Stn Exit 1 EV onto Gouni trail',
+      '100m step-free direct walk from Dadaepo Beach Stn Exits 2/3/4 EV onto Gouni trail',
       'Kilometers of level wooden boardwalks floating over scenic reed wetlands',
       '2 accessible handicap restrooms located near entrance and Sunset Fountain',
       'Free wheelchair loan services at Beach Management Center'
@@ -680,10 +680,10 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
         step: 1,
         typeKo: '지하철 하차',
         typeEn: 'Subway Exit',
-        titleKo: '다대포해수욕장역(1호선) 1번 출구 엘리베이터',
-        titleEn: 'Dadaepo Beach Station Exit 1 Elevator',
-        descKo: '1호선 종점 다대포해수욕장역 1번 출구 엘리베이터를 타고 지상 공원으로 나옵니다.',
-        descEn: 'Take Line 1 Dadaepo Beach Station Exit 1 elevator to arrive directly on the park grounds.',
+        titleKo: '다대포해수욕장역(1호선) 2·3·4번 출구 엘리베이터',
+        titleEn: 'Dadaepo Beach Station Exits 2, 3 & 4 Elevators',
+        descKo: '1호선 종점 다대포해수욕장역 2·3·4번 출구 엘리베이터를 타고 지상 공원으로 나옵니다.',
+        descEn: 'Take Line 1 Dadaepo Beach Station Exit 2, 3 or 4 elevator to arrive directly on the park grounds.',
         icon: 'Train'
       },
       {
@@ -737,16 +737,16 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
     oneLineSummaryEn: 'A modernized seafood market hall with elevators and barrier-free rooftop harbor terraces.',
     whyRecommendTitleKo: 'Stepless가 자갈치시장을 추천하는 이유',
     whyRecommendTitleEn: 'Why Stepless Recommends Jagalchi Market',
-    whyRecommendDescKo: '전통시장의 좁고 미끄러운 바닥에 대한 편견을 바꾸어 주는 곳입니다. 현대식으로 신축된 갈매기 모양의 자갈치 신건물은 전 출입구가 턱 없는 자동문으로 설계되어 있으며, 3대의 대형 승강기가 1층 수산물 시장부터 2층 식당가, 옥상 하늘공원 전망대까지 수직으로 연결합니다. 자갈치역 10번 출구 엘리베이터에서 하차하면 180m 평탄 도로로 곧장 연결되어 우천 시에도 실내에서 쾌적하게 수산물 쇼핑과 미식을 즐길 수 있습니다.',
-    whyRecommendDescEn: 'Overcoming traditional slippery market hurdles, modernized Jagalchi Hall features zero-threshold automatic doors and 3 large elevators linking ground seafood stalls, 2F dining, and rooftop observation terraces. From Jagalchi Stn Exit 10 EV, it is a flat 180m walk.',
+    whyRecommendDescKo: '전통시장의 좁고 미끄러운 바닥에 대한 편견을 바꾸어 주는 곳입니다. 현대식으로 신축된 갈매기 모양의 자갈치 신건물은 전 출입구가 턱 없는 자동문으로 설계되어 있으며, 3대의 대형 승강기가 1층 수산물 시장부터 2층 식당가, 옥상 하늘공원 전망대까지 수직으로 연결합니다. 자갈치역 3·6번 출구 엘리베이터(또는 10번 출구 에스컬레이터)에서 하차하면 180m 평탄 도로로 곧장 연결되어 우천 시에도 실내에서 쾌적하게 수산물 쇼핑과 미식을 즐길 수 있습니다.',
+    whyRecommendDescEn: 'Overcoming traditional slippery market hurdles, modernized Jagalchi Hall features zero-threshold automatic doors and 3 large elevators linking ground seafood stalls, 2F dining, and rooftop observation terraces. From Jagalchi Stn Exits 3 & 6 EV (or Exit 10 escalator), it is a flat 180m walk.',
     steplessKeyValuesKo: [
-      '자갈치역 10번 EV ➔ 자갈치 현대화 신건물 180m 평탄 보도 진입',
+      '자갈치역 3·6번 EV(10번 에스컬레이터) ➔ 자갈치 현대화 신건물 180m 평탄 보도 진입',
       '전 층 연결 대형 승강기 3대 가동 (옥상 수변 전망데크 직결)',
       '실내 광폭 복도로 휠체어/유모차 이동 시 미끄러짐 방지 마감',
       '층별 남녀 분리 장애인 전용 화장실 완비'
     ],
     steplessKeyValuesEn: [
-      'Direct 180m flat sidewalk from Jagalchi Station Exit 10 EV to modernized Market Hall',
+      'Direct 180m flat sidewalk from Jagalchi Station Exits 3/6 EV (Exit 10 escalator) to modernized Market Hall',
       '3 large elevators serving all floors and rooftop harbor view observatory',
       'Wide indoor non-slip corridors suitable for wheelchairs and strollers',
       'Gender-separated accessible restrooms on each floor'
@@ -790,10 +790,10 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
         step: 1,
         typeKo: '지하철 하차',
         typeEn: 'Subway Exit',
-        titleKo: '자갈치역(1호선) 10번 출구 엘리베이터',
-        titleEn: 'Jagalchi Station Exit 10 Elevator',
-        descKo: '1호선 자갈치역 10번 출구 엘리베이터를 이용해 지상으로 나옵니다.',
-        descEn: 'Take Line 1 Jagalchi Station Exit 10 elevator to ground level.',
+        titleKo: '자갈치역(1호선) 3·6번 출구 엘리베이터 / 10번 에스컬레이터',
+        titleEn: 'Jagalchi Station Exits 3 & 6 Elevators / Exit 10 Escalator',
+        descKo: '1호선 자갈치역 3·6번 출구 엘리베이터(또는 10번 에스컬레이터)를 이용해 지상으로 나옵니다.',
+        descEn: 'Take Line 1 Jagalchi Station Exit 3 or 6 elevator (or Exit 10 escalator) to ground level.',
         icon: 'Train'
       },
       {
@@ -850,13 +850,13 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
     whyRecommendDescKo: '해운대 해변과 맞닿아 있는 동백섬은 섬 전체 둘레를 감싸는 해안 순환로가 100% 무단차 목재 데크로 조성되어 있습니다. 2005년 APEC 정상회의가 열린 누리마루 APEC하우스는 실내에 관람 전용 엘리베이터와 완만한 완충 경사로가 완비되어 있어 휠체어와 유모차도 정상회의장과 오션뷰 테라스를 자유롭게 관람할 수 있습니다.',
     whyRecommendDescEn: 'Dongbaekseom features a coastal loop with 100% barrier-free wooden boardwalks. Nurimaru APEC House is equipped with visitor elevators and smooth entry ramps, allowing wheelchairs and strollers to tour the historic summit hall and ocean terraces.',
     steplessKeyValuesKo: [
-      '동백역 1번 EV ➔ 동백섬 입구까지 800m 평탄 인도 연결',
+      '동백역 4번 EV ➔ 동백섬 입구까지 800m 평탄 인도 연결',
       '동백섬 우측 해안 순환로 100% 목재 수평 데크로 조성',
       '누리마루 APEC하우스 실내 전용 승강기 가동 및 무단차 진입',
       '동백섬 입구 공영주차장 장애인 주차 8면 및 휠체어 대여'
     ],
     steplessKeyValuesEn: [
-      'Flat 800m sidewalk connecting Dongbaek Stn Exit 1 EV to island entrance',
+      'Flat 800m sidewalk connecting Dongbaek Stn Exit 4 EV to island entrance',
       '100% wooden boardwalk along right coastal loop with zero steps',
       'Interior elevators and ramp access inside Nurimaru APEC House',
       '8 accessible parking slots and wheelchair loan services at island entrance'
@@ -892,10 +892,10 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
         step: 1,
         typeKo: '지하철 하차',
         typeEn: 'Subway Exit',
-        titleKo: '동백역(2호선) 1번 출구 엘리베이터',
-        titleEn: 'Dongbaek Station Exit 1 Elevator',
-        descKo: '2호선 동백역 1번 출구 엘리베이터를 나와 동백섬 입구 방향으로 평탄 보도를 걷습니다.',
-        descEn: 'Exit Line 2 Dongbaek Station Exit 1 elevator and follow the flat sidewalk toward the island.',
+        titleKo: '동백역(2호선) 4번 출구 엘리베이터',
+        titleEn: 'Dongbaek Station Exit 4 Elevator',
+        descKo: '2호선 동백역 4번 출구 엘리베이터를 나와 동백섬 입구 방향으로 평탄 보도를 걷습니다.',
+        descEn: 'Exit Line 2 Dongbaek Station Exit 4 elevator and follow the flat sidewalk toward the island.',
         icon: 'Train'
       },
       {
@@ -1051,16 +1051,16 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
     oneLineSummaryEn: 'A thousand-year-old mountain temple featuring modern museum elevators amidst peaceful forests.',
     whyRecommendTitleKo: 'Stepless가 범어사 & 성보박물관을 추천하는 이유',
     whyRecommendTitleEn: 'Why Stepless Recommends Beomeosa & Museum',
-    whyRecommendDescKo: '산사(山寺)의 고건축 특성상 대웅전 상단부는 돌계단이 많지만, 최신 신축 개관한 범어사 성보박물관은 100% 완벽한 무장애 시설을 갖추고 있습니다. 박물관 입구에 완만한 무단차 진입로가 조성되어 있고, 실내 대형 승강기 2대가 전 층을 연결하여 국보급 불교 문화재와 괘불탱을 휠체어와 유모차도 편안하게 감상할 수 있습니다. 범어사역 5·7번 출구 엘리베이터에서 저상버스 90번을 타면 박물관 바로 앞까지 턱 없이 도달합니다.',
-    whyRecommendDescEn: 'While upper temple grounds have ancient stone steps, the newly built Seongbo Museum is 100% barrier-free. Smooth ramps and 2 large passenger elevators provide effortless access to national treasure Buddhist artifacts. Low-floor bus #90 from Beomeosa Station Exit 5/7 EV drops visitors right at the museum gates.',
+    whyRecommendDescKo: '산사(山寺)의 고건축 특성상 대웅전 상단부는 돌계단이 많지만, 최신 신축 개관한 범어사 성보박물관은 100% 완벽한 무장애 시설을 갖추고 있습니다. 박물관 입구에 완만한 무단차 진입로가 조성되어 있고, 실내 대형 승강기 2대가 전 층을 연결하여 국보급 불교 문화재와 괘불탱을 휠체어와 유모차도 편안하게 감상할 수 있습니다. 범어사역 3·4번 출구 엘리베이터에서 저상버스 90번을 타면 박물관 바로 앞까지 턱 없이 도달합니다.',
+    whyRecommendDescEn: 'While upper temple grounds have ancient stone steps, the newly built Seongbo Museum is 100% barrier-free. Smooth ramps and 2 large passenger elevators provide effortless access to national treasure Buddhist artifacts. Low-floor bus #90 from Beomeosa Station Exits 3 & 4 EV drops visitors right at the museum gates.',
     steplessKeyValuesKo: [
-      '범어사역 5·7번 EV ➔ 90번 저상버스로 성보박물관 앞 바로 하차',
+      '범어사역 3·4번 EV ➔ 90번 저상버스로 성보박물관 앞 바로 하차',
       '신축 성보박물관 100% 무단차 진입 경사로 및 수평 자동문',
       '박물관 실내 대형 승강기 2대 가동으로 전 층 국보급 유물 관람',
       '박물관 로비 장애인 전용 화장실 및 휠체어 대여 지원'
     ],
     steplessKeyValuesEn: [
-      'Beomeosa Stn Exit 5/7 EV ➔ Low-floor bus #90 dropping off directly at Seongbo Museum',
+      'Beomeosa Stn Exits 3/4 EV ➔ Low-floor bus #90 dropping off directly at Seongbo Museum',
       '100% step-free ramp entrance and automatic doors at Seongbo Museum',
       '2 large interior passenger elevators connecting all artifact exhibition halls',
       'Accessible restrooms in museum lobby and wheelchair loan support'
@@ -1104,10 +1104,10 @@ export const TOUR_TRAVEL_GUIDE_DATA: Record<string, TourTravelGuideItem> = {
         step: 1,
         typeKo: '지하철 & 버스 환승',
         typeEn: 'Subway & Bus Transfer',
-        titleKo: '범어사역(1호선) 5·7번 EV ↔ 90번 저상버스',
-        titleEn: 'Beomeosa Stn Exit 5/7 EV ↔ Low-Floor Bus #90',
+        titleKo: '범어사역(1호선) 3·4번 EV ↔ 90번 저상버스',
+        titleEn: 'Beomeosa Stn Exits 3/4 EV ↔ Low-Floor Bus #90',
         descKo: '1호선 범어사역 엘리베이터로 나와 인근 정류장에서 90번 버스를 타고 사찰 입구로 이동합니다.',
-        descEn: 'Take Beomeosa Station Exit 5/7 elevator and transfer to bus #90 up the scenic road.',
+        descEn: 'Take Beomeosa Station Exit 3/4 elevator and transfer to bus #90 up the scenic road.',
         icon: 'Train'
       },
       {

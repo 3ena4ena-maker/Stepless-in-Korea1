@@ -89,11 +89,11 @@ declare global {
 // 원클릭 추천 장소 (빈 상태일 때 쉽게 시작할 수 있도록 제공)
 const QUICK_SUGGESTED_SPOTS = [
   { titleKo: '부산역 (설레는 부산 여행의 시작)', titleEn: 'Busan Station', categoryKo: '교통/명소', stationInfoKo: '부산역 1호선' },
-  { titleKo: '감천문화마을', titleEn: 'Gamcheon Culture Village', categoryKo: '문화마을', stationInfoKo: '토성역 6번 출구' },
-  { titleKo: '부평깡통시장 & 국제시장', titleEn: 'Bupyeong Kkangtong Market', categoryKo: '전통시장', stationInfoKo: '자갈치역 7번 출구' },
+  { titleKo: '감천문화마을', titleEn: 'Gamcheon Culture Village', categoryKo: '문화마을', stationInfoKo: '토성역 4·6번 사이 엘리베이터 → 6번 출구 버스' },
+  { titleKo: '부평깡통시장 & 국제시장', titleEn: 'Bupyeong Kkangtong Market', categoryKo: '전통시장', stationInfoKo: '자갈치역 3·6번 출구 엘리베이터' },
   { titleKo: '영도 흰여울문화마을', titleEn: 'Huinnyeoul Culture Village', categoryKo: '해안명소', stationInfoKo: '남포역 6번 출구 버스' },
-  { titleKo: '광안리 해수욕장', titleEn: 'Gwangalli Beach', categoryKo: '해변/야경', stationInfoKo: '광안역 3·5번 출구' },
-  { titleKo: '해운대 해수욕장', titleEn: 'Haeundae Beach', categoryKo: '해변/자연', stationInfoKo: '해운대역 3·5번 출구' },
+  { titleKo: '광안리 해수욕장', titleEn: 'Gwangalli Beach', categoryKo: '해변/야경', stationInfoKo: '광안역 5·6번 출구 엘리베이터' },
+  { titleKo: '해운대 해수욕장', titleEn: 'Haeundae Beach', categoryKo: '해변/자연', stationInfoKo: '해운대역 2·4·5·7번 출구 엘리베이터' },
   { titleKo: '해동용궁사', titleEn: 'Haedong Yonggungsa', categoryKo: '사찰/명소', stationInfoKo: '오시리아역 버스' },
 ];
 
@@ -1474,12 +1474,12 @@ export default function MyTravelRouteMapView({
               <Compass className="w-5 h-5" />
             </span>
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <span>{language === 'KR' ? '내 여행 루트 (맞춤 지도)' : 'My Travel Route (Custom Map)'}</span>
                 <span className="text-xs sm:text-sm font-mono font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
                   {displayPlaces.length}{language === 'KR' ? '곳 저장' : ' spots'}
                 </span>
-              </h2>
+              </h1>
             </div>
           </div>
 

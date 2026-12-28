@@ -16,23 +16,23 @@ export const STATION_PLACES_DATA: Record<string, Record<'KR' | 'EN' | 'JA' | 'ZH
   seomyeon: {
     KR: [
       { name: '✨ 서면 젊음의 거리', desc: '문화 행사, 맛집, 분위기 좋은 카페 등 즐길 거리가 가득한 중심가', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🏢 삼정타워', desc: '다채로운 이색 맛집, 오락 시설, 영화관을 품은 복합 문화 몰', exits: [{ num: '1', type: 'escalator' }] }
+      { name: '🏢 삼정타워', desc: '다채로운 이색 맛집, 오락 시설, 영화관을 품은 복합 문화 몰', exits: [{ num: '7', type: 'elevator' }, { num: '5', type: 'escalator' }] }
     ],
     EN: [
       { name: '✨ Seomyeon Youth Street', desc: 'Vibrant center filled with various restaurants, cafes, and shopping spots', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🏢 Samjung Tower', desc: 'A multi-complex lifestyle mall featuring dining, entertainment, and a cinema', exits: [{ num: '1', type: 'escalator' }] }
+      { name: '🏢 Samjung Tower', desc: 'A multi-complex lifestyle mall featuring dining, entertainment, and a cinema', exits: [{ num: '7', type: 'elevator' }, { num: '5', type: 'escalator' }] }
     ],
     JA: [
       { name: '✨ 西面（ソミョン）若者の街', desc: 'グルメ・おしゃれなカフェ・ショッピングが集まる釜山最大の繁華街', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🏢 サムジョンタワー（Samjung Tower）', desc: '人気レストランやキャラクターショップ、カフェが入った複合商業ビル', exits: [{ num: '1', type: 'escalator' }] }
+      { name: '🏢 サムジョンタワー（Samjung Tower）', desc: '人気レストランやキャラクターショップ、カフェが入った複合商業ビル', exits: [{ num: '7', type: 'elevator' }, { num: '5', type: 'escalator' }] }
     ],
     ZH_TW: [
       { name: '✨ 西面青春街', desc: '匯聚釜山人氣美食、質感咖啡廳與逛街購物的最熱鬧商圈', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🏢 三正塔（Samjung Tower）', desc: '結合特色餐廳、文創選物店與娛樂設施的大型複合商場', exits: [{ num: '1', type: 'escalator' }] }
+      { name: '🏢 三正塔（Samjung Tower）', desc: '結合特色餐廳、文創選物店與娛樂設施的大型複合商場', exits: [{ num: '7', type: 'elevator' }, { num: '5', type: 'escalator' }] }
     ],
     ZH_CN: [
       { name: '✨ 西面青春街', desc: '汇聚釜山人气美食、网红咖啡馆与潮流购物的核心商圈', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🏢 三正塔（Samjung Tower）', desc: '集特色餐饮、潮玩文创店与娱乐设施于一体的大型综合商场', exits: [{ num: '1', type: 'escalator' }] }
+      { name: '🏢 三正塔（Samjung Tower）', desc: '集特色餐饮、潮玩文创店与娱乐设施于一体的大型综合商场', exits: [{ num: '7', type: 'elevator' }, { num: '5', type: 'escalator' }] }
     ]
   },
   jeonpo: {
@@ -67,15 +67,15 @@ export const STATION_PLACES_DATA: Record<string, Record<'KR' | 'EN' | 'JA' | 'ZH
       { name: '🌳 Songsanghyeon Square', desc: 'A spacious, beautiful public plaza for relaxation', exits: [{ num: '6', type: 'elevator' }] }
     ],
     JA: [
-      { name: '🥬 釜田（プジョン）伝統市場', desc: '高麗人参や新鮮な海産物、ローカルグルメが揃う釜山最大級の在来市場', exits: [{ num: '1', type: 'elevator' }, { num: '3', type: 'elevator' }] },
+      { name: '🥬 釜田（プジョン）伝統市場', desc: '高麗人参や新鮮な海産物、ローカルグルメが揃う釜山最大級の在来市場', exits: [{ num: '3', type: 'elevator' }, { num: '釜田モール 3·5', type: 'escalator' }] },
       { name: '🌳 宋象賢（ソン・サンヒョン）広場', desc: 'ベビーカーや車椅子でのんびり散策できる都心の広い芝生広場', exits: [{ num: '6', type: 'elevator' }] }
     ],
     ZH_TW: [
-      { name: '🥬 釜田傳統市場', desc: '匯聚人蔘市場、新鮮水產與道地小吃的釜山最大規模傳統市場', exits: [{ num: '1', type: 'elevator' }, { num: '3', type: 'elevator' }] },
+      { name: '🥬 釜田傳統市場', desc: '匯聚人蔘市場、新鮮水產與道地小吃的釜山最大規模傳統市場', exits: [{ num: '3', type: 'elevator' }, { num: '釜田地下街 3·5', type: 'escalator' }] },
       { name: '🌳 宋象賢廣場', desc: '路面平坦寬敞、適合推嬰兒車散步休憩的市中心大型綠地廣場', exits: [{ num: '6', type: 'elevator' }] }
     ],
     ZH_CN: [
-      { name: '🥬 釜田传统市场', desc: '汇聚人参市场、新鲜水产与地道小吃的釜山最大规模传统市场', exits: [{ num: '1', type: 'elevator' }, { num: '3', type: 'elevator' }] },
+      { name: '🥬 釜田传统市场', desc: '汇聚人参市场、新鲜水产与地道小吃的釜山最大规模传统市场', exits: [{ num: '3', type: 'elevator' }, { num: '釜田地下街 3·5', type: 'escalator' }] },
       { name: '🌳 宋象贤广场', desc: '路面平坦宽敞、适合推婴儿车散步休憩的市中心大型绿地广场', exits: [{ num: '6', type: 'elevator' }] }
     ]
   },
@@ -89,60 +89,60 @@ export const STATION_PLACES_DATA: Record<string, Record<'KR' | 'EN' | 'JA' | 'ZH
       { name: '🍢 Haeundae Market', desc: 'Street snacks, seafood & vibrant local food', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] }
     ],
     JA: [
-      { name: '🏖️ 海雲台（ヘウンデ）海水浴場', desc: '亀南路（クナムロ）広場から海岸デッキまで段差なしでつながる釜山代表ビーチ', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '🍢 海雲台伝統市場', desc: 'シアホットクや海鮮グルメ、屋台食べ歩きが楽しめる平坦な市場通り', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🏖️ 海雲台（ヘウンデ）海水浴場', desc: '亀南路（クナムロ）広場から海岸デッキまで段差なしでつながる釜山代表ビーチ', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] },
+      { name: '🍢 海雲台伝統市場', desc: 'シアホットクや海鮮グルメ、屋台食べ歩きが楽しめる平坦な市場通り', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] }
     ],
     ZH_TW: [
-      { name: '🏖️ 海雲台海水浴場', desc: '沿著龜南路廣場平地直通海濱木棧道的韓國代表性海灘', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '🍢 海雲台傳統市場', desc: '聚集糖餅、盲鰻、辣炒年糕與海鮮小吃的平坦美食市場街', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🏖️ 海雲台海水浴場', desc: '沿著龜南路廣場平地直通海濱木棧道的韓國代表性海灘', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] },
+      { name: '🍢 海雲台傳統市場', desc: '聚集糖餅、盲鰻、辣炒年糕與海鮮小吃的平坦美食市場街', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] }
     ],
     ZH_CN: [
-      { name: '🏖️ 海云台海水浴场', desc: '沿着龟南路广场平地直通海滨木栈道的韩国代表性海滩', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '🍢 海云台传统市场', desc: '聚集坚果糖饼、盲鳗、辣炒年糕与海鲜小吃的平坦美食市场街', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🏖️ 海云台海水浴场', desc: '沿着龟南路广场平地直通海滨木栈道的韩国代表性海滩', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] },
+      { name: '🍢 海云台传统市场', desc: '聚集坚果糖饼、盲鳗、辣炒年糕与海鲜小吃的平坦美食市场街', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] }
     ]
   },
   gwangan: {
     KR: [
-      { name: '🌉 광안리 해수욕장', desc: '밤바다 광안대교 야경 산책 코스', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '☕ 오션뷰 카페거리', desc: '푸른 해안 통창을 마주 보는 인기 카페들', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🌉 광안리 해수욕장', desc: '밤바다 광안대교 야경 산책 코스', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] },
+      { name: '☕ 오션뷰 카페거리', desc: '푸른 해안 통창을 마주 보는 인기 카페들', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ],
     EN: [
-      { name: '🌉 Gwangalli Beach', desc: 'Beautiful waves with the iconic bridge view', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '☕ Ocean View Cafe Street', desc: 'High-front cafes facing Gwangalli waters', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🌉 Gwangalli Beach', desc: 'Beautiful waves with the iconic bridge view', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] },
+      { name: '☕ Ocean View Cafe Street', desc: 'High-front cafes facing Gwangalli waters', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ],
     JA: [
-      { name: '🌉 広安里（クァンアンリ）海水浴場', desc: '広安大橋の夜景と週末のドローンショーが楽しめる海辺の平坦な遊歩道', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '☕ オーシャンビュー・カフェ通り', desc: '広安里の海を一望できる絶景カフェ＆レストラン通り', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🌉 広安里（クァンアンリ）海水浴場', desc: '広安大橋の夜景と週末のドローンショーが楽しめる海辺の平坦な遊歩道', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] },
+      { name: '☕ オーシャンビュー・カフェ通り', desc: '広安里の海を一望できる絶景カフェ＆レストラン通り', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ],
     ZH_TW: [
-      { name: '🌉 廣安里海水浴場', desc: '飽覽廣安大橋璀璨夜景與週末無人機燈光秀的平坦海濱步道', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '☕ 廣安里海景咖啡街', desc: '整排面對蔚藍海景與跨海大橋的超人氣景觀咖啡廳', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🌉 廣安里海水浴場', desc: '飽覽廣安大橋璀璨夜景與週末無人機燈光秀的平坦海濱步道', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] },
+      { name: '☕ 廣安里海景咖啡街', desc: '整排面對蔚藍海景與跨海大橋的超人氣景觀咖啡廳', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ],
     ZH_CN: [
-      { name: '🌉 广安里海水浴场', desc: '饱览广安大桥璀璨夜景与周末无人机灯光秀的平坦海滨步道', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '☕ 广安里海景咖啡街', desc: '整排正对蔚蓝海景与跨海大桥的超人气景观咖啡馆', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🌉 广安里海水浴场', desc: '饱览广安大桥璀璨夜景与周末无人机灯光秀的平坦海滨步道', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] },
+      { name: '☕ 广安里海景咖啡街', desc: '整排正对蔚蓝海景与跨海大桥的超人气景观咖啡馆', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ]
   },
   nampo: {
     KR: [
-      { name: '🗼 용두산공원', desc: '부산타워 전망대에서 만나는 도심과 항구', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🌉 영도대교 걷기', desc: '지상 평탄 보도길 연계', exits: [{ num: '6', type: 'escalator' }, { num: '8', type: 'both' }] }
+      { name: '🗼 용두산공원', desc: '부산타워 전망대에서 만나는 도심과 항구', exits: [{ num: '4', type: 'elevator' }, { num: '7', type: 'escalator' }] },
+      { name: '🌉 영도대교 걷기', desc: '지상 평탄 보도길 연계', exits: [{ num: '6', type: 'escalator' }, { num: '8·10', type: 'both' }] }
     ],
     EN: [
-      { name: '🗼 Yongdusan Park', desc: 'Scenic hilltop with Busan Diamond Tower', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🌉 Yeongdodaegyo Bridge Walk', desc: 'Scenic coastal path overlooking the harbor', exits: [{ num: '6', type: 'escalator' }, { num: '8', type: 'both' }] }
+      { name: '🗼 Yongdusan Park', desc: 'Scenic hilltop with Busan Diamond Tower', exits: [{ num: '4', type: 'elevator' }, { num: '7', type: 'escalator' }] },
+      { name: '🌉 Yeongdodaegyo Bridge Walk', desc: 'Scenic coastal path overlooking the harbor', exits: [{ num: '6', type: 'escalator' }, { num: '8·10', type: 'both' }] }
     ],
     JA: [
-      { name: '🗼 龍頭山（ヨンドゥサン）公園・釜山タワー', desc: '釜山港と旧市街を一望できるランドマーク展望台（光復路エスカレーター連絡）', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🌉 影島大橋（ヨンドデギョ）＆ロッテ百貨店光復店', desc: '韓国唯一の跳ね橋と屋上展望台が人気の百貨店（地下直結）', exits: [{ num: '6', type: 'escalator' }, { num: '8', type: 'both' }] }
+      { name: '🗼 龍頭山（ヨンドゥサン）公園・釜山タワー', desc: '釜山港と旧市街を一望できるランドマーク展望台（光復路エスカレーター連絡）', exits: [{ num: '4', type: 'elevator' }, { num: '7', type: 'escalator' }] },
+      { name: '🌉 影島大橋（ヨンドデギョ）＆ロッテ百貨店光復店', desc: '韓国唯一の跳ね橋と屋上展望台が人気の百貨店（地下直結）', exits: [{ num: '6', type: 'escalator' }, { num: '8·10', type: 'both' }] }
     ],
     ZH_TW: [
-      { name: '🗼 龍頭山公園＆釜山鑽石塔', desc: '俯瞰釜山港與南浦洞全景的經典地標公園', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🌉 影島大橋＆樂天百貨光復店', desc: '每週六開橋的歷史名橋，百貨頂樓設有免費海景空中花園', exits: [{ num: '6', type: 'escalator' }, { num: '8', type: 'both' }] }
+      { name: '🗼 龍頭山公園＆釜山鑽石塔', desc: '俯瞰釜山港與南浦洞全景的經典地標公園', exits: [{ num: '4', type: 'elevator' }, { num: '7', type: 'escalator' }] },
+      { name: '🌉 影島大橋＆樂天百貨光復店', desc: '每週六開橋的歷史名橋，百貨頂樓設有免費海景空中花園', exits: [{ num: '6', type: 'escalator' }, { num: '8·10', type: 'both' }] }
     ],
     ZH_CN: [
-      { name: '🗼 龙头山公园＆釜山钻石塔', desc: '俯瞰釜山港与南浦洞全景的经典地标公园', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🌉 影岛大桥＆乐天百货光复店', desc: '每周六开桥的历史名桥，商场顶楼设有免费海景空中花园', exits: [{ num: '6', type: 'escalator' }, { num: '8', type: 'both' }] }
+      { name: '🗼 龙头山公园＆釜山钻石塔', desc: '俯瞰釜山港与南浦洞全景的经典地标公园', exits: [{ num: '4', type: 'elevator' }, { num: '7', type: 'escalator' }] },
+      { name: '🌉 影岛大桥＆乐天百货光复店', desc: '每周六开桥的历史名桥，商场顶楼设有免费海景空中花园', exits: [{ num: '6', type: 'escalator' }, { num: '8·10', type: 'both' }] }
     ]
   },
   busan: {
@@ -170,157 +170,157 @@ export const STATION_PLACES_DATA: Record<string, Record<'KR' | 'EN' | 'JA' | 'ZH
       { name: '🌾 Suyeong Sajeok Park', desc: 'Shaded historical site with giant ancient trees', exits: [{ num: '1', type: 'elevator' }] }
     ],
     JA: [
-      { name: '🌾 水営（スヨン）史跡公園＆八道市場', desc: '樹齢数百年の巨木が茂る静かな歴史公園と活気あるローカル市場', exits: [{ num: '2', type: 'elevator' }] }
+      { name: '🌾 水営（スヨン）史跡公園＆八道市場', desc: '樹齢数百年の巨木が茂る静かな歴史公園と活気あるローカル市場', exits: [{ num: '1', type: 'elevator' }, { num: '11', type: 'elevator' }] }
     ],
     ZH_TW: [
-      { name: '🌾 水營史蹟公園＆水營八道市場', desc: '古木參天的寧靜歷史遺址公園與充滿人情味的在地傳統市場', exits: [{ num: '2', type: 'elevator' }] }
+      { name: '🌾 水營史蹟公園＆水營八道市場', desc: '古木參天的寧靜歷史遺址公園與充滿人情味的在地傳統市場', exits: [{ num: '1', type: 'elevator' }, { num: '11', type: 'elevator' }] }
     ],
     ZH_CN: [
-      { name: '🌾 水营史迹公园＆水营八道市场', desc: '古木参天的宁静历史遗址公园与充满烟火气的本地传统市场', exits: [{ num: '2', type: 'elevator' }] }
+      { name: '🌾 水营史迹公园＆水营八道市场', desc: '古木参天的宁静历史遗址公园与充满烟火气的本地传统市场', exits: [{ num: '1', type: 'elevator' }, { num: '11', type: 'elevator' }] }
     ]
   },
   jagalchi: {
     KR: [
-      { name: '🗼 부산자갈치시장 전망대', desc: '남포지하쇼핑센터 6번 출구 및 남포역 2번출구로 갈 수 있는 탁 트인 오션뷰 야외 전망대', exits: [{ num: '남포지하 6', type: 'escalator' }, { num: '남포역 2', type: 'escalator' }] },
-      { name: '🎬 국제시장 & BIFF광장', desc: '먹거리 씨앗호떡과 생활 잡화 미로 정취', exits: [{ num: '3', type: 'elevator' }] }
+      { name: '🐟 자갈치시장 & 야외 전망대', desc: '현대화 본관 엘리베이터로 연결되는 대표 수산시장과 오션뷰 전망대', exits: [{ num: '6', type: 'elevator' }, { num: '10', type: 'escalator' }] },
+      { name: '🎬 국제시장 & BIFF광장', desc: '먹거리 씨앗호떡과 생활 잡화 미로 정취', exits: [{ num: '3', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ],
     EN: [
-      { name: '🗼 Busan Jagalchi Market Observatory', desc: 'An open outdoor rooftop observatory overlooking the port, accessible via Nampo Shopping Mall Exit 6 and Nampo Station Exit 2', exits: [{ num: 'nampomall 6', type: 'escalator' }, { num: 'nampostn 2', type: 'escalator' }] },
-      { name: '🎬 Gukje Market & BIFF Sq.', desc: 'Sweet Hotteok stalls & classic alleys', exits: [{ num: '3', type: 'elevator' }] }
+      { name: '🐟 Jagalchi Seafood Market & Rooftop Observatory', desc: 'Iconic seafood market with indoor elevators up to the free port-view rooftop', exits: [{ num: '6', type: 'elevator' }, { num: '10', type: 'escalator' }] },
+      { name: '🎬 Gukje Market & BIFF Sq.', desc: 'Sweet Hotteok stalls & classic alleys', exits: [{ num: '3', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ],
     JA: [
-      { name: '🐟 チャガルチ市場＆屋上展望台', desc: '新鮮な海鮮料理と南港の海を一望できるバリアフリー屋上デッキ（8・10番間エレベーター）', exits: [{ num: '8·10', type: 'elevator' }] },
-      { name: '🎬 BIFF広場・国際市場・富平カントン市場', desc: '元祖シアホットク屋台から夜市まで平坦に歩ける旧市街の中心スポット', exits: [{ num: '3·5', type: 'elevator' }] }
+      { name: '🐟 チャガルチ市場＆屋上展望台', desc: '新鮮な海鮮料理と南港の海を一望できるバリアフリー屋上デッキ', exits: [{ num: '6', type: 'elevator' }, { num: '10', type: 'escalator' }] },
+      { name: '🎬 BIFF広場・国際市場・富平カントン市場', desc: '元祖シアホットク屋台から夜市まで平坦に歩ける旧市街の中心スポット', exits: [{ num: '3', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ],
     ZH_TW: [
-      { name: '🐟 札嘎其市場＆頂樓海景展望台', desc: '品嚐現撈海鮮並可搭電梯直達頂樓免費觀景台眺望南港海景', exits: [{ num: '8·10', type: 'elevator' }] },
-      { name: '🎬 BIFF廣場・國際市場・富平罐頭夜市', desc: '品嚐元祖堅果糖餅與逛遍釜山最熱鬧傳統市場的平坦拱廊路線', exits: [{ num: '3·5', type: 'elevator' }] }
+      { name: '🐟 札嘎其市場＆頂樓海景展望台', desc: '品嚐現撈海鮮並可搭電梯直達頂樓免費觀景台眺望南港海景', exits: [{ num: '6', type: 'elevator' }, { num: '10', type: 'escalator' }] },
+      { name: '🎬 BIFF廣場・國際市場・富平罐頭夜市', desc: '品嚐元祖堅果糖餅與逛遍釜山最熱鬧傳統市場的平坦拱廊路線', exits: [{ num: '3', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ],
     ZH_CN: [
-      { name: '🐟 札嘎其市场＆顶楼海景展望台', desc: '品尝现捞海鲜并可乘直梯直达顶楼免费观景台眺望南港海景', exits: [{ num: '8·10', type: 'elevator' }] },
-      { name: '🎬 BIFF广场・国际市场・富平罐头夜市', desc: '品尝元祖坚果糖饼与逛遍釜山最热闹传统市场的平坦拱廊路线', exits: [{ num: '3·5', type: 'elevator' }] }
+      { name: '🐟 札嘎其市场＆顶楼海景展望台', desc: '品尝现捞海鲜并可乘直梯直达顶楼免费观景台眺望南港海景', exits: [{ num: '6', type: 'elevator' }, { num: '10', type: 'escalator' }] },
+      { name: '🎬 BIFF广场・国际市场・富平罐头夜市', desc: '品尝元祖坚果糖饼与逛遍釜山最热闹传统市场的平坦拱廊路线', exits: [{ num: '3', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ]
   },
   geumnyeonsan: {
     KR: [
-      { name: '🏖️ 광안리 해수욕장 남측', desc: '조용한 해상 산책로 및 남천동 빵천동 디저트거리', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🏖️ 광안리 해수욕장 남측', desc: '조용한 해상 산책로 및 남천동 빵천동 디저트거리', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ],
     EN: [
-      { name: '🏖️ South Gwangalli Beach & Namcheon Bakery Alley', desc: 'Tranquil southern beach area & famous dessert street', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🏖️ South Gwangalli Beach & Namcheon Bakery Alley', desc: 'Tranquil southern beach area & famous dessert street', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ],
     JA: [
-      { name: '🏖️ 広安里海水浴場（西側）＆デザート通り', desc: '広安駅よりも混雑が少なく、緩やかな歩道で海辺まで出られる穴場ルート', exits: [{ num: '3', type: 'elevator' }] }
+      { name: '🏖️ 広安里海水浴場（西側）＆デザート通り', desc: '広安駅よりも混雑が少なく、緩やかな歩道で海辺まで出られる穴場ルート', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ],
     ZH_TW: [
-      { name: '🏖️ 廣安里海水浴場（西側）＆甜點街', desc: '人潮較廣安站清幽，沿平緩步道即可輕鬆抵達廣安里海灘與海景咖啡廳', exits: [{ num: '3', type: 'elevator' }] }
+      { name: '🏖️ 廣安里海水浴場（西側）＆甜點街', desc: '人潮較廣安站清幽，沿平緩步道即可輕鬆抵達廣安里海灘與海景咖啡廳', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ],
     ZH_CN: [
-      { name: '🏖️ 广安里海水浴场（西侧）＆甜品街', desc: '人流比广安站清幽，沿平缓步道即可轻松抵达广安里海滩与海景咖啡馆', exits: [{ num: '3', type: 'elevator' }] }
+      { name: '🏖️ 广安里海水浴场（西侧）＆甜品街', desc: '人流比广安站清幽，沿平缓步道即可轻松抵达广安里海滩与海景咖啡馆', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ]
   },
   dongbaek: {
     KR: [
-      { name: '🌺 동백섬 & 누리마루 APEC하우스', desc: '해안 산책로와 동백꽃이 어우러진 해운대 대표 명소', exits: [{ num: '1', type: 'elevator' }] }
+      { name: '🌺 동백섬 & 누리마루 APEC하우스', desc: '해안 산책로와 동백꽃이 어우러진 해운대 대표 명소', exits: [{ num: '4', type: 'elevator' }] }
     ],
     EN: [
-      { name: '🌺 Dongbaekseom Island & Nurimaru APEC House', desc: 'Scenic coastal walking trails & APEC house', exits: [{ num: '1', type: 'elevator' }] }
+      { name: '🌺 Dongbaekseom Island & Nurimaru APEC House', desc: 'Scenic coastal walking trails & APEC house', exits: [{ num: '4', type: 'elevator' }] }
     ],
     JA: [
-      { name: '🌺 冬柏島（トンベクソム）＆ザ・ベイ101', desc: '海辺のウッドデッキ遊歩道と摩天楼の夜景が美しいバリアフリー散策スポット', exits: [{ num: '1', type: 'elevator' }] }
+      { name: '🌺 冬柏島（トンベクソム）＆ザ・ベイ101', desc: '海辺のウッドデッキ遊歩道と摩天楼の夜景が美しいバリアフリー散策スポット', exits: [{ num: '4', type: 'elevator' }] }
     ],
     ZH_TW: [
-      { name: '🌺 冬柏島＆The Bay 101 夜景', desc: '結合海濱平坦木棧道、APEC世峰樓與摩天大樓璀璨倒影的代表景點', exits: [{ num: '1', type: 'elevator' }] }
+      { name: '🌺 冬柏島＆The Bay 101 夜景', desc: '結合海濱平坦木棧道、APEC世峰樓與摩天大樓璀璨倒影的代表景點', exits: [{ num: '4', type: 'elevator' }] }
     ],
     ZH_CN: [
-      { name: '🌺 冬柏岛＆The Bay 101 夜景', desc: '结合海滨平坦木栈道、APEC世峰楼与摩天大楼璀璨倒影的代表景点', exits: [{ num: '1', type: 'elevator' }] }
+      { name: '🌺 冬柏岛＆The Bay 101 夜景', desc: '结合海滨平坦木栈道、APEC世峰楼与摩天大楼璀璨倒影的代表景点', exits: [{ num: '4', type: 'elevator' }] }
     ]
   },
   bexco: {
     KR: [
-      { name: '🏛️ 벡스코 (BEXCO)', desc: '전시, 박람회, 대형 공연이 열리는 종합 컨벤션 공간', exits: [{ num: '7', type: 'elevator' }, { num: '9', type: 'elevator' }] },
-      { name: '🖼️ 부산시립미술관', desc: '다채로운 현대 미술 전시와 조각 공원', exits: [{ num: '5', type: 'elevator' }] }
+      { name: '🏛️ 벡스코 (BEXCO)', desc: '전시, 박람회, 대형 공연이 열리는 종합 컨벤션 공간', exits: [{ num: '7', type: 'both' }, { num: '9·11', type: 'elevator' }] },
+      { name: '🖼️ 부산시립미술관', desc: '다채로운 현대 미술 전시와 조각 공원', exits: [{ num: '6', type: 'elevator' }, { num: '2·4', type: 'elevator' }] }
     ],
     EN: [
-      { name: '🏛️ BEXCO Exhibition & Convention Center', desc: 'Major international exhibition & event space', exits: [{ num: '7', type: 'elevator' }, { num: '9', type: 'elevator' }] },
-      { name: '🖼️ Busan Museum of Art', desc: 'Contemporary art exhibitions & outdoor park', exits: [{ num: '5', type: 'elevator' }] }
+      { name: '🏛️ BEXCO Exhibition & Convention Center', desc: 'Major international exhibition & event space', exits: [{ num: '7', type: 'both' }, { num: '9·11', type: 'elevator' }] },
+      { name: '🖼️ Busan Museum of Art', desc: 'Contemporary art exhibitions & outdoor park', exits: [{ num: '6', type: 'elevator' }, { num: '2·4', type: 'elevator' }] }
     ],
     JA: [
-      { name: '🏛️ BEXCO（釜山展示コンベンションセンター）', desc: '大型展示会やコンサートが開催される国際コンベンション施設', exits: [{ num: '1', type: 'elevator' }, { num: '7', type: 'elevator' }] },
-      { name: '🖼️ 釜山市立美術館（イ・ウファン空間）', desc: 'バリアフリー設備が整った現代美術館と彫刻庭園', exits: [{ num: '1', type: 'elevator' }, { num: '3', type: 'elevator' }] }
+      { name: '🏛️ BEXCO（釜山展示コンベンションセンター）', desc: '大型展示会やコンサートが開催される国際コンベンション施設', exits: [{ num: '7', type: 'both' }, { num: '9·11', type: 'elevator' }] },
+      { name: '🖼️ 釜山市立美術館（イ・ウファン空間）', desc: 'バリアフリー設備が整った現代美術館と彫刻庭園', exits: [{ num: '6', type: 'elevator' }, { num: '2·4', type: 'elevator' }] }
     ],
     ZH_TW: [
-      { name: '🏛️ BEXCO 釜山國際會展中心', desc: '舉辦國際展覽、釜山電玩展（G-STAR）與大型演唱會的會展地標', exits: [{ num: '1', type: 'elevator' }, { num: '7', type: 'elevator' }] },
-      { name: '🖼️ 釜山市立美術館（李禹煥空間）', desc: '全館設有完善無障礙電梯與坡道的現代藝術美術館', exits: [{ num: '1', type: 'elevator' }, { num: '3', type: 'elevator' }] }
+      { name: '🏛️ BEXCO 釜山國際會展中心', desc: '舉辦國際展覽、釜山電玩展（G-STAR）與大型演唱會的會展地標', exits: [{ num: '7', type: 'both' }, { num: '9·11', type: 'elevator' }] },
+      { name: '🖼️ 釜山市立美術館（李禹煥空間）', desc: '全館設有完善無障礙電梯與坡道的現代藝術美術館', exits: [{ num: '6', type: 'elevator' }, { num: '2·4', type: 'elevator' }] }
     ],
     ZH_CN: [
-      { name: '🏛️ BEXCO 釜山国际会展中心', desc: '举办国际展览、釜山游戏展（G-STAR）与大型演唱会的会展地标', exits: [{ num: '1', type: 'elevator' }, { num: '7', type: 'elevator' }] },
-      { name: '🖼️ 釜山市立美术馆（李禹焕空间）', desc: '全馆配备完善无障碍直梯与坡道的现代艺术美术馆', exits: [{ num: '1', type: 'elevator' }, { num: '3', type: 'elevator' }] }
+      { name: '🏛️ BEXCO 釜山国际会展中心', desc: '举办国际展览、釜山游戏展（G-STAR）与大型演唱会的会展地标', exits: [{ num: '7', type: 'both' }, { num: '9·11', type: 'elevator' }] },
+      { name: '🖼️ 釜山市立美术馆（李禹焕空间）', desc: '全馆配备完善无障碍直梯与坡道的现代艺术美术馆', exits: [{ num: '6', type: 'elevator' }, { num: '2·4', type: 'elevator' }] }
     ]
   },
   jungang: {
     KR: [
-      { name: '📜 40계단 문화관광테마거리', desc: '한국전쟁 피란민의 삶과 아련한 추억이 서린 역사 문화거리', exits: [{ num: '14', type: 'elevator' }] },
-      { name: '🏢 부산무역회관 & 중앙동 인쇄골목', desc: '고즈넉한 오피스 상권과 맛깔난 로컬 백반집 골목', exits: [{ num: '14', type: 'elevator' }, { num: '10', type: 'elevator' }] }
+      { name: '📜 40계단 문화관광테마거리', desc: '한국전쟁 피란민의 삶과 아련한 추억이 서린 역사 문화거리', exits: [{ num: '12', type: 'elevator' }] },
+      { name: '🏛️ 부산근현대역사관 & 중앙동 인쇄골목', desc: '역사 문화 전시관과 고즈넉한 로스터리 카페·백반집 골목', exits: [{ num: '8', type: 'elevator' }, { num: '13', type: 'elevator' }] }
     ],
     EN: [
-      { name: '📜 40 Steps Cultural Street', desc: 'Historic street depicting Korean War refugee memories and cultural spots', exits: [{ num: '14', type: 'elevator' }] },
-      { name: '🏢 Busan Trade Center & Printing Alley', desc: 'Local office district with rich food alleys & historic print shops', exits: [{ num: '14', type: 'elevator' }, { num: '10', type: 'elevator' }] }
+      { name: '📜 40 Steps Cultural Street', desc: 'Historic street depicting Korean War refugee memories and cultural spots', exits: [{ num: '12', type: 'elevator' }] },
+      { name: '🏛️ Busan Modern History Museum & Printing Alley', desc: 'Accessible cultural museum and local food & coffee alleys', exits: [{ num: '8', type: 'elevator' }, { num: '13', type: 'elevator' }] }
     ],
     JA: [
-      { name: '📜 40階段文化観光テーマ通り', desc: 'レトロな街並みと個性派カフェが集まる歴史文化ストリート', exits: [{ num: '12', type: 'elevator' }, { num: '14', type: 'elevator' }] },
-      { name: '🏛️ 釜山近現代歴史館', desc: '旧韓国銀行釜山本部を活用した見ごたえ抜群の歴史文化ラウンジ', exits: [{ num: '12', type: 'elevator' }, { num: '14', type: 'elevator' }] }
+      { name: '📜 40階段文化観光テーマ通り', desc: 'レトロな街並みと個性派カフェが集まる歴史文化ストリート', exits: [{ num: '12', type: 'elevator' }] },
+      { name: '🏛️ 釜山近現代歴史館', desc: '旧韓国銀行釜山本部を活用した見ごたえ抜群の歴史文化ラウンジ', exits: [{ num: '8', type: 'elevator' }, { num: '13', type: 'elevator' }] }
     ],
     ZH_TW: [
-      { name: '📜 40階梯文化觀光主題街', desc: '充滿懷舊復古氛圍與特色咖啡館的釜山近代歷史街區', exits: [{ num: '12', type: 'elevator' }, { num: '14', type: 'elevator' }] },
-      { name: '🏛️ 釜山近現代歷史館', desc: '結合歷史展覽與金庫咖啡廳的免費無障礙文化空間', exits: [{ num: '12', type: 'elevator' }, { num: '14', type: 'elevator' }] }
+      { name: '📜 40階梯文化觀光主題街', desc: '充滿懷舊復古氛圍與特色咖啡館的釜山近代歷史街區', exits: [{ num: '12', type: 'elevator' }] },
+      { name: '🏛️ 釜山近現代歷史館', desc: '結合歷史展覽與金庫咖啡廳的免費無障礙文化空間', exits: [{ num: '8', type: 'elevator' }, { num: '13', type: 'elevator' }] }
     ],
     ZH_CN: [
-      { name: '📜 40阶梯文化观光主题街', desc: '充满怀旧复古氛围与特色咖啡馆的釜山近代历史街区', exits: [{ num: '12', type: 'elevator' }, { num: '14', type: 'elevator' }] },
-      { name: '🏛️ 釜山近现代历史馆', desc: '结合历史展览与金库咖啡馆的免费无障碍文化空间', exits: [{ num: '12', type: 'elevator' }, { num: '14', type: 'elevator' }] }
+      { name: '📜 40阶梯文化观光主题街', desc: '充满怀旧复古氛围与特色咖啡馆的釜山近代历史街区', exits: [{ num: '12', type: 'elevator' }] },
+      { name: '🏛️ 釜山近现代历史馆', desc: '结合历史展览与金库咖啡馆的免费无障碍文化空间', exits: [{ num: '8', type: 'elevator' }, { num: '13', type: 'elevator' }] }
     ]
   },
   dadaepo: {
     KR: [
-      { name: '🌅 다대포해수욕장 & 꿈의 낙조분수', desc: '노을이 환상적인 백사장과 세계 최대 규모 음악 분수쇼', exits: [{ num: '1', type: 'elevator' }] },
-      { name: '🌾 고우니 생태길 & 몰운대', desc: '단차 없는 평탄 데크길 산책로와 원형 보존된 해안 산책길', exits: [{ num: '1', type: 'elevator' }, { num: '2', type: 'elevator' }] }
+      { name: '🌅 다대포해수욕장 & 꿈의 낙조분수', desc: '노을이 환상적인 백사장과 세계 최대 규모 음악 분수쇼', exits: [{ num: '4', type: 'both' }, { num: '1', type: 'escalator' }] },
+      { name: '🌾 고우니 생태길 & 몰운대', desc: '단차 없는 평탄 데크길 산책로와 원형 보존된 해안 산책길', exits: [{ num: '2', type: 'both' }, { num: '3', type: 'elevator' }] }
     ],
     EN: [
-      { name: '🌅 Dadaepo Beach & Sunset Fountain', desc: 'Breathtaking sunset views & world-renowned musical fountain show', exits: [{ num: '1', type: 'elevator' }] },
-      { name: '🌾 Gouni Ecological Trail & Morundae', desc: 'Barrier-free wooden boardwalks over coastal wetlands', exits: [{ num: '1', type: 'elevator' }, { num: '2', type: 'elevator' }] }
+      { name: '🌅 Dadaepo Beach & Sunset Fountain', desc: 'Breathtaking sunset views & world-renowned musical fountain show', exits: [{ num: '4', type: 'both' }, { num: '1', type: 'escalator' }] },
+      { name: '🌾 Gouni Ecological Trail & Morundae', desc: 'Barrier-free wooden boardwalks over coastal wetlands', exits: [{ num: '2', type: 'both' }, { num: '3', type: 'elevator' }] }
     ],
     JA: [
       { name: '🌅 多大浦（タデポ）海水浴場＆夢の落照噴水', desc: '幻想的な夕日と世界最大級の音楽噴水ショーが楽しめるバリアフリー海辺公園', exits: [{ num: '4', type: 'both' }] },
-      { name: '🌾 ゴウニ生態探訪路（木道デッキ）', desc: '干潟と葦原の上をベビーカー・車椅子のまま散歩できる完全フラットな木道', exits: [{ num: '4', type: 'both' }, { num: '2', type: 'both' }] }
+      { name: '🌾 ゴウニ生態探訪路（木道デッキ）', desc: '干潟と葦原の上をベビーカー・車椅子のまま散歩できる完全フラットな木道', exits: [{ num: '2', type: 'both' }, { num: '3', type: 'elevator' }] }
     ],
     ZH_TW: [
       { name: '🌅 多大浦海水浴場＆夢之夕陽噴泉', desc: '擁有絕美晚霞與世界最大規模地面音樂噴泉的平坦海濱公園', exits: [{ num: '4', type: 'both' }] },
-      { name: '🌾 高友尼生態木棧道＆沒雲台', desc: '橫跨河口濕地與蘆葦叢的全平坦無障礙木棧道，嬰兒車與輪椅極致友善', exits: [{ num: '4', type: 'both' }, { num: '2', type: 'both' }] }
+      { name: '🌾 高友尼生態木棧道＆沒雲台', desc: '橫跨河口濕地與蘆葦叢的全平坦無障礙木棧道，嬰兒車與輪椅極致友善', exits: [{ num: '2', type: 'both' }, { num: '3', type: 'elevator' }] }
     ],
     ZH_CN: [
       { name: '🌅 多大浦海水浴场＆梦之夕阳喷泉', desc: '拥有绝美晚霞与世界最大规模地面音乐喷泉的平坦海滨公园', exits: [{ num: '4', type: 'both' }] },
-      { name: '🌾 高友尼生态木栈道＆没云台', desc: '横跨河口湿地与芦苇丛的全平坦无障碍木栈道，婴儿车与轮椅极其友好', exits: [{ num: '4', type: 'both' }, { num: '2', type: 'both' }] }
+      { name: '🌾 高友尼生态木栈道＆没云台', desc: '横跨河口湿地与芦苇丛的全平坦无障碍木栈道，婴儿车与轮椅极其友好', exits: [{ num: '2', type: 'both' }, { num: '3', type: 'elevator' }] }
     ]
   },
   beomeosa: {
     KR: [
-      { name: '⛩️ 범어사 (금정산 천년고찰)', desc: '90번 버스 환승 연계로 이어지는 부산 대표 역사 사찰', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] },
-      { name: '⛰️ 금정산 등산로 & 청룡동 먹거리마을', desc: '산뜻한 숲길 보도와 힐링 백숙 맛집 골목', exits: [{ num: '5', type: 'elevator' }] }
+      { name: '⛩️ 범어사 (금정산 천년고찰)', desc: '3·4번 출구 엘리베이터 하차 후 90번 버스 환승 연계로 이어지는 부산 대표 사찰', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] },
+      { name: '⛰️ 금정산 등산로 & 청룡동 먹거리마을', desc: '산뜻한 숲길 보도와 힐링 백숙·두부 맛집 골목', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ],
     EN: [
-      { name: '⛩️ Beomeosa Temple', desc: 'Ancient Thousand-Year Temple nestled in Mt. Geumjeongsan (Bus 90 Transfer)', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] },
-      { name: '⛰️ Mt. Geumjeongsan Trails & Cheongryong Village', desc: 'Scenic mountain trails and traditional dining spots', exits: [{ num: '5', type: 'elevator' }] }
+      { name: '⛩️ Beomeosa Temple', desc: 'Ancient Thousand-Year Temple nestled in Mt. Geumjeongsan (Bus 90 Transfer)', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] },
+      { name: '⛰️ Mt. Geumjeongsan Trails & Cheongryong Village', desc: 'Scenic mountain trails and traditional dining spots', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ],
     JA: [
-      { name: '⛩️ 梵魚寺（ポモサ・金井山の千年古刹）', desc: '4・6番間エレベーター下車後、90番循環バス乗り換えで行く釜山代表の名刹', exits: [{ num: '4·6', type: 'elevator' }] },
-      { name: '⛰️ 金井山（クムジョンサン）麓グルメ村', desc: '緑豊かな渓谷沿いに豆腐料理や韓国伝統グルメ店が並ぶエリア', exits: [{ num: '4·6', type: 'elevator' }] }
+      { name: '⛩️ 梵魚寺（ポモサ・金井山の千年古刹）', desc: '3・4番出口エレベーター下車後、90番循環バス乗り換えで行く釜山代表の名刹', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] },
+      { name: '⛰️ 金井山（クムジョンサン）麓グルメ村', desc: '緑豊かな渓谷沿いに豆腐料理や韓国伝統グルメ店が並ぶエリア', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ],
     ZH_TW: [
-      { name: '⛩️ 梵魚寺（金井山千年古剎）', desc: '由 4・6號出口間電梯至地面後轉乘 90號公車直達的釜山代表性佛教古寺', exits: [{ num: '4·6', type: 'elevator' }] },
-      { name: '⛰️ 金井山森林步道＆青龍洞美食村', desc: '匯聚山泉豆腐料理與傳統韓定食的清幽山麓街區', exits: [{ num: '4·6', type: 'elevator' }] }
+      { name: '⛩️ 梵魚寺（金井山千年古剎）', desc: '由 3・4號出口電梯至地面後轉乘 90號公車直達的釜山代表性佛教古寺', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] },
+      { name: '⛰️ 金井山森林步道＆青龍洞美食村', desc: '匯聚山泉豆腐料理與傳統韓定食的清幽山麓街區', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ],
     ZH_CN: [
-      { name: '⛩️ 梵鱼寺（金井山千年古刹）', desc: '由 4・6号出口间直梯至地面后换乘 90路公交直达的釜山代表性佛教古寺', exits: [{ num: '4·6', type: 'elevator' }] },
-      { name: '⛰️ 金井山森林步道＆青龙洞美食村', desc: '汇聚山泉豆腐料理与传统韩定食的清幽山麓街区', exits: [{ num: '4·6', type: 'elevator' }] }
+      { name: '⛩️ 梵鱼寺（金井山千年古刹）', desc: '由 3・4号出口直梯至地面后换乘 90路公交直达的釜山代表性佛教古寺', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] },
+      { name: '⛰️ 金井山森林步道＆青龙洞美食村', desc: '汇聚山泉豆腐料理与传统韩定食的清幽山麓街区', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ]
   },
   'centum-city': {
@@ -483,11 +483,11 @@ export const STATION_PLACES_DATA_ES_FR: Record<string, Record<'ES' | 'FR', Nearb
   seomyeon: {
     ES: [
       { name: '✨ Calle de la Juventud de Seomyeon', desc: 'Vibrante zona peatonal repleta de restaurantes, cafeterías de diseño y tiendas de moda', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🏢 Samjung Tower', desc: 'Centro comercial de estilo de vida con restaurantes temáticos, tiendas y cine', exits: [{ num: '1', type: 'escalator' }] }
+      { name: '🏢 Samjung Tower', desc: 'Centro comercial de estilo de vida con restaurantes temáticos, tiendas y cine', exits: [{ num: '7', type: 'elevator' }, { num: '5', type: 'escalator' }] }
     ],
     FR: [
       { name: '✨ Rue de la Jeunesse de Seomyeon', desc: 'Quartier animé regorgeant de restaurants populaires, cafés branchés et boutiques', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🏢 Samjung Tower', desc: 'Centre commercial multi-loisirs réunissant restaurants, boutiques et cinéma', exits: [{ num: '1', type: 'escalator' }] }
+      { name: '🏢 Samjung Tower', desc: 'Centre commercial multi-loisirs réunissant restaurants, boutiques et cinéma', exits: [{ num: '7', type: 'elevator' }, { num: '5', type: 'escalator' }] }
     ]
   },
   jeonpo: {
@@ -502,42 +502,42 @@ export const STATION_PLACES_DATA_ES_FR: Record<string, Record<'ES' | 'FR', Nearb
   },
   bujeon: {
     ES: [
-      { name: '🥬 Mercado Tradicional de Bujeon', desc: 'El mayor mercado tradicional de Busan, famoso por productos frescos, ginseng y comida local', exits: [{ num: '1', type: 'elevator' }, { num: '3', type: 'elevator' }] },
+      { name: '🥬 Mercado Tradicional de Bujeon', desc: 'El mayor mercado tradicional de Busan, famoso por productos frescos, ginseng y comida local', exits: [{ num: '3', type: 'elevator' }, { num: 'Bujeon Mall 3·5', type: 'escalator' }] },
       { name: '🌳 Plaza Song Sang-hyeon', desc: 'Amplio parque urbano completamente llano ideal para pasear con cochecito o silla de ruedas', exits: [{ num: '6', type: 'elevator' }] }
     ],
     FR: [
-      { name: '🥬 Marché Traditionnel de Bujeon', desc: 'Le plus grand marché traditionnel de Busan, réputé pour ses produits frais et sa cuisine locale', exits: [{ num: '1', type: 'elevator' }, { num: '3', type: 'elevator' }] },
+      { name: '🥬 Marché Traditionnel de Bujeon', desc: 'Le plus grand marché traditionnel de Busan, réputé pour ses produits frais et sa cuisine locale', exits: [{ num: '3', type: 'elevator' }, { num: 'Bujeon Mall 3·5', type: 'escalator' }] },
       { name: '🌳 Esplanade Song Sang-hyeon', desc: 'Vaste parc urbain plat et verdoyant, idéal pour une promenade en poussette ou fauteuil roulant', exits: [{ num: '6', type: 'elevator' }] }
     ]
   },
   haeundae: {
     ES: [
-      { name: '🏖️ Playa de Haeundae', desc: 'La playa más icónica de Corea conectada sin escalones por la avenida peatonal Gunam-ro', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '🍢 Mercado Tradicional de Haeundae', desc: 'Callejón gastronómico llano con mariscos, hotteok de semillas y comida callejera', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🏖️ Playa de Haeundae', desc: 'La playa más icónica de Corea conectada sin escalones por la avenida peatonal Gunam-ro', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] },
+      { name: '🍢 Mercado Tradicional de Haeundae', desc: 'Callejón gastronómico llano con mariscos, hotteok de semillas y comida callejera', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] }
     ],
     FR: [
-      { name: '🏖️ Plage de Haeundae', desc: 'La plage la plus célèbre de Corée, accessible sans marche par la promenade piétonne Gunam-ro', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '🍢 Marché Traditionnel de Haeundae', desc: 'Allée gourmande plate proposant fruits de mer, hotteok au miel et spécialités de rue', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🏖️ Plage de Haeundae', desc: 'La plage la plus célèbre de Corée, accessible sans marche par la promenade piétonne Gunam-ro', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] },
+      { name: '🍢 Marché Traditionnel de Haeundae', desc: 'Allée gourmande plate proposant fruits de mer, hotteok au miel et spécialités de rue', exits: [{ num: '5', type: 'elevator' }, { num: '7', type: 'elevator' }] }
     ]
   },
   gwangan: {
     ES: [
-      { name: '🌉 Playa de Gwangalli', desc: 'Paseo marítimo llano con vistas espectaculares al Puente Gwangan y show de drones nocturno', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '☕ Calle de Cafeterías con Vista al Mar', desc: 'Cafeterías y restaurantes panorámicos frente al mar de Gwangalli', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🌉 Playa de Gwangalli', desc: 'Paseo marítimo llano con vistas espectaculares al Puente Gwangan y show de drones nocturno', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] },
+      { name: '☕ Calle de Cafeterías con Vista al Mar', desc: 'Cafeterías y restaurantes panorámicos frente al mar de Gwangalli', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ],
     FR: [
-      { name: '🌉 Plage de Gwangalli', desc: 'Promenade de bord de mer offrant une vue imprenable sur le pont Gwangan et le spectacle de drones', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] },
-      { name: '☕ Rue des Cafés Vue Mer', desc: 'Cafés et restaurants panoramiques faisant face à la baie de Gwangalli', exits: [{ num: '3', type: 'elevator' }, { num: '5', type: 'elevator' }] }
+      { name: '🌉 Plage de Gwangalli', desc: 'Promenade de bord de mer offrant une vue imprenable sur le pont Gwangan et le spectacle de drones', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] },
+      { name: '☕ Rue des Cafés Vue Mer', desc: 'Cafés et restaurants panoramiques faisant face à la baie de Gwangalli', exits: [{ num: '5', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ]
   },
   nampo: {
     ES: [
-      { name: '🗼 Parque Yongdusan y Torre de Busan', desc: 'Mirador histórico con vistas panorámicas al puerto de Busan y al casco antiguo', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🌉 Puente Yeongdodaegyo y Lotte Gwangbok', desc: 'Histórico puente levadizo y grandes almacenes con terraza mirador gratuita', exits: [{ num: '6', type: 'escalator' }, { num: '8', type: 'both' }] }
+      { name: '🗼 Parque Yongdusan y Torre de Busan', desc: 'Mirador histórico con vistas panorámicas al puerto de Busan y al casco antiguo', exits: [{ num: '4', type: 'elevator' }, { num: '7', type: 'escalator' }] },
+      { name: '🌉 Puente Yeongdodaegyo y Lotte Gwangbok', desc: 'Histórico puente levadizo y grandes almacenes con terraza mirador gratuita', exits: [{ num: '6', type: 'escalator' }, { num: '8·10', type: 'both' }] }
     ],
     FR: [
-      { name: '🗼 Parc Yongdusan & Tour de Busan', desc: 'Belvédère emblématique offrant un panorama sur le port de Busan et la vieille ville', exits: [{ num: '7', type: 'elevator' }] },
-      { name: '🌉 Pont Yeongdodaegyo & Lotte Gwangbok', desc: 'Pont levant historique et grand magasin doté d’un jardin-terrasse gratuit avec vue sur mer', exits: [{ num: '6', type: 'escalator' }, { num: '8', type: 'both' }] }
+      { name: '🗼 Parc Yongdusan & Tour de Busan', desc: 'Belvédère emblématique offrant un panorama sur le port de Busan et la vieille ville', exits: [{ num: '4', type: 'elevator' }, { num: '7', type: 'escalator' }] },
+      { name: '🌉 Pont Yeongdodaegyo & Lotte Gwangbok', desc: 'Pont levant historique et grand magasin doté d’un jardin-terrasse gratuit avec vue sur mer', exits: [{ num: '6', type: 'escalator' }, { num: '8·10', type: 'both' }] }
     ]
   },
   busan: {
@@ -550,146 +550,146 @@ export const STATION_PLACES_DATA_ES_FR: Record<string, Record<'ES' | 'FR', Nearb
   },
   suyeong: {
     ES: [
-      { name: '🌾 Parque Histórico de Suyeong y Mercado Paldo', desc: 'Tranquilo parque arbolado con murallas históricas y animado mercado tradicional local', exits: [{ num: '1', type: 'elevator' }] }
+      { name: '🌾 Parque Histórico de Suyeong y Mercado Paldo', desc: 'Tranquilo parque arbolado con murallas históricas y animado mercado tradicional local', exits: [{ num: '1', type: 'elevator' }, { num: '11', type: 'elevator' }] }
     ],
     FR: [
-      { name: '🌾 Parc Historique de Suyeong & Marché Paldo', desc: 'Parc paisible aux arbres centenaires bordé d’un marché traditionnel animé', exits: [{ num: '1', type: 'elevator' }] }
+      { name: '🌾 Parc Historique de Suyeong & Marché Paldo', desc: 'Parc paisible aux arbres centenaires bordé d’un marché traditionnel animé', exits: [{ num: '1', type: 'elevator' }, { num: '11', type: 'elevator' }] }
     ]
   },
   jagalchi: {
     ES: [
-      { name: '🐟 Mercado de Pescado de Jagalchi y Mirador', desc: 'El mercado de mariscos más famoso de Corea con mirador gratuito accesible en ascensor', exits: [{ num: '10', type: 'elevator' }] },
-      { name: '🎬 Plaza BIFF y Mercado Gukje', desc: 'Famosos puestos de hotteok de semillas y galerías comerciales tradicionales sin escalones', exits: [{ num: '7', type: 'elevator' }] }
+      { name: '🐟 Mercado de Pescado de Jagalchi y Mirador', desc: 'El mercado de mariscos más famoso de Corea con mirador gratuito accesible en ascensor', exits: [{ num: '6', type: 'elevator' }, { num: '10', type: 'escalator' }] },
+      { name: '🎬 Plaza BIFF y Mercado Gukje', desc: 'Famosos puestos de hotteok de semillas y galerías comerciales tradicionales sin escalones', exits: [{ num: '3', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ],
     FR: [
-      { name: '🐟 Marché aux Poissons de Jagalchi & Belvédère', desc: 'Le plus célèbre marché aux fruits de mer de Corée avec toit-terrasse accessible en ascenseur', exits: [{ num: '10', type: 'elevator' }] },
-      { name: '🎬 Place BIFF & Marché Gukje', desc: 'Stands de hotteok aux graines et galeries marchandes historiques sur terrain plat', exits: [{ num: '7', type: 'elevator' }] }
+      { name: '🐟 Marché aux Poissons de Jagalchi & Belvédère', desc: 'Le plus célèbre marché aux fruits de mer de Corée avec toit-terrasse accessible en ascenseur', exits: [{ num: '6', type: 'elevator' }, { num: '10', type: 'escalator' }] },
+      { name: '🎬 Place BIFF & Marché Gukje', desc: 'Stands de hotteok aux graines et galeries marchandes historiques sur terrain plat', exits: [{ num: '3', type: 'elevator' }, { num: '6', type: 'elevator' }] }
     ]
   },
   geumnyeonsan: {
     ES: [
-      { name: '🏖️ Playa de Gwangalli (Sector Oeste) y Calle de Postres', desc: 'Ruta tranquila y llana hacia la playa de Gwangalli y sus cafeterías de repostería', exits: [{ num: '2', type: 'elevator' }] }
+      { name: '🏖️ Playa de Gwangalli (Sector Oeste) y Calle de Postres', desc: 'Ruta tranquila y llana hacia la playa de Gwangalli y sus cafeterías de repostería', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ],
     FR: [
-      { name: '🏖️ Plage de Gwangalli (Secteur Ouest) & Rue des Desserts', desc: 'Accès calme et plat vers la plage de Gwangalli et ses salons de thé réputés', exits: [{ num: '2', type: 'elevator' }] }
+      { name: '🏖️ Plage de Gwangalli (Secteur Ouest) & Rue des Desserts', desc: 'Accès calme et plat vers la plage de Gwangalli et ses salons de thé réputés', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ]
   },
   dongbaek: {
     ES: [
-      { name: '🌺 Isla Dongbaekseom y Casa APEC Nurimaru / The Bay 101', desc: 'Sendero costero escénico y mirador nocturno frente a los rascacielos de Marine City', exits: [{ num: '1', type: 'elevator' }] }
+      { name: '🌺 Isla Dongbaekseom y Casa APEC Nurimaru / The Bay 101', desc: 'Sendero costero escénico y mirador nocturno frente a los rascacielos de Marine City', exits: [{ num: '4', type: 'elevator' }] }
     ],
     FR: [
-      { name: '🌺 Île de Dongbaekseom, Nurimaru APEC & The Bay 101', desc: 'Promenade côtière aménagée et vue nocturne spectaculaire sur les gratte-ciel de Marine City', exits: [{ num: '1', type: 'elevator' }] }
+      { name: '🌺 Île de Dongbaekseom, Nurimaru APEC & The Bay 101', desc: 'Promenade côtière aménagée et vue nocturne spectaculaire sur les gratte-ciel de Marine City', exits: [{ num: '4', type: 'elevator' }] }
     ]
   },
   bexco: {
     ES: [
-      { name: '🏛️ Centro de Convenciones BEXCO', desc: 'Recinto internacional de exposiciones, ferias y conciertos con accesibilidad total', exits: [{ num: '7', type: 'elevator' }, { num: '9', type: 'elevator' }] },
-      { name: '🖼️ Museo de Arte de Busan (Espacio Lee Ufan)', desc: 'Museo de arte contemporáneo y jardín de esculturas totalmente accesible con rampas y ascensores', exits: [{ num: '5', type: 'elevator' }] }
+      { name: '🏛️ Centro de Convenciones BEXCO', desc: 'Recinto internacional de exposiciones, ferias y conciertos con accesibilidad total', exits: [{ num: '7', type: 'both' }, { num: '9·11', type: 'elevator' }] },
+      { name: '🖼️ Museo de Arte de Busan (Espacio Lee Ufan)', desc: 'Museo de arte contemporáneo y jardín de esculturas totalmente accesible con rampas y ascensores', exits: [{ num: '6', type: 'elevator' }, { num: '2·4', type: 'elevator' }] }
     ],
     FR: [
-      { name: '🏛️ Centre des Congrès et Expositions BEXCO', desc: 'Grand complexe international accueillant salons, expositions et concerts', exits: [{ num: '7', type: 'elevator' }, { num: '9', type: 'elevator' }] },
-      { name: '🖼️ Musée d’Art de Busan (Espace Lee Ufan)', desc: 'Musée d’art contemporain et parc de sculptures entièrement accessibles', exits: [{ num: '5', type: 'elevator' }] }
+      { name: '🏛️ Centre des Congrès et Expositions BEXCO', desc: 'Grand complexe international accueillant salons, expositions et concerts', exits: [{ num: '7', type: 'both' }, { num: '9·11', type: 'elevator' }] },
+      { name: '🖼️ Musée d’Art de Busan (Espace Lee Ufan)', desc: 'Musée d’art contemporain et parc de sculptures entièrement accessibles', exits: [{ num: '6', type: 'elevator' }, { num: '2·4', type: 'elevator' }] }
     ]
   },
   jungang: {
     ES: [
-      { name: '📜 Calle Cultural de los 40 Escalones', desc: 'Barrio histórico conmemorativo de la posguerra rodeado de cafeterías de autor en calles llanas', exits: [{ num: '14', type: 'elevator' }] },
-      { name: '🏛️ Museo de Historia Moderna y Contemporánea de Busan', desc: 'Espacio cultural gratuito con exposiciones históricas y cafetería en el antiguo Banco de Corea', exits: [{ num: '12', type: 'elevator' }, { num: '14', type: 'elevator' }] }
+      { name: '📜 Calle Cultural de los 40 Escalones', desc: 'Barrio histórico conmemorativo de la posguerra rodeado de cafeterías de autor en calles llanas', exits: [{ num: '12', type: 'elevator' }] },
+      { name: '🏛️ Museo de Historia Moderna y Contemporánea de Busan', desc: 'Espacio cultural gratuito con exposiciones históricas y cafetería en el antiguo Banco de Corea', exits: [{ num: '8', type: 'elevator' }, { num: '13', type: 'elevator' }] }
     ],
     FR: [
-      { name: '📜 Rue Culturelle des 40 Marches', desc: 'Quartier historique d’après-guerre entouré de cafés rétro sur des rues plates', exits: [{ num: '14', type: 'elevator' }] },
-      { name: '🏛️ Musée d’Histoire Moderne et Contemporaine de Busan', desc: 'Espace culturel gratuit entièrement accessible installé dans l’ancienne Banque de Corée', exits: [{ num: '12', type: 'elevator' }, { num: '14', type: 'elevator' }] }
+      { name: '📜 Rue Culturelle des 40 Marches', desc: 'Quartier historique d’après-guerre entouré de cafés rétro sur des rues plates', exits: [{ num: '12', type: 'elevator' }] },
+      { name: '🏛️ Musée d’Histoire Moderne et Contemporaine de Busan', desc: 'Espace culturel gratuit entièrement accessible installé dans l’ancienne Banque de Corée', exits: [{ num: '8', type: 'elevator' }, { num: '13', type: 'elevator' }] }
     ]
   },
   dadaepo: {
     ES: [
       { name: '🌅 Playa de Dadaepo y Fuente Musical del Atardecer', desc: 'Inmenso parque costero famoso por sus puestas de sol y la mayor fuente musical de suelo del mundo', exits: [{ num: '4', type: 'both' }] },
-      { name: '🌾 Sendero Ecológico Gouni (Pasarela de Madera)', desc: 'Pasarela de madera 100 % sin escalones sobre el humedal costero, ideal para cochecitos y sillas de ruedas', exits: [{ num: '4', type: 'both' }] }
+      { name: '🌾 Sendero Ecológico Gouni (Pasarela de Madera)', desc: 'Pasarela de madera 100 % sin escalones sobre el humedal costero, ideal para cochecitos y sillas de ruedas', exits: [{ num: '2', type: 'both' }, { num: '3', type: 'elevator' }] }
     ],
     FR: [
       { name: '🌅 Plage de Dadaepo & Fontaine Musicale du Coucher de Soleil', desc: 'Vaste parc côtier célèbre pour ses couchers de soleil et sa spectaculaire fontaine musicale', exits: [{ num: '4', type: 'both' }] },
-      { name: '🌾 Sentier Écologique Gouni (Promenade sur Pilotis)', desc: 'Passerelle en bois 100 % plate au-dessus des marais côtiers, idéale pour poussettes et fauteuils roulants', exits: [{ num: '4', type: 'both' }] }
+      { name: '🌾 Sentier Écologique Gouni (Promenade sur Pilotis)', desc: 'Passerelle en bois 100 % plate au-dessus des marais côtiers, idéale pour poussettes et fauteuils roulants', exits: [{ num: '2', type: 'both' }, { num: '3', type: 'elevator' }] }
     ]
   },
   beomeosa: {
     ES: [
-      { name: '⛩️ Templo Beomeosa (Templo Milenario del Monte Geumjeongsan)', desc: 'Emblemático templo budista accesible haciendo transbordo al autobús n.º 90 o en taxi', exits: [{ num: '4', type: 'elevator' }] },
-      { name: '⛰️ Senderos de Geumjeongsan y Aldea Gastronómica de Cheongryong', desc: 'Restaurantes tradicionales de tofu y cocina coreana al pie de la montaña', exits: [{ num: '4', type: 'elevator' }] }
+      { name: '⛩️ Templo Beomeosa (Templo Milenario del Monte Geumjeongsan)', desc: 'Emblemático templo budista accesible haciendo transbordo al autobús n.º 90 o en taxi', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] },
+      { name: '⛰️ Senderos de Geumjeongsan y Aldea Gastronómica de Cheongryong', desc: 'Restaurantes tradicionales de tofu y cocina coreana al pie de la montaña', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ],
     FR: [
-      { name: '⛩️ Temple Beomeosa (Temple Millénaire du Mont Geumjeongsan)', desc: 'Grand temple bouddhiste historique accessible via le bus n° 90 ou en taxi', exits: [{ num: '4', type: 'elevator' }] },
-      { name: '⛰️ Piémont de Geumjeongsan & Village Gourmand', desc: 'Restaurants traditionnels de tofu et spécialités coréennes au pied de la montagne', exits: [{ num: '4', type: 'elevator' }] }
+      { name: '⛩️ Temple Beomeosa (Temple Millénaire du Mont Geumjeongsan)', desc: 'Grand temple bouddhiste historique accessible via le bus n° 90 ou en taxi', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] },
+      { name: '⛰️ Piémont de Geumjeongsan & Village Gourmand', desc: 'Restaurants traditionnels de tofu et spécialités coréennes au pied de la montagne', exits: [{ num: '3', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ]
   },
   'centum-city': {
     ES: [
-      { name: '🏬 Shinsegae Centum City y Spa Land', desc: 'El mayor complejo de grandes almacenes del mundo conectado sin escalones desde el vestíbulo B1', exits: [{ num: '2', type: 'elevator' }, { num: '4', type: 'elevator' }] },
-      { name: '🎬 Busan Cinema Center y 🖼️ Museum 1', desc: 'Sede oficial del Festival Internacional de Cine de Busan y museo de arte inmersivo', exits: [{ num: '13', type: 'elevator' }] }
+      { name: '🏬 Shinsegae Centum City y Spa Land', desc: 'El mayor complejo de grandes almacenes del mundo conectado sin escalones desde el vestíbulo B1', exits: [{ num: '10·12', type: 'elevator' }] },
+      { name: '🎬 Busan Cinema Center y 🖼️ Museum 1', desc: 'Sede oficial del Festival Internacional de Cine de Busan y museo de arte inmersivo', exits: [{ num: '1', type: 'elevator' }, { num: '3·5', type: 'elevator' }] }
     ],
     FR: [
-      { name: '🏬 Shinsegae Centum City & Spa Land', desc: 'Le plus grand complexe de grands magasins au monde, relié sans marche depuis le niveau B1', exits: [{ num: '2', type: 'elevator' }, { num: '4', type: 'elevator' }] },
-      { name: '🎬 Busan Cinema Center & 🖼️ Museum 1', desc: 'Palais officiel du Festival International du Film de Busan et musée d’art numérique immersif', exits: [{ num: '13', type: 'elevator' }] }
+      { name: '🏬 Shinsegae Centum City & Spa Land', desc: 'Le plus grand complexe de grands magasins au monde, relié sans marche depuis le niveau B1', exits: [{ num: '10·12', type: 'elevator' }] },
+      { name: '🎬 Busan Cinema Center & 🖼️ Museum 1', desc: 'Palais officiel du Festival International du Film de Busan et musée d’art numérique immersif', exits: [{ num: '1', type: 'elevator' }, { num: '3·5', type: 'elevator' }] }
     ]
   },
   sasang: {
     ES: [
-      { name: '✈️ Tren Ligero al Aeropuerto de Gimhae y Terminal de Autobuses', desc: 'Transbordo cubierto al tren ligero del aeropuerto y acceso llano por Salidas 3 y 4 a la terminal', exits: [{ num: 'LRT 2', type: 'both' }, { num: '3', type: 'both' }, { num: '4', type: 'elevator' }] },
+      { name: '✈️ Tren Ligero al Aeropuerto de Gimhae y Terminal de Autobuses', desc: 'Transbordo cubierto al tren ligero del aeropuerto y acceso llano por Salidas 3 y 4 a la terminal', exits: [{ num: 'LRT 1', type: 'both' }, { num: '3', type: 'both' }, { num: '4', type: 'both' }] },
       { name: '🌸 Parque Ecológico Samnak', desc: 'Inmenso parque ribereño completamente llano junto al río Nakdong', exits: [{ num: 'LRT 2', type: 'both' }] }
     ],
     FR: [
-      { name: '✈️ Métro Léger Aéroport de Gimhae & Terminal de Bus Ouest', desc: 'Correspondance couverte vers l’aéroport et accès plat au terminal de bus par les Sorties 3 et 4', exits: [{ num: 'LRT 2', type: 'both' }, { num: '3', type: 'both' }, { num: '4', type: 'elevator' }] },
+      { name: '✈️ Métro Léger Aéroport de Gimhae & Terminal de Bus Ouest', desc: 'Correspondance couverte vers l’aéroport et accès plat au terminal de bus par les Sorties 3 et 4', exits: [{ num: 'LRT 1', type: 'both' }, { num: '3', type: 'both' }, { num: '4', type: 'both' }] },
       { name: '🌸 Parc Écologique de Samnak', desc: 'Immense parc fluvial entièrement plat le long du fleuve Nakdong', exits: [{ num: 'LRT 2', type: 'both' }] }
     ]
   },
   toseong: {
     ES: [
-      { name: '🎨 Aldea Cultural de Gamcheon (Transbordo a microbús)', desc: 'Sal por el ascensor de la Salida 4 y camina 1 min por acera llana hasta la parada de autobús frente a la Salida 6', exits: [{ num: '4', type: 'elevator' }] },
-      { name: '🏛️ Calle Conmemorativa de la Capital Provisional', desc: 'Barrio histórico con museos y jardines de la antigua residencia presidencial', exits: [{ num: '2', type: 'elevator' }] }
+      { name: '🎨 Aldea Cultural de Gamcheon (Transbordo a microbús)', desc: 'Sal por el ascensor entre las Salidas 4 y 6 y camina 1 min por acera llana hasta la parada de autobús frente a la Salida 6', exits: [{ num: '4·6', type: 'elevator' }] },
+      { name: '🏛️ Calle Conmemorativa de la Capital Provisional', desc: 'Barrio histórico con museos y jardines de la antigua residencia presidencial', exits: [{ num: '5', type: 'elevator' }] }
     ],
     FR: [
-      { name: '🎨 Village Culturel de Gamcheon (Correspondance minibus)', desc: 'Prenez l’ascenseur de la Sortie 4 puis marchez 1 min à plat jusqu’à l’arrêt de bus devant la Sortie 6', exits: [{ num: '4', type: 'elevator' }] },
-      { name: '🏛️ Rue Mémorielle de la Capitale Provisoire', desc: 'Quartier patrimonial abritant musées et jardins de l’ancienne résidence présidentielle', exits: [{ num: '2', type: 'elevator' }] }
+      { name: '🎨 Village Culturel de Gamcheon (Correspondance minibus)', desc: 'Prenez l’ascenseur entre les Sorties 4 et 6 puis marchez 1 min à plat jusqu’à l’arrêt de bus devant la Sortie 6', exits: [{ num: '4·6', type: 'elevator' }] },
+      { name: '🏛️ Rue Mémorielle de la Capitale Provisoire', desc: 'Quartier patrimonial abritant musées et jardins de l’ancienne résidence présidentielle', exits: [{ num: '5', type: 'elevator' }] }
     ]
   },
   osiria: {
     ES: [
-      { name: '🎢 Lotte World Adventure Busan y Skyline Luge', desc: 'Gran parque temático conectado directamente mediante pasarela peatonal con ascensor', exits: [{ num: '1', type: 'elevator' }] },
-      { name: '🔬 Museo Nacional de Ciencias de Busan y ⛩️ Templo Haedong Yonggungsa', desc: 'Museo interactivo familiar y famoso templo costero junto al complejo Lotte Premium Outlets', exits: [{ num: '1', type: 'elevator' }] }
+      { name: '🎢 Lotte World Adventure Busan y Skyline Luge', desc: 'Gran parque temático conectado directamente mediante pasarela peatonal con ascensor frente a la Salida 3', exits: [{ num: 'Salida 3 (Plana) + EV', type: 'elevator' }] },
+      { name: '🔬 Museo Nacional de Ciencias de Busan y ⛩️ Templo Haedong Yonggungsa', desc: 'Museo interactivo familiar y famoso templo costero junto al complejo Lotte Premium Outlets', exits: [{ num: 'Salida 1 (Plana)', type: 'both' }] }
     ],
     FR: [
-      { name: '🎢 Lotte World Adventure Busan & Skyline Luge', desc: 'Grand parc d’attractions relié en toute sécurité par une passerelle piétonne avec ascenseur', exits: [{ num: '1', type: 'elevator' }] },
-      { name: '🔬 Musée National des Sciences & ⛩️ Temple Haedong Yonggungsa', desc: 'Musée scientifique familial, temple côtier renommé et centre Lotte Premium Outlets', exits: [{ num: '1', type: 'elevator' }] }
+      { name: '🎢 Lotte World Adventure Busan & Skyline Luge', desc: 'Grand parc d’attractions relié en toute sécurité par une passerelle piétonne avec ascenseur devant la Sortie 3', exits: [{ num: 'Sortie 3 (Plate) + EV', type: 'elevator' }] },
+      { name: '🔬 Musée National des Sciences & ⛩️ Temple Haedong Yonggungsa', desc: 'Musée scientifique familial, temple côtier renommé et centre Lotte Premium Outlets', exits: [{ num: 'Sortie 1 (Plate)', type: 'both' }] }
     ]
   },
   songjeong: {
     ES: [
-      { name: '🚂 Estación Songjeong del Tren Costero Haeundae Blueline Park', desc: 'Estación terminal del pintoresco tren costero sin escalones (a 8 min a pie llano desde la Salida 2)', exits: [{ num: '2', type: 'both' }] },
-      { name: '🏖️ Playa de Songjeong y Parque Jukdo', desc: 'Paseo marítimo de arena suave y cafeterías frente al mar', exits: [{ num: '1', type: 'both' }, { num: '2', type: 'both' }] }
+      { name: '🚂 Estación Songjeong del Tren Costero Haeundae Blueline Park', desc: 'Estación terminal del pintoresco tren costero sin escalones (a 8 min a pie llano desde la Salida 2)', exits: [{ num: 'Salida 2 (Plana)', type: 'both' }] },
+      { name: '🏖️ Playa de Songjeong y Parque Jukdo', desc: 'Paseo marítimo de arena suave y cafeterías frente al mar', exits: [{ num: 'Salida 1 (Plana)', type: 'both' }, { num: 'Salida 2 (Plana)', type: 'both' }] }
     ],
     FR: [
-      { name: '🚂 Gare de Songjeong du Train Côtier Haeundae Blueline Park', desc: 'Terminus du train panoramique côtier accessible sans marche (8 min à pied à plat depuis la Sortie 2)', exits: [{ num: '2', type: 'both' }] },
-      { name: '🏖️ Plage de Songjeong & Parc Jukdo', desc: 'Promenade de plage en pente douce et cafés avec vue sur l’océan', exits: [{ num: '1', type: 'both' }, { num: '2', type: 'both' }] }
+      { name: '🚂 Gare de Songjeong du Train Côtier Haeundae Blueline Park', desc: 'Terminus du train panoramique côtier accessible sans marche (8 min à pied à plat depuis la Sortie 2)', exits: [{ num: 'Sortie 2 (Plate)', type: 'both' }] },
+      { name: '🏖️ Plage de Songjeong & Parc Jukdo', desc: 'Promenade de plage en pente douce et cafés avec vue sur l’océan', exits: [{ num: 'Sortie 1 (Plate)', type: 'both' }, { num: 'Sortie 2 (Plate)', type: 'both' }] }
     ]
   },
   namcheon: {
     ES: [
-      { name: '🥐 Calle de Panaderías de Namcheon-dong ("Bbangcheon-dong")', desc: 'Callejones llanos famosos por reunir las mejores panaderías artesanales y pastelerías de Busan', exits: [{ num: '4', type: 'elevator' }] },
-      { name: '🌸 Extremo Sur de la Playa de Gwangalli y Paseo Samik Beach', desc: 'Paseo marítimo llano y tranquilo con vistas cercanas al Puente Gwangan', exits: [{ num: '4', type: 'elevator' }] }
+      { name: '🥐 Calle de Panaderías de Namcheon-dong ("Bbangcheon-dong")', desc: 'Callejones llanos famosos por reunir las mejores panaderías artesanales y pastelerías de Busan', exits: [{ num: '1', type: 'elevator' }, { num: '4', type: 'elevator' }] },
+      { name: '🌸 Extremo Sur de la Playa de Gwangalli y Paseo Samik Beach', desc: 'Paseo marítimo llano y tranquilo con vistas cercanas al Puente Gwangan', exits: [{ num: '1', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ],
     FR: [
-      { name: '🥐 Rue des Boulangeries de Namcheon-dong (« Bbangcheon-dong »)', desc: 'Quartier plat réputé pour ses boulangeries artisanales et pâtisseries parmi les meilleures de Busan', exits: [{ num: '4', type: 'elevator' }] },
-      { name: '🌸 Sud de la Plage de Gwangalli & Promenade Samik Beach', desc: 'Promenade côtière plate et paisible au plus près du pont Gwangan', exits: [{ num: '4', type: 'elevator' }] }
+      { name: '🥐 Rue des Boulangeries de Namcheon-dong (« Bbangcheon-dong »)', desc: 'Quartier plat réputé pour ses boulangeries artisanales et pâtisseries parmi les meilleures de Busan', exits: [{ num: '1', type: 'elevator' }, { num: '4', type: 'elevator' }] },
+      { name: '🌸 Sud de la Plage de Gwangalli & Promenade Samik Beach', desc: 'Promenade côtière plate et paisible au plus près du pont Gwangan', exits: [{ num: '1', type: 'elevator' }, { num: '4', type: 'elevator' }] }
     ]
   },
   oncheonjang: {
     ES: [
-      { name: '♨️ Baño de Pies Termal de Dongnae y Spa Hurshimchung / Parque Geumgang', desc: 'Cruza con seguridad por el ascensor de la pasarela hacia las históricas aguas termales', exits: [{ num: '1', type: 'elevator' }, { num: '3', type: 'elevator' }] },
-      { name: '🌸 Paseo Fluvial de Oncheoncheon y Calle de Cafeterías', desc: 'Sendero llano junto al arroyo accesible directamente por las rampas sin escalones de las Salidas 2 y 4', exits: [{ num: '2', type: 'escalator' }, { num: '4', type: 'escalator' }] }
+      { name: '♨️ Baño de Pies Termal de Dongnae y Spa Hurshimchung / Parque Geumgang', desc: 'Cruza con seguridad por el ascensor de la pasarela hacia las históricas aguas termales', exits: [{ num: 'Pasarela EV', type: 'both' }, { num: '3·7', type: 'both' }] },
+      { name: '🌸 Paseo Fluvial de Oncheoncheon y Calle de Cafeterías', desc: 'Sendero llano junto al arroyo accesible directamente por las rampas sin escalones de las Salidas 2 y 4', exits: [{ num: '3·7', type: 'both' }, { num: 'Salidas 2·4 (Rampa)', type: 'escalator' }] }
     ],
     FR: [
-      { name: '♨️ Bain de Pieds Thermal de Dongnae & Spa Hurshimchung / Parc Geumgang', desc: 'Traversez en toute sécurité vers les sources thermales historiques et le parc Geumgang', exits: [{ num: '1', type: 'elevator' }, { num: '3', type: 'elevator' }] },
-      { name: '🌸 Promenade au Bord de l’Oncheoncheon & Rue des Cafés', desc: 'Sentier plat au bord de l’eau accessible sans marche grâce aux rampes des Sorties 2 et 4', exits: [{ num: '2', type: 'escalator' }, { num: '4', type: 'escalator' }] }
+      { name: '♨️ Bain de Pieds Thermal de Dongnae & Spa Hurshimchung / Parc Geumgang', desc: 'Traversez en toute sécurité par l’ascenseur de la passerelle vers les sources thermales historiques', exits: [{ num: 'Passerelle EV', type: 'both' }, { num: '3·7', type: 'both' }] },
+      { name: '🌸 Promenade au Bord de l’Oncheoncheon & Rue des Cafés', desc: 'Sentier plat au bord de l’eau accessible sans marche grâce aux rampes des Sorties 2 et 4', exits: [{ num: '3·7', type: 'both' }, { num: 'Sorties 2·4 (Rampe)', type: 'escalator' }] }
     ]
   }
 };

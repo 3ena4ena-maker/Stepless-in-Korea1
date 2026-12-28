@@ -118,10 +118,10 @@ const CURATED_TIPS_DATA: CuratedTipItem[] = [
     relatedStationId: 'busan',
     relatedStationNameKo: '부산역',
     relatedStationNameEn: 'Busan Station',
-    relatedExitKo: '지하 직결 통로 / 6번 출구 승강기',
-    relatedExitEn: 'Direct B1 Passage / Exit 6 Elevator',
-    inspectorNoteKo: '부산역 지하철 6번 출구 엘리베이터는 지상 택시 승강장 바로 앞과도 연결되어 있어, KTX 하차 후 택시로 갈아타실 때도 가장 편안합니다.',
-    inspectorNoteEn: 'Subway Exit 6 elevator is right in front of the main taxi stand, making it ideal when switching between KTX and taxis.',
+    relatedExitKo: '지하 직결 통로 / 4·5번 엘리베이터 · 6번 에스컬레이터',
+    relatedExitEn: 'Direct B1 Passage / Exits 4 & 5 Elevators · Exit 6 Escalator',
+    inspectorNoteKo: '부산역 지하철 4·5번 출구 엘리베이터 및 6번 출구 에스컬레이터는 지상 광장·택시 승강장과 바로 연결되어 있어, KTX 하차 후 택시로 갈아타실 때도 편안합니다.',
+    inspectorNoteEn: 'Subway Exits 4 & 5 elevators and Exit 6 escalator connect smoothly to the main plaza and taxi stand.',
     defaultHelpfulCount: 128
   },
   {
@@ -174,20 +174,20 @@ const CURATED_TIPS_DATA: CuratedTipItem[] = [
     whyImportantKo: '용두산공원은 산 중턱에 위치해 있어 일반 보행로로 올라가면 경사가 매우 가파릅니다. 광복로 한가운데 설치된 무료 에스컬레이터를 타면 정상까지 힘들이지 않고 올라갈 수 있습니다.',
     whyImportantEn: 'Yongdusan Park sits on a hilltop. Using the Guangbok-ro covered outdoor escalator bypasses grueling steep stairs completely for free.',
     actionStepsKo: [
-      '1호선 남포역 7번 출구(엘리베이터 완비)로 나와 광복로 패션거리 보행자 전용 도로로 진입합니다.',
+      '1호선 남포역 4·8·10번 출구 엘리베이터(또는 7번 출구 에스컬레이터)로 나와 광복로 패션거리 보행자 전용 도로로 진입합니다.',
       '광복로 중앙 삼거리의 "용두산공원 에스컬레이터 입구"에서 상행 에스컬레이터를 타고 부산타워 광장까지 이동합니다.',
       '하행 시에는 경사로 산책로(완만한 지그재그 휠체어 데크길)를 이용해 롯데백화점 광복점 방면으로 내려오시면 편리합니다.'
     ],
     actionStepsEn: [
-      'Exit via Nampo Station Exit 7 (elevator equipped) and walk into Gwangbok-ro fashion lane.',
+      'Exit via Nampo Station Exits 4/8/10 elevators (or Exit 7 escalator) and walk into Gwangbok-ro fashion lane.',
       'Ride the covered multi-stage escalator up to the Busan Diamond Tower plaza.',
       'Descent via the gently zig-zagged barrier-free deck towards Lotte Mall Gwangbok.'
     ],
     relatedStationId: 'nampo',
     relatedStationNameKo: '남포역',
     relatedStationNameEn: 'Nampo Station',
-    relatedExitKo: '7번 출구 승강기 & 10번 출구',
-    relatedExitEn: 'Exit 7 Elevator & Exit 10',
+    relatedExitKo: '4·8·10번 엘리베이터 / 7번 에스컬레이터',
+    relatedExitEn: 'Exits 4, 8 & 10 Elevators / Exit 7 Escalator',
     inspectorNoteKo: '롯데백화점 광복점 아쿠아몰 11~13층 옥상 전망대는 엘리베이터로 바로 갈 수 있으며, 영도대교와 부산항 북항 바다가 360도로 파노라마처럼 내려다보이는 무료 뷰포인트입니다!',
     inspectorNoteEn: 'Lotte Mall Gwangbok 13F rooftop garden is free and wheelchair accessible, offering panoramic 360-degree views of Yeongdo Bridge and Busan Port.',
     defaultHelpfulCount: 98
@@ -219,8 +219,8 @@ const CURATED_TIPS_DATA: CuratedTipItem[] = [
     relatedStationId: 'haeundae',
     relatedStationNameKo: '해운대역',
     relatedStationNameEn: 'Haeundae Station',
-    relatedExitKo: '3번·5번 출구 승강기',
-    relatedExitEn: 'Exits 3 & 5 Elevators',
+    relatedExitKo: '2·4·5·7번 출구 엘리베이터',
+    relatedExitEn: 'Exits 2, 4, 5 & 7 Elevators',
     inspectorNoteKo: '스카이캡슐은 주말 및 성수기 현장 대기가 길어질 수 있으므로, 방문 전 블루라인파크 공식 예매처에서 탑승 일정 및 잔여석 현황을 확인하시는 것을 권장합니다.',
     inspectorNoteEn: 'Sky Capsule can have long queues on weekends. Checking schedules and seat availability in advance on the official Blueline Park website is recommended.',
     defaultHelpfulCount: 167

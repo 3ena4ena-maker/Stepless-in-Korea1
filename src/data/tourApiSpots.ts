@@ -182,11 +182,11 @@ export const BUSAN_TOUR_API_SPOTS: TourApiSpot[] = [
     nearestStationId: 'gwangan',
     nearestStationNameKo: '광안역 (2호선)',
     nearestStationNameEn: 'Gwangan Station (Line 2)',
-    recommendedElevatorExit: '1번 출구 엘리베이터',
+    recommendedElevatorExit: '5번·6번 출구 엘리베이터',
     exitDistanceTextKo: '도보 600m (약 8분) / 광안로 일직선 완만 보도',
     exitDistanceTextEn: '600m (8 mins) along flat Gwangan-ro sidewalk',
-    transitTipKo: '광안역 1번 출구 엘리베이터 이용 후 삼거리에서 해변 방향으로 직선 이동 시 턱 없는 보행로로 진입합니다.',
-    transitTipEn: 'Exit Line 2 Gwangan Station Exit 1 elevator and follow Gwangan-ro straight to the beach promenade.',
+    transitTipKo: '광안역 5번·6번 출구 엘리베이터 이용 후 해변 방향으로 직선 이동 시 턱 없는 보행로로 진입합니다.',
+    transitTipEn: 'Exit Line 2 Gwangan Station Exits 5 & 6 elevators and follow Gwangan-ro straight to the beach promenade.',
     barrierFree: {
       parking: {
         hasParking: true,
@@ -252,7 +252,7 @@ export const BUSAN_TOUR_API_SPOTS: TourApiSpot[] = [
     nearestStationId: 'bexco',
     nearestStationNameKo: '벡스코역 (2호선·동해선)',
     nearestStationNameEn: 'BEXCO Station (Line 2 / Donghae)',
-    recommendedElevatorExit: '7번 출구 엘리베이터 (벡스코 제1전시장) / 5번 출구 (미술관)',
+    recommendedElevatorExit: '7번 출구 엘리베이터 (벡스코 제1전시장) / 6번 출구 (미술관)',
     exitDistanceTextKo: '도보 120m (약 2분) / 지하철 엘리베이터 직결',
     exitDistanceTextEn: '120m (2 mins) directly connected from station elevator',
     transitTipKo: '벡스코역 7번 출구 엘리베이터로 나오시면 바로 앞에 벡스코 야외 광장과 무장애 주출입구가 연결됩니다.',
@@ -392,11 +392,11 @@ export const BUSAN_TOUR_API_SPOTS: TourApiSpot[] = [
     nearestStationId: 'nampo',
     nearestStationNameKo: '남포역 (1호선)',
     nearestStationNameEn: 'Nampo Station (Line 1)',
-    recommendedElevatorExit: '1번 출구 엘리베이터 (용두산 공원 진입로)',
+    recommendedElevatorExit: '4번 출구 엘리베이터 / 7번 출구 에스컬레이터 (용두산공원 진입로)',
     exitDistanceTextKo: '도보 250m (약 3분) / 무장애 에스컬레이터 & 엘리베이터 연결',
     exitDistanceTextEn: '250m (3 mins) via accessible escalator and elevator tower',
-    transitTipKo: '남포역 1번 출구 엘리베이터로 나오셔서 광복로 쇼핑거리 완만 도로를 통해 용두산 이동 승강기로 손쉽게 올라가실 수 있습니다.',
-    transitTipEn: 'Exit Line 1 Nampo Station Exit 1 elevator and take the gentle Gwangbok-ro path to the park elevator.',
+    transitTipKo: '남포역 4번·8·10번 출구 엘리베이터(또는 7번 출구 에스컬레이터)로 나오셔서 광복로 쇼핑거리 완만 도로를 통해 용두산 이동 승강기로 손쉽게 올라가실 수 있습니다.',
+    transitTipEn: 'Exit Line 1 Nampo Station Exit 4/8/10 elevator (or Exit 7 escalator) and take the gentle Gwangbok-ro path to the park elevator.',
     barrierFree: {
       parking: {
         hasParking: true,
@@ -462,11 +462,11 @@ export const BUSAN_TOUR_API_SPOTS: TourApiSpot[] = [
     nearestStationId: 'dadaepo',
     nearestStationNameKo: '다대포해수욕장역 (1호선)',
     nearestStationNameEn: 'Dadaepo Beach Station (Line 1)',
-    recommendedElevatorExit: '1번 출구 엘리베이터',
+    recommendedElevatorExit: '2번·3번·4번 출구 엘리베이터 (1번 에스컬레이터)',
     exitDistanceTextKo: '도보 100m (약 1분) / 출구에서 해변 산책로 100% 무단차 연결',
     exitDistanceTextEn: '100m (1 min) step-free walk directly from subway exit',
-    transitTipKo: '다대포해수욕장역 1번 출구 엘리베이터를 내리자마자 턱 없는 평탄 잔디광장과 고우니 생태길 데크로드가 곧바로 시작됩니다.',
-    transitTipEn: 'Step out of Line 1 Dadaepo Beach Station Exit 1 elevator straight onto flat park grass and wooden wetland trails.',
+    transitTipKo: '다대포해수욕장역 2번·3번·4번 출구 엘리베이터(또는 1번 에스컬레이터)를 내리자마자 턱 없는 평탄 잔디광장과 고우니 생태길 데크로드가 곧바로 시작됩니다.',
+    transitTipEn: 'Step out of Line 1 Dadaepo Beach Station Exits 2, 3 & 4 elevators straight onto flat park grass and wooden wetland trails.',
     barrierFree: {
       parking: {
         hasParking: true,
@@ -532,11 +532,11 @@ export const BUSAN_TOUR_API_SPOTS: TourApiSpot[] = [
     nearestStationId: 'jagalchi',
     nearestStationNameKo: '자갈치역 (1호선)',
     nearestStationNameEn: 'Jagalchi Station (Line 1)',
-    recommendedElevatorExit: '10번 출구 엘리베이터',
+    recommendedElevatorExit: '3번·6번 출구 엘리베이터 / 10번 출구 에스컬레이터',
     exitDistanceTextKo: '도보 180m (약 3분) / 단차 없는 수평 도로',
     exitDistanceTextEn: '180m (3 mins) step-free straight walk',
-    transitTipKo: '자갈치역 10번 출구 엘리베이터로 나오셔서 해안 방향으로 이동하시면 자갈치 현대식 건물 주출입구 수평 경사로로 접근 가능합니다.',
-    transitTipEn: 'Exit Line 1 Jagalchi Station Exit 10 elevator and walk toward the harbor to enter the main modernized market hall via ramps.',
+    transitTipKo: '자갈치역 3번·6번 출구 엘리베이터(또는 10번 출구 에스컬레이터)로 나오셔서 해안 방향으로 이동하시면 자갈치 현대식 건물 주출입구 수평 경사로로 접근 가능합니다.',
+    transitTipEn: 'Exit Line 1 Jagalchi Station Exits 3 & 6 elevators (or Exit 10 escalator) and walk toward the harbor to enter the main modernized market hall via ramps.',
     barrierFree: {
       parking: {
         hasParking: true,
@@ -602,11 +602,11 @@ export const BUSAN_TOUR_API_SPOTS: TourApiSpot[] = [
     nearestStationId: 'dongbaek',
     nearestStationNameKo: '동백역 (2호선)',
     nearestStationNameEn: 'Dongbaek Station (Line 2)',
-    recommendedElevatorExit: '1번 출구 엘리베이터',
+    recommendedElevatorExit: '4번 출구 엘리베이터',
     exitDistanceTextKo: '도보 800m (약 10분) / 수평 아스팔트 보행로',
     exitDistanceTextEn: '800m (10 mins) flat asphalt walk along Dongbaek-ro',
-    transitTipKo: '동백역 1번 출구 엘리베이터에서 동백섬 입구까지 완전히 평평한 인도입니다. 동백섬 둘레길 우측 평탄 코스를 이용하시면 휠체어도 수월합니다.',
-    transitTipEn: 'Line 2 Dongbaek Station Exit 1 elevator leads to a flat sidewalk. Follow the right-side flat coastal loop for smooth wheelchair roll.',
+    transitTipKo: '동백역 4번 출구 엘리베이터에서 동백섬 입구까지 완전히 평평한 인도입니다. 동백섬 둘레길 우측 평탄 코스를 이용하시면 휠체어도 수월합니다.',
+    transitTipEn: 'Line 2 Dongbaek Station Exit 4 elevator leads to a flat sidewalk. Follow the right-side flat coastal loop for smooth wheelchair roll.',
     barrierFree: {
       parking: {
         hasParking: true,
@@ -742,11 +742,11 @@ export const BUSAN_TOUR_API_SPOTS: TourApiSpot[] = [
     nearestStationId: 'beomeosa',
     nearestStationNameKo: '범어사역 (1호선)',
     nearestStationNameEn: 'Beomeosa Station (Line 1)',
-    recommendedElevatorExit: '5번 또는 7번 출구 엘리베이터 ↔ 90번 저상버스 환승',
+    recommendedElevatorExit: '3번·4번 출구 엘리베이터 ↔ 90번 저상버스 환승',
     exitDistanceTextKo: '90번 저상버스 승차 후 범어사 입구/박물관 바로 하차',
     exitDistanceTextEn: 'Take low-floor bus #90 to drop off right outside Seongbo Museum',
-    transitTipKo: '범어사역 5, 7번 출구 엘리베이터로 나오신 후 범어사행 90번 버스를 타시면 박물관 및 사찰 입구 평탄 구역까지 곧장 도달합니다.',
-    transitTipEn: 'Take Line 1 Beomeosa Station Exit 5/7 elevator and transfer to low-floor bus #90 dropping off right at the museum entrance.',
+    transitTipKo: '범어사역 3번·4번 출구 엘리베이터로 나오신 후 범어사행 90번 버스를 타시면 박물관 및 사찰 입구 평탄 구역까지 곧장 도달합니다.',
+    transitTipEn: 'Take Line 1 Beomeosa Station Exits 3 & 4 elevators and transfer to low-floor bus #90 dropping off right at the museum entrance.',
     barrierFree: {
       parking: {
         hasParking: true,
@@ -812,11 +812,11 @@ export const BUSAN_TOUR_API_SPOTS: TourApiSpot[] = [
     nearestStationId: 'oncheonjang',
     nearestStationNameKo: '온천장역 (1호선)',
     nearestStationNameEn: 'Oncheonjang Station (Line 1)',
-    recommendedElevatorExit: '1번 출구 엘리베이터',
+    recommendedElevatorExit: '3번·7번 출구 및 보행육교 엘리베이터',
     exitDistanceTextKo: '도보 약 5분 (약 350m)',
     exitDistanceTextEn: '5-minute walk (approx. 350m)',
-    transitTipKo: '1호선 온천장역 1번 출구 엘리베이터로 나온 후 온천장로를 따라 호텔농심 방향으로 도보 약 5분 이동하면 허심청 입구로 연결됩니다.',
-    transitTipEn: 'From Line 1 Oncheonjang Station Exit 1 elevator, walk approx. 5 minutes along Oncheonjang-ro toward Hotel Nongshim.',
+    transitTipKo: '1호선 온천장역 보행육교 및 3번·7번 출구 엘리베이터로 나온 후 온천장로를 따라 호텔농심 방향으로 도보 약 5분 이동하면 허심청 입구로 연결됩니다.',
+    transitTipEn: 'From Line 1 Oncheonjang Station overpass or Exits 3 & 7 elevators, walk approx. 5 minutes along Oncheonjang-ro toward Hotel Nongshim.',
     barrierFree: {
       parking: {
         hasParking: true,

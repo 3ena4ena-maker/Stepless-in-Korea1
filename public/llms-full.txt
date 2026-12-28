@@ -38,7 +38,7 @@
 - **URL**: https://stepless.kr/station/sasang | https://stepless.kr/tips/transit
 
 ### Q3. How do I book and board the Haeundae Blueline Park Sky Capsule and Beach Train? (해운대 블루라인파크 스카이캡슐 예약 및 타는 곳)
-- **Direct Answer**: The Haeundae Sky Capsule runs on an elevated coastal track between **Mipo Station** (east end of Haeundae Beach) and **Cheongsapo Station**, while the Beach Train runs all the way from Mipo to Cheongsapo and **Songjeong Station**. Advance online reservation is essential. For step-free access, take Subway Line 2 to **Haeundae Station (Exit 1 or Exit 3 elevator)** and follow the flat Gunam-ro pedestrian plaza and beachfront wooden deck to Mipo Station, or take the Donghae Line to **Songjeong Station (Exit 1/2 elevator)**.
+- **Direct Answer**: The Haeundae Sky Capsule runs on an elevated coastal track between **Mipo Station** (east end of Haeundae Beach) and **Cheongsapo Station**, while the Beach Train runs all the way from Mipo to Cheongsapo and **Songjeong Station**. Advance online reservation is essential. For step-free access, take Subway Line 2 to **Haeundae Station (Exits 2, 4, 5, 7 elevators)** and follow the flat Gunam-ro pedestrian plaza and beachfront wooden deck to Mipo Station, or take the Donghae Line to **Songjeong Station (Exits 1 & 2 ground-level flat access)**.
 - **URL**: https://stepless.kr/tips/courses/experience | https://stepless.kr/station/haeundae
 
 ### Q4. Is the Visit Busan Pass worth it and which attractions are free? (비짓부산패스 혜택 및 무료 입장 명소)
@@ -46,7 +46,7 @@
 - **URL**: https://stepless.kr/tips/courses/experience | https://stepless.kr/tips/courses/attraction
 
 ### Q5. When is the Gwangalli M Drone Light Show and where is the best viewing spot? (광안리 M 드론라이트쇼 시간 및 명당)
-- **Direct Answer**: The **Gwangalli M Drone Light Show** is held free of charge every Saturday evening over Gwangalli Beach with two shows: **20:00 & 22:00 (April–September)** and **19:00 & 21:00 (October–March)**. Take **Subway Line 2 Gwangan Station Exit 3 or Exit 5 elevator** and walk straight for 7 minutes along the flat street to the central Gwangalli Beach promenade for the clearest front view.
+- **Direct Answer**: The **Gwangalli M Drone Light Show** is held free of charge every Saturday evening over Gwangalli Beach with two shows: **20:00 & 22:00 (April–September)** and **19:00 & 21:00 (October–March)**. Take **Subway Line 2 Gwangan Station Exit 5 or Exit 6 elevator** (or Geumnyeonsan Station Exit 3 or Exit 4 elevator) and walk along the flat street to the central Gwangalli Beach promenade for the clearest front view.
 - **URL**: https://stepless.kr/schedule | https://stepless.kr/station/gwangan
 
 ### Q6. What local food is Busan famous for and where should I eat? (부산 대표 먹거리·맛집 추천)
@@ -73,27 +73,27 @@
 
 | Station | Subway Lines | Recommended Elevator / Step-Free Exits | Key Nearby Attractions | URL |
 |---|---|---|---|---|
-| **Seomyeon (서면역)** | Line 1, Line 2 | Exits 7, 11, 12, 13 & Underground Mall Elevator | Seomyeon Youth Street, Pork Soup Alley, Lotte Dept. Store | https://stepless.kr/station/seomyeon |
-| **Busan Station (부산역)** | Line 1, KTX/SRT | Exits 4, 6 Elevator & KTX 2F Pedestrian Deck | KTX Busan Station, Choryang Chinatown, North Port Park | https://stepless.kr/station/busan |
-| **Haeundae (해운대역)** | Line 2 | Exits 1, 3 Elevator | Gunam-ro Plaza, Haeundae Beach, Blueline Park Mipo | https://stepless.kr/station/haeundae |
-| **Gwangan (광안역)** | Line 2 | Exits 3, 5 Elevator | Gwangalli Beach, Gwangandaegyo Bridge, Drone Show | https://stepless.kr/station/gwangan |
-| **Centum City (센텀시티역)** | Line 2 | Exits 2, 4, 11, 13 & Dept. Store Underground | Shinsegae Centum City, Spa Land, Busan Cinema Center | https://stepless.kr/station/centum-city |
-| **Nampo (남포역)** | Line 1 | Exits 1, 7 & Lotte Gwangbok Underground Elevator | Yongdusan Park (Busan Tower), Yeongdodaegyo Bridge | https://stepless.kr/station/nampo |
-| **Jagalchi (자갈치역)** | Line 1 | Exits 3, 6, 10 Elevator | Jagalchi Fish Market, BIFF Square, Gukje & Kkangtong Market | https://stepless.kr/station/jagalchi |
-| **Jeonpo (전포역)** | Line 2 | Exits 3, 4, 7, 8 | Jeonpo Cafe Street, Select Shops & Bakeries | https://stepless.kr/station/jeonpo |
-| **Bujeon (부전역)** | Line 1, Donghae Line | Exits 1, 3, 6 Elevator | Bujeon Traditional Market, Donghae Line Transfer | https://stepless.kr/station/bujeon |
-| **Dongbaek (동백역)** | Line 2 | Exit 1 / 4 Elevator | Dongbaekseom APEC Naru Park, The Bay 101, Marine City | https://stepless.kr/station/dongbaek |
-| **BEXCO (벡스코역)** | Line 2, Donghae Line | Exits 1, 2/4, 6, 7, 9/11 Elevator | BEXCO Exhibition Center, Busan Museum of Art | https://stepless.kr/station/bexco |
-| **Osiria (오시리아역)** | Donghae Line | Exits 1, 2 Elevator & Pedestrian Overpass | Lotte World Busan, Skyline Luge, National Science Museum | https://stepless.kr/station/osiria |
-| **Sasang (사상역)** | Line 2, Airport LRT | Exits 1, 3 Elevator & Light Rail Transfer | Gimhae International Airport (PUS) Gateway, Samnak Park | https://stepless.kr/station/sasang |
-| **Suyeong (수영역)** | Line 2, Line 3 | Exits 1, 10, 11, 15 Elevator | Line 2/3 Transfer, Paldo Market, Bus to F1963 | https://stepless.kr/station/suyeong |
-| **Geumnyeonsan (금련산역)** | Line 2 | Exits 1, 3, 4, 6 Elevator | South Gwangalli Beachfront Walk, Hwangnyeongsan | https://stepless.kr/station/geumnyeonsan |
-| **Namcheon (남천역)** | Line 2 | Exits 1, 3 Elevator | Samik Beach Cherry Blossom Road, Bakery Street (Ppangcheon-dong) | https://stepless.kr/station/namcheon |
-| **Songjeong (송정역)** | Donghae Line | Exits 1, 2 Elevator | Songjeong Beach, Blueline Park Songjeong Station | https://stepless.kr/station/songjeong |
-| **Jungang (중앙역)** | Line 1 | Exits 8, 12, 13, 17 Elevator | 40-Step Cultural Street, Busan Port Terminal | https://stepless.kr/station/jungang |
-| **Toseong (토성역)** | Line 1 | Exits 6, 8 Elevator | Gamcheon Culture Village Bus Transfer (Saha 1-1, Seogu 2/2-2) | https://stepless.kr/station/toseong |
-| **Dadaepo Beach (다대포해수욕장역)** | Line 1 | Exits 2, 3, 4 Elevator | Dadaepo Sunset Fountain of Dreams, Eco-Trail Boardwalk | https://stepless.kr/station/dadaepo |
-| **Oncheonjang (온천장역)** | Line 1 | Exits 1, 3 Elevator | Dongnae Hot Springs, Heosimcheong Spa, Oncheoncheon Stream | https://stepless.kr/station/oncheonjang |
-| **Beomeosa (범어사역)** | Line 1 | Exits 1, 3, 4, 5 Elevator | Bus #90 Transfer to Beomeosa Temple on Geumjeongsan | https://stepless.kr/station/beomeosa |
+| **Seomyeon (서면역)** | Line 1, Line 2 | Exits 7, 11, 12, 13 (Elevators) / Exits 5, 9, 10, 11, 13 (Escalators) | Seomyeon Youth Street, Pork Soup Alley, Lotte Dept. Store | https://stepless.kr/station/seomyeon |
+| **Busan Station (부산역)** | Line 1, KTX/SRT | Exits 4, 5 (Elevators) / Exits 6, 7 (Escalators) | KTX Busan Station, Choryang Chinatown, North Port Park | https://stepless.kr/station/busan |
+| **Haeundae (해운대역)** | Line 2 | Exits 2, 4, 5, 7 (Elevators) | Gunam-ro Plaza, Haeundae Beach, Blueline Park Mipo | https://stepless.kr/station/haeundae |
+| **Gwangan (광안역)** | Line 2 | Exits 5, 6 (Elevators) | Gwangalli Beach, Gwangandaegyo Bridge, Drone Show | https://stepless.kr/station/gwangan |
+| **Centum City (센텀시티역)** | Line 2 | Exits 1, 3·5, 6·8, 7, 10·12 (Elevators) & Dept. Store Underground | Shinsegae Centum City, Spa Land, Busan Cinema Center | https://stepless.kr/station/centum-city |
+| **Nampo (남포역)** | Line 1 | Exits 4, 8, 10 (Elevators) / Exits 2, 6, 7 (Escalators) | Yongdusan Park (Busan Tower), Yeongdodaegyo Bridge | https://stepless.kr/station/nampo |
+| **Jagalchi (자갈치역)** | Line 1 | Exits 3, 6 (Elevators) / Exit 10 & Mall Exits 6, 7 (Escalators) | Jagalchi Fish Market, BIFF Square, Gukje & Kkangtong Market | https://stepless.kr/station/jagalchi |
+| **Jeonpo (전포역)** | Line 2 | Exits 3, 4 (Elevators) / Exits 7, 8 (Escalators) | Jeonpo Cafe Street, Select Shops & Bakeries | https://stepless.kr/station/jeonpo |
+| **Bujeon (부전역)** | Line 1, Donghae Line | Exits 3, 6 (Elevators) / Bujeon Mall Exits 3, 5 (Escalators) | Bujeon Traditional Market, Donghae Line Transfer | https://stepless.kr/station/bujeon |
+| **Dongbaek (동백역)** | Line 2 | Exit 4 (Elevator) | Dongbaekseom APEC Naru Park, The Bay 101, Marine City | https://stepless.kr/station/dongbaek |
+| **BEXCO (벡스코역)** | Line 2, Donghae Line | Exits 6, 7 & Between Exits 2–4, 9–11 (Elevators) | BEXCO Exhibition Center, Busan Museum of Art | https://stepless.kr/station/bexco |
+| **Osiria (오시리아역)** | Donghae Line | All Exits 1, 2, 3 Ground-Level Flat Access (Internal Elevators) | Lotte World Busan, Skyline Luge, National Science Museum | https://stepless.kr/station/osiria |
+| **Sasang (사상역)** | Line 2, Airport LRT | Line 2 Exits 3, 4 & Gimhae LRT Exits 1, 2 (Elevators) / Exit 2 (Escalator) | Gimhae International Airport (PUS) Gateway, Samnak Park | https://stepless.kr/station/sasang |
+| **Suyeong (수영역)** | Line 2, Line 3 | Exits 1, 10, 11 (Elevators) / Exit 15 (Escalator) | Line 2/3 Transfer, Paldo Market, Bus to F1963 | https://stepless.kr/station/suyeong |
+| **Geumnyeonsan (금련산역)** | Line 2 | Exits 3, 4 (Elevators) | South Gwangalli Beachfront Walk, Hwangnyeongsan | https://stepless.kr/station/geumnyeonsan |
+| **Namcheon (남천역)** | Line 2 | Exits 1, 4 (Elevators) | Samik Beach Cherry Blossom Road, Bakery Street (Ppangcheon-dong) | https://stepless.kr/station/namcheon |
+| **Songjeong (송정역)** | Donghae Line | All Exits 1, 2 Ground-Level Flat Access (Internal Elevators) | Songjeong Beach, Blueline Park Songjeong Station | https://stepless.kr/station/songjeong |
+| **Jungang (중앙역)** | Line 1 | Exits 8, 12, 13 (Elevators) | 40-Step Cultural Street, Busan Port Terminal | https://stepless.kr/station/jungang |
+| **Toseong (토성역)** | Line 1 | Between Exits 4–6 & Exit 5 (Elevators) | Gamcheon Culture Village Bus Transfer (Saha 1-1, Seogu 2/2-2) | https://stepless.kr/station/toseong |
+| **Dadaepo Beach (다대포해수욕장역)** | Line 1 | Exits 2, 3, 4 (Elevators) / Exits 1, 2, 4 (Escalators) | Dadaepo Sunset Fountain of Dreams, Eco-Trail Boardwalk | https://stepless.kr/station/dadaepo |
+| **Oncheonjang (온천장역)** | Line 1 | Exits 3, 7 & Overpass (Elevators) / Exits 2, 4 (Ramp) | Dongnae Hot Springs, Heosimcheong Spa, Oncheoncheon Stream | https://stepless.kr/station/oncheonjang |
+| **Beomeosa (범어사역)** | Line 1 | Exits 3, 4 (Elevators) | Bus #90 Transfer to Beomeosa Temple on Geumjeongsan | https://stepless.kr/station/beomeosa |
 
 *(Full 22-station interactive directory available at https://stepless.kr/search)*

@@ -56,9 +56,9 @@ const VENUE_STATION_MAP = [
     stationKo: '광안역 (2호선)', 
     stationEn: 'Gwangan Station (Line 2)',
     metroLine: 'Line 2',
-    exitNumber: '5번 출구', 
-    exitTipKo: '광안역 5번 출구 엘리베이터 이용 후 해변 보행로로 수평 무단차 이동이 가능합니다.',
-    exitTipEn: 'Gwangan Exit 5 elevator provides direct level access to Gwangalli Beach promenade.'
+    exitNumber: '5·6번 출구', 
+    exitTipKo: '광안역 5번·6번 출구 엘리베이터 이용 후 해변 보행로로 수평 무단차 이동이 가능합니다.',
+    exitTipEn: 'Gwangan Exits 5 & 6 elevators provide direct level access to Gwangalli Beach promenade.'
   },
   { 
     match: /해운대|구남로|동백|송정|기장/i, 
@@ -66,9 +66,9 @@ const VENUE_STATION_MAP = [
     stationKo: '해운대역 (2호선)', 
     stationEn: 'Haeundae Station (Line 2)',
     metroLine: 'Line 2',
-    exitNumber: '3번 출구', 
-    exitTipKo: '해운대역 3번 출구 엘리베이터로 구남로 문화광장 및 백사장까지 평탄 보도로 연결됩니다.',
-    exitTipEn: 'Haeundae Exit 3 elevator offers direct flat walkway to the beach.'
+    exitNumber: '5번 출구 (5·7번 사이)', 
+    exitTipKo: '해운대역 2·4·5·7번 출구 지상 엘리베이터로 구남로 문화광장 및 백사장까지 평탄 보도로 연결됩니다.',
+    exitTipEn: 'Haeundae Exits 2, 4, 5 & 7 elevators offer a direct flat walkway to Gunam-ro and the beach.'
   },
   { 
     match: /삼락|사상|르네시떼|낙동강|맥도|대저/i, 
@@ -76,9 +76,9 @@ const VENUE_STATION_MAP = [
     stationKo: '사상역 (2호선) / 괘법르네시떼역', 
     stationEn: 'Sasang / Gwaebeop Renecite Station',
     metroLine: 'Line 2 & BGL',
-    exitNumber: '3번 출구', 
-    exitTipKo: '사상역 3번 출구 또는 괘법르네시떼역 1번 출구 육교 승강기로 삼락생태공원에 진입합니다.',
-    exitTipEn: 'Sasang Exit 3 or Gwaebeop Renecite Exit 1 elevator bridge provides step-free access.'
+    exitNumber: '3·4번 출구', 
+    exitTipKo: '사상역 3·4번 출구(경전철 1·2번 출구) 또는 괘법르네시떼역 1번 출구 육교 승강기로 삼락생태공원에 진입합니다.',
+    exitTipEn: 'Sasang Exits 3/4 or Gwaebeop Renecite Exit 1 elevator bridge provides step-free access.'
   },
   { 
     match: /콘서트홀|시민공원|송상현|부전/i, 
@@ -86,9 +86,9 @@ const VENUE_STATION_MAP = [
     stationKo: '부전역 (1호선/동해선)', 
     stationEn: 'Bujeon Station (Line 1 / Donghae)',
     metroLine: 'Line 1',
-    exitNumber: '1번 출구', 
-    exitTipKo: '부전역 1번 출구 엘리베이터를 이용해 부산시민공원 및 부산콘서트홀 방면으로 평탄 이동합니다.',
-    exitTipEn: 'Bujeon Exit 1 elevator leads to Busan Citizens Park flat walkway.'
+    exitNumber: '3·6번 출구', 
+    exitTipKo: '부전역 3번·6번 출구 엘리베이터를 이용해 송상현광장·부산시민공원 및 부산콘서트홀 방면으로 평탄 이동합니다.',
+    exitTipEn: 'Bujeon Exits 3 & 6 elevators lead to Song Sang-hyeon Square and Busan Citizens Park flat walkway.'
   },
   { 
     match: /자갈치|남포|영도|용두산|광복/i, 
@@ -96,9 +96,9 @@ const VENUE_STATION_MAP = [
     stationKo: '자갈치역 / 남포역 (1호선)', 
     stationEn: 'Jagalchi / Nampo Station (Line 1)',
     metroLine: 'Line 1',
-    exitNumber: '10번 출구', 
-    exitTipKo: '자갈치역 10번 출구 또는 남포역 1번 출구 엘리베이터를 이용해 수평 무단차 진입이 가능합니다.',
-    exitTipEn: 'Jagalchi Exit 10 offers flat step-free access to the coastal plaza.'
+    exitNumber: '3·6번 출구 (EV)', 
+    exitTipKo: '자갈치역 3·6번 출구 엘리베이터(10번 에스컬레이터) 또는 남포역 4·8·10번 출구 엘리베이터를 이용해 수평 무단차 진입이 가능합니다.',
+    exitTipEn: 'Jagalchi Exits 3 & 6 elevators (Exit 10 escalator) and Nampo Exits 4, 8 & 10 elevators offer flat step-free access.'
   },
   { 
     match: /부산역|북항|초량|동구/i, 
@@ -106,9 +106,9 @@ const VENUE_STATION_MAP = [
     stationKo: '부산역 (1호선)', 
     stationEn: 'Busan Station (Line 1)',
     metroLine: 'Line 1',
-    exitNumber: '4번 출구', 
-    exitTipKo: '부산역 4번·6번 출구 승강기를 통해 북항 친수공원 및 문화광장으로 평지 이동이 가능합니다.',
-    exitTipEn: 'Busan Station Exit 4 elevator connects to North Port Promenade.'
+    exitNumber: '4·5번 출구', 
+    exitTipKo: '부산역 4번·5번 출구 엘리베이터(6·7번 출구 에스컬레이터) 및 KTX 공중보행데크를 통해 북항 친수공원으로 평지 이동이 가능합니다.',
+    exitTipEn: 'Busan Station Exits 4 & 5 elevators (Exits 6 & 7 escalators) connect to the KTX skywalk and North Port Promenade.'
   },
   { 
     match: /다대포|몰운대|하단|을숙도|사하/i, 
@@ -116,9 +116,9 @@ const VENUE_STATION_MAP = [
     stationKo: '다대포해수욕장역 (1호선)', 
     stationEn: 'Dadaepo Beach Station (Line 1)',
     metroLine: 'Line 1',
-    exitNumber: '4번 출구', 
-    exitTipKo: '다대포해수욕장역 4번 출구 또는 2·3번 출구 엘리베이터를 통해 바닷가 백사장 및 해변공원으로 수평 무단차 진입이 가능합니다.',
-    exitTipEn: 'Dadaepo Beach Exit 4 elevator connects directly to the beach park and boardwalk.'
+    exitNumber: '2·3·4번 출구', 
+    exitTipKo: '다대포해수욕장역 2·3·4번 출구 엘리베이터(1·2·4번 에스컬레이터)를 통해 바닷가 백사장 및 해변공원으로 수평 무단차 진입이 가능합니다.',
+    exitTipEn: 'Dadaepo Beach Exits 2, 3 & 4 elevators connect directly to the beach park and boardwalk.'
   },
   { 
     match: /수영|F1963|망미/i, 
@@ -126,9 +126,9 @@ const VENUE_STATION_MAP = [
     stationKo: '수영역 (2·3호선)', 
     stationEn: 'Suyeong Station (Line 2 & 3)',
     metroLine: 'Line 2 & 3',
-    exitNumber: '2번 출구', 
-    exitTipKo: '수영역 2번 출구 엘리베이터를 통해 수영강변 및 F1963 연계 버스로 무단차 환승이 가능합니다.',
-    exitTipEn: 'Suyeong Exit 2 elevator provides seamless transit to riverside.'
+    exitNumber: '1·10·11번 출구', 
+    exitTipKo: '수영역 1·10·11번 출구 엘리베이터(15번 에스컬레이터)를 통해 수영사적공원 및 F1963 연계 버스로 무단차 환승이 가능합니다.',
+    exitTipEn: 'Suyeong Exits 1, 10 & 11 elevators provide seamless step-free transit.'
   },
   { 
     match: /서면|전포|부산진구/i, 

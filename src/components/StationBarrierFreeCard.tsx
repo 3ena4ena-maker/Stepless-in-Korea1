@@ -122,7 +122,7 @@ export function StationBarrierFreeCard({ station, language = 'KR' }: StationBarr
           <span className="p-2 rounded-xl bg-[#8EA85E] text-white shadow-xs">
             <Train className="w-5 h-5" />
           </span>
-          <h2 className="text-xl sm:text-2xl font-black text-slate-900 font-heading">
+          <h1 className="text-xl sm:text-2xl font-black text-slate-900 font-heading">
             {displayName}{' '}
             {pickLang(language, {
               KR: '배리어프리 이동 정보',
@@ -133,7 +133,7 @@ export function StationBarrierFreeCard({ station, language = 'KR' }: StationBarr
               ES: 'Guía de Ruta Accesible',
               FR: 'Guide d’Itinéraire Accessible',
             })}
-          </h2>
+          </h1>
         </div>
       </div>
 

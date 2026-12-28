@@ -81,7 +81,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '해운대 블루라인파크(스카이캡슐·해변열차) 예약 방법과 타는 곳은 어디인가요?',
-        a: '스카이캡슐은 미포정거장(해운대 해수욕장 끝단)과 청사포정거장 구간을 공중 레일로 왕복하며, 주말·성수기에는 사전 온라인 예매가 필수입니다. 지하철 2호선 해운대역 3번·5번 출구(엘리베이터 이용 후 구남로 평지 도보) 또는 중동역 7번 출구에서 미포정거장으로 접근할 수 있습니다.',
+        a: '스카이캡슐은 미포정거장(해운대 해수욕장 끝단)과 청사포정거장 구간을 공중 레일로 왕복하며, 주말·성수기에는 사전 온라인 예매가 필수입니다. 지하철 2호선 해운대역 2·4·5·7번 출구(지상 직결 엘리베이터 이용 후 구남로 평지 도보) 또는 중동역 7번 출구에서 미포정거장으로 접근할 수 있습니다.',
       },
       {
         q: '비짓부산패스(Visit Busan Pass) 혜택과 무료 입장 가능한 대표 명소는 어디인가요?',
@@ -89,7 +89,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '광안리 M 드론라이트쇼 공연 시간과 명당 위치는 어디인가요?',
-        a: '광안리 M 드론라이트쇼는 매주 토요일 저녁 광안리 해변에서 무료로 2회 진행됩니다(하절기 4~9월 20시·22시, 동절기 10~3월 19시·21시). 지하철 2호선 광안역 3번·5번 출구 엘리베이터를 이용해 해변 중앙 백사장 보행 데크로 내려오면 가장 정면에서 관람할 수 있습니다.',
+        a: '광안리 M 드론라이트쇼는 매주 토요일 저녁 광안리 해변에서 무료로 2회 진행됩니다(하절기 4~9월 20시·22시, 동절기 10~3월 19시·21시). 지하철 2호선 광안역 5번·6번 출구 엘리베이터를 이용해 해변 중앙 백사장 보행 데크로 내려오면 가장 정면에서 관람할 수 있습니다.',
       },
       {
         q: '부산 여행에서 꼭 먹어야 할 대표 음식(돼지국밥·밀면·씨앗호떡·해산물) 맛집 거리는 어디인가요?',
@@ -97,7 +97,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '부산 지하철역에서 유모차·휠체어·캐리어 이동 시 엘리베이터 출구와 무료 환승 기준은 어떻게 되나요?',
-        a: '서면역(7·11·12·13번), 부산역(4·6번), 해운대역(1·3번), 광안역(3·5번), 남포역(1·7번), 자갈치역(3·6·10번) 등 부산 22개 주요 역의 지상 직결 엘리베이터 출구를 스탭리스에서 확인할 수 있으며, 하차 태그 후 30분 이내 지하철-버스 간 최대 2회 무료 환승 및 만 6~12세 어린이 요금 무료 혜택이 적용됩니다.',
+        a: '서면역(7·11·12·13번 엘리베이터), 부산역(4·5번 엘리베이터 / 6·7번 에스컬레이터), 해운대역(2·4·5·7번 엘리베이터), 광안역(5·6번 엘리베이터), 남포역(4·8·10번 엘리베이터 / 2·6·7번 에스컬레이터), 자갈치역(3·6번 엘리베이터 / 10번 에스컬레이터) 등 부산 22개 주요 역의 승강기 출구를 스텝리스에서 확인할 수 있으며, 하차 태그 후 30분 이내 지하철-버스 간 최대 2회 무료 환승 및 만 6~12세 어린이 요금 무료 혜택이 적용됩니다.',
       },
       {
         q: '유모차·아이 동반 가족·부모님 효도여행·휠체어로 가기 좋은 부산 무장애(배리어프리) 명소는 어디인가요?',
@@ -133,7 +133,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: 'How do I book and ride the Haeundae Blueline Park Sky Capsule and Beach Train?',
-        a: 'The Haeundae Sky Capsule runs on an elevated ocean track between Mipo Station (east end of Haeundae Beach) and Cheongsapo Station, while the Beach Train continues to Songjeong. Advance online booking is essential. Take Subway Line 2 to Haeundae Station (Exit 1 or 3 elevator) and walk along flat Gunam-ro to Mipo Station.',
+        a: 'The Haeundae Sky Capsule runs on an elevated ocean track between Mipo Station (east end of Haeundae Beach) and Cheongsapo Station, while the Beach Train continues to Songjeong. Advance online booking is essential. Take Subway Line 2 to Haeundae Station (Exits 2, 4, 5 & 7 elevators) and walk along flat Gunam-ro to Mipo Station.',
       },
       {
         q: 'Is the Visit Busan Pass worth it and which attractions are included for free?',
@@ -141,7 +141,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: 'When is the Gwangalli M Drone Light Show and where is the best place to watch?',
-        a: 'The free Gwangalli M Drone Light Show takes place every Saturday evening over Gwangalli Beach with two shows: 8:00 PM & 10:00 PM (April–September) and 7:00 PM & 9:00 PM (October–March). Take Line 2 Gwangan Station Exit 3 or Exit 5 elevator for a flat 7-minute walk to the central beachfront promenade.',
+        a: 'The free Gwangalli M Drone Light Show takes place every Saturday evening over Gwangalli Beach with two shows: 8:00 PM & 10:00 PM (April–September) and 7:00 PM & 9:00 PM (October–March). Take Line 2 Gwangan Station Exit 5 or Exit 6 elevator for a flat 7-minute walk to the central beachfront promenade.',
       },
       {
         q: 'What local food is Busan famous for and where should I eat?',
@@ -149,7 +149,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: 'How can I find elevator exits in Busan subway stations and how do free transit transfers work?',
-        a: 'Stepless in Busan maps exact street-level elevator exit numbers across 22 major Busan Metro stations (including Seomyeon Exits 7/11/12/13, Busan Station Exits 4/6, Haeundae Exits 1/3, and Nampo Exits 1/7). Tapping a T-money or EZL card when exiting grants up to 2 free transfers within 30 minutes between subway lines and city buses.',
+        a: 'Stepless in Busan maps exact street-level elevator and escalator exit numbers across 22 major Busan Metro stations (including Seomyeon Exits 7/11/12/13, Busan Station Exits 4/5 elevators & Exits 6/7 escalators, Haeundae Exits 2/4/5/7 elevators, Gwangan Exits 5/6 elevators, Nampo Exits 4/8/10 elevators, and Jagalchi Exits 3/6 elevators & Exit 10 escalator). Tapping a T-money or EZL card when exiting grants up to 2 free transfers within 30 minutes between subway lines and city buses.',
       },
       {
         q: 'What are the best stroller-friendly, wheelchair-accessible, and family attractions in Busan?',
@@ -185,7 +185,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '海雲台ブルーラインパーク（スカイカプセル・海辺列車）の予約方法と乗り場は？',
-        a: 'スカイカプセルは尾浦（ミポ）停留場と青沙浦（チョンサポ）停留場の間を走る空中レールで、事前予約が必須です。地下鉄2号線・海雲台駅の1番・3番出口エレベーターから平坦な亀南路（クナムロ）と海辺デッキを通って尾浦乗り場へアクセスできます。',
+        a: 'スカイカプセルは尾浦（ミポ）停留場と青沙浦（チョンサポ）停留場の間を走る空中レールで、事前予約が必須です。地下鉄2号線・海雲台駅の2・4・5・7番出口エレベーターから平坦な亀南路（クナムロ）と海辺デッキを通って尾浦乗り場へアクセスできます。',
       },
       {
         q: 'ビジット釜山パス（Visit Busan Pass）の対象施設とメリットは？',
@@ -193,7 +193,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '広安里Mドローンライトショーの開催時間とおすすめ観覧場所は？',
-        a: '広安里Mドローンライトショーは毎週土曜日の夜に広安里ビーチで無料開催されます（4〜9月は20:00・22:00、10〜3月は19:00・21:00の2回公演）。地下鉄2号線・広安駅の3番・5番出口エレベーターから海辺まで平坦な道を徒歩約7分で正面観覧エリアに到着します。',
+        a: '広安里Mドローンライトショーは毎週土曜日の夜に広安里ビーチで無料開催されます（4〜9月は20:00・22:00、10〜3月は19:00・21:00の2回公演）。地下鉄2号線・広安駅の5番・6番出口エレベーターから海辺まで平坦な道を徒歩約7分で正面観覧エリアに到着します。',
       },
       {
         q: '釜山で絶対食べるべき名物グルメ（デジクッパ・ミルミョン・海鮮・ホットク）のおすすめエリアは？',
@@ -201,7 +201,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '釜山の地下鉄でスーツケースやベビーカー・車椅子で移動する際のエレベーター出口と無料乗換ルールは？',
-        a: 'Steplessでは西面駅（7・11・12・13番出口）、釜山駅（4・6番）、海雲台駅（1・3番）、南浦駅（1・7番）など主要22駅の地上直結エレベーター出口番号を案内しています。またT-money等の交通カードで降車時にタッチすると、地下鉄と市内バス間を30分以内に最大2回まで無料乗換できます。',
+        a: 'Steplessでは西面駅（7・11・12・13番エレベーター）、釜山駅（4・5番エレベーター／6・7番エスカレーター）、海雲台駅（2・4・5・7番エレベーター）、広安駅（5・6番エレベーター）、南浦駅（4・8・10番エレベーター）、チャガルチ駅（3・6番エレベーター／10番エスカレーター）など主要22駅の昇降機出口番号を案内しています。またT-money等の交通カードで降車時にタッチすると、地下鉄と市内バス間を30分以内に最大2回まで無料乗換できます。',
       },
       {
         q: '子連れ（ベビーカー）・親孝行旅行・車椅子におすすめの釜山バリアフリー観光地は？',
@@ -237,7 +237,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '海雲台藍線公園（天空膠囊列車・海岸列車）如何預約與前往搭乘？',
-        a: '天空膠囊列車行駛於「尾浦站」至「青沙浦站」高架海景軌道，熱門時段務必提前於 Klook、KKday 或官網預訂。可搭乘地鐵 2 號線至海雲台站（1 號或 3 號出口旁電梯），沿平坦的龜南路與海濱木棧道步行前往尾浦站。',
+        a: '天空膠囊列車行駛於「尾浦站」至「青沙浦站」高架海景軌道，熱門時段務必提前於 Klook、KKday 或官網預訂。可搭乘地鐵 2 號線至海雲台站（2、4、5、7 號出口電梯），沿平坦的龜南路與海濱木棧道步行前往尾浦站。',
       },
       {
         q: '釜山通行證（Visit Busan Pass）包含哪些免費景點？值得買嗎？',
@@ -245,7 +245,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '廣安里 M 無人機燈光秀演出時間是什麼時候？哪裡看最清楚？',
-        a: '廣安里 M 無人機秀每週六晚間於廣安里海水浴場免費演出 2 場（4～9 月為 20:00、22:00；10～3 月為 19:00、21:00）。搭乘地鐵 2 號線至廣安站，由 3 號或 5 號出口電梯出站後直走約 7 分鐘抵達海灘中央步道，視野最正且完全平坦。',
+        a: '廣安里 M 無人機秀每週六晚間於廣安里海水浴場免費演出 2 場（4～9 月為 20:00、22:00；10～3 月為 19:00、21:00）。搭乘地鐵 2 號線至廣安站，由 5 號或 6 號出口電梯出站後直走約 7 分鐘抵達海灘中央步道，視野最正且完全平坦。',
       },
       {
         q: '釜山必吃美食（豬肉湯飯・小麥冷麵・堅果糖餅・海鮮螃蟹）推薦去哪裡吃？',
@@ -253,7 +253,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '帶嬰兒車、大件行李或長輩去釜山，哪裡查地鐵電梯出口與公車免費轉乘規則？',
-        a: 'Stepless 完整整理西面站（7/11/12/13 號出口）、釜山站（4/6 號）、海雲台站（1/3 號）、南浦站（1/7 號）等 22 個主要地鐵站地面電梯出口。持 T-money 等交通卡下車刷卡後，30 分鐘內轉乘地鐵與公車享最多 2 次免費轉乘，且 6～12 歲兒童登錄兒童卡享車資免費。',
+        a: 'Stepless 完整整理西面站（7/11/12/13 號電梯）、釜山站（4/5 號電梯、6/7 號電扶梯）、海雲台站（2/4/5/7 號電梯）、廣安站（5/6 號電梯）、南浦站（4/8/10 號電梯）、札嘎其站（3/6 號電梯、10 號電扶梯）等 22 個主要地鐵站出口。持 T-money 等交通卡下車刷卡後，30 分鐘內轉乘地鐵與公車享最多 2 次免費轉乘，且 6～12 歲兒童登錄兒童卡享車資免費。',
       },
       {
         q: '釜山親子旅遊（推嬰兒車）、帶父母孝親遊與輪椅族最推薦哪些無障礙景點？',
@@ -289,7 +289,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '海云台蓝线公园（天空胶囊小火车・海岸列车）怎么预约和乘车？',
-        a: '天空胶囊小火车运行于“尾浦站”至“青沙浦站”空中海景轨道，旺季需提前在网上预订。可乘坐地铁 2 号线至海云台站（1 号或 3 号出口旁电梯），沿平坦的龟南路与海滨木栈道步行前往尾浦站。',
+        a: '天空胶囊小火车运行于“尾浦站”至“青沙浦站”空中海景轨道，旺季需提前在网上预订。可乘坐地铁 2 号线至海云台站（2、4、5、7 号出口直梯），沿平坦的龟南路与海滨木栈道步行前往尾浦站。',
       },
       {
         q: '釜山通行证（Visit Busan Pass）包含哪些免费景点？划算吗？',
@@ -297,7 +297,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '广安里 M 无人机灯光秀演出时间是几点？最佳观赏位置在哪里？',
-        a: '广安里 M 无人机表演每周六晚在广安里海滩免费举行两场（4～9 月为 20:00、22:00；10～3 月为 19:00、21:00）。乘坐地铁 2 号线至广安站，从 3 号或 5 号出口直梯出站直行约 7 分钟即可到达海滩正中央步道。',
+        a: '广安里 M 无人机表演每周六晚在广安里海滩免费举行两场（4～9 月为 20:00、22:00；10～3 月为 19:00、21:00）。乘坐地铁 2 号线至广安站，从 5 号或 6 号出口直梯出站直行约 7 分钟即可到达海滩正中央步道。',
       },
       {
         q: '釜山必吃美食（猪肉汤饭・小麦冷面・坚果糖饼・海鲜雪蟹）推荐去哪里吃？',
@@ -305,7 +305,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '带婴儿车、行李箱或父母去釜山旅游，如何查询釜山地铁电梯出口与免费换乘规则？',
-        a: 'Stepless 详细整理了西面站（7/11/12/13 号出口）、釜山站（4/6 号）、海云台站（1/3 号）、南浦站（1/7 号）等 22 个主要地铁站地面直梯出口。使用 T-money 等交通卡下车刷卡后，30 分钟内换乘地铁与公交可享最多 2 次免费换乘。',
+        a: 'Stepless 详细整理了西面站（7/11/12/13 号直梯）、釜山站（4/5 号直梯、6/7 号扶梯）、海云台站（2/4/5/7 号直梯）、广安站（5/6 号直梯）、南浦站（4/8/10 号直梯）、札嘎其站（3/6 号直梯、10 号扶梯）等 22 个主要地铁站出口。使用 T-money 等交通卡下车刷卡后，30 分钟内换乘地铁与公交可享最多 2 次免费换乘。',
       },
       {
         q: '带孩子（婴儿车）、带父母长辈或轮椅出行，釜山有哪些无障碍推荐景点？',
@@ -341,7 +341,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '¿Cómo reservar y subir al Sky Capsule de Haeundae Blueline Park?',
-        a: 'Las cápsulas panorámicas Sky Capsule circulan entre las estaciones de Mipo (al final de la Playa Haeundae) y Cheongsapo. Es imprescindible reservar en línea con antelación. Puedes llegar sin escalones tomando el ascensor de la salida 1 o 3 de la estación Haeundae (Línea 2) y caminando por el paseo marítimo llano.',
+        a: 'Las cápsulas panorámicas Sky Capsule circulan entre las estaciones de Mipo (al final de la Playa Haeundae) y Cheongsapo. Es imprescindible reservar en línea con antelación. Puedes llegar sin escalones tomando el ascensor de las salidas 2, 4, 5 o 7 de la estación Haeundae (Línea 2) y caminando por el paseo marítimo llano.',
       },
       {
         q: '¿Merece la pena el Visit Busan Pass y qué atracciones incluye gratis?',
@@ -349,7 +349,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '¿A qué hora es el espectáculo de drones en la Playa Gwangalli?',
-        a: 'El espectáculo gratuito Gwangalli M Drone Light Show se celebra todos los sábados por la noche con dos pases: a las 20:00 y 22:00 (de abril a septiembre) y a las 19:00 y 21:00 (de octubre a marzo). Usa el ascensor de la salida 3 o 5 de la estación Gwangan (Línea 2) para llegar al paseo central.',
+        a: 'El espectáculo gratuito Gwangalli M Drone Light Show se celebra todos los sábados por la noche con dos pases: a las 20:00 y 22:00 (de abril a septiembre) y a las 19:00 y 21:00 (de octubre a marzo). Usa el ascensor de las salidas 5 o 6 de la estación Gwangan (Línea 2) para llegar al paseo central.',
       },
       {
         q: '¿Qué platos típicos comer en Busán y en qué zonas probarlos?',
@@ -357,7 +357,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '¿Dónde encontrar ascensores en el metro de Busán y cómo funcionan los transbordos gratuitos?',
-        a: 'Stepless muestra los números exactos de salida con ascensor en 22 estaciones principales del metro de Busán (como Seomyeon salidas 7/11/12/13, Estación de Busán 4/6 y Haeundae 1/3). Al validar tu tarjeta T-money al bajar, tienes hasta 2 transbordos gratuitos en 30 minutos entre metro y autobuses urbanos.',
+        a: 'Stepless muestra los números exactos de salida con ascensor y escalera mecánica en 22 estaciones principales del metro de Busán (como Seomyeon salidas 7/11/12/13, Estación de Busán ascensor 4/5 y escalera mecánica 6/7, Haeundae 2/4/5/7, Gwangan 5/6, Nampo 4/8/10 y Jagalchi ascensor 3/6 y escalera mecánica 10). Al validar tu tarjeta T-money al bajar, tienes hasta 2 transbordos gratuitos en 30 minutos entre metro y autobuses urbanos.',
       },
       {
         q: '¿Cuáles son los mejores lugares accesibles en Busán para ir con niños, carrito de bebé o silla de ruedas?',
@@ -393,7 +393,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: 'Comment réserver et prendre la Sky Capsule du Haeundae Blueline Park ?',
-        a: 'Les capsules aériennes Sky Capsule circulent le long de la mer entre les gares de Mipo (extrémité est de la plage de Haeundae) et Cheongsapo. La réservation en ligne à l’avance est indispensable. Accédez-y sans marche via l’ascenseur des sorties 1 ou 3 de la station Haeundae (Ligne 2) puis par la promenade côtière plate.',
+        a: 'Les capsules aériennes Sky Capsule circulent le long de la mer entre les gares de Mipo (extrémité est de la plage de Haeundae) et Cheongsapo. La réservation en ligne à l’avance est indispensable. Accédez-y sans marche via l’ascenseur des sorties 2, 4, 5 ou 7 de la station Haeundae (Ligne 2) puis par la promenade côtière plate.',
       },
       {
         q: 'Le Visit Busan Pass vaut-il le coup et quelles attractions sont incluses gratuitement ?',
@@ -401,7 +401,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: 'À quelle heure a lieu le spectacle de drones sur la plage de Gwangalli ?',
-        a: 'Le spectacle gratuit Gwangalli M Drone Light Show a lieu tous les samedis soir au-dessus de la plage de Gwangalli avec deux séances : 20h00 et 22h00 (avril à septembre) et 19h00 et 21h00 (octobre à mars). Prenez l’ascenseur des sorties 3 ou 5 de la station Gwangan (Ligne 2) pour rejoindre le front de mer plat.',
+        a: 'Le spectacle gratuit Gwangalli M Drone Light Show a lieu tous les samedis soir au-dessus de la plage de Gwangalli avec deux séances : 20h00 et 22h00 (avril à septembre) et 19h00 et 21h00 (octobre à mars). Prenez l’ascenseur des sorties 5 ou 6 de la station Gwangan (Ligne 2) pour rejoindre le front de mer plat.',
       },
       {
         q: 'Quelles sont les spécialités culinaires incontournables de Busan et où les déguster ?',
@@ -409,7 +409,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: 'Comment trouver les sorties avec ascenseur dans le métro de Busan et profiter des correspondances gratuites ?',
-        a: 'Stepless répertorie les numéros exacts des sorties avec ascenseur dans 22 stations principales du métro de Busan (dont Seomyeon sorties 7/11/12/13, Gare de Busan 4/6 et Haeundae 1/3). En badgeant votre carte T-money à la descente, vous bénéficiez de 2 correspondances gratuites dans les 30 minutes entre métro et bus.',
+        a: 'Stepless répertorie les numéros exacts des sorties avec ascenseur et escalator dans 22 stations principales du métro de Busan (dont Seomyeon sorties 7/11/12/13, Gare de Busan ascenseur 4/5 et escalator 6/7, Haeundae 2/4/5/7, Gwangan 5/6, Nampo 4/8/10 et Jagalchi ascenseur 3/6 et escalator 10). En badgeant votre carte T-money à la descente, vous bénéficiez de 2 correspondances gratuites dans les 30 minutes entre métro et bus.',
       },
       {
         q: 'Quels sont les meilleurs lieux accessibles à Busan en famille, avec une poussette ou en fauteuil roulant ?',
@@ -435,6 +435,7 @@ function buildPageSpecificAeoFaqs(
     cleanRoutePath === '/my-route' ||
     cleanRoutePath === '/tips' ||
     cleanRoutePath === '/tips/courses' ||
+    cleanRoutePath === '/tips/exploration' ||
     cleanRoutePath === '/tips/courses/barrier-free'
   ) {
     return [];
@@ -1202,11 +1203,11 @@ function buildAllStaticPages(): StaticRoutePage[] {
             <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">상설 및 계절별 부산 대표 축제·문화행사 핵심 가이드</h2>
             <article style="margin-bottom: 16px;">
               <h3 style="font-size: 16px; font-weight: 800; color: #11161B; margin-bottom: 4px;">1. 광안리 M 드론라이트쇼 (연중 매주 토요일 상설 공연)</h3>
-              <p style="font-size: 14px; color: #334155; margin: 0;">광안리 해수욕장 일원에서 매주 토요일 저녁 2회(하절기 20:00 / 22:00, 동절기 19:00 / 21:00) 진행되는 국내 최대 규모의 상설 드론쇼입니다. 2호선 <a href="/station/gwangan">광안역</a> 3번·5번 출구 엘리베이터 또는 <a href="/station/geumnyeonsan">금련산역</a> 엘리베이터를 이용해 평지로 해변 보행로까지 이동할 수 있습니다.</p>
+              <p style="font-size: 14px; color: #334155; margin: 0;">광안리 해수욕장 일원에서 매주 토요일 저녁 2회(하절기 20:00 / 22:00, 동절기 19:00 / 21:00) 진행되는 국내 최대 규모의 상설 드론쇼입니다. 2호선 <a href="/station/gwangan">광안역</a> 5번·6번 출구 엘리베이터 또는 <a href="/station/geumnyeonsan">금련산역</a> 3번·4번 출구 엘리베이터를 이용해 평지로 해변 보행로까지 이동할 수 있습니다.</p>
             </article>
             <article style="margin-bottom: 16px;">
               <h3 style="font-size: 16px; font-weight: 800; color: #11161B; margin-bottom: 4px;">2. 봄·여름 대표 축제 (낙동강 유채꽃축제 · 부산항축제 · 해운대 모래축제 · 부산바다축제)</h3>
-              <p style="font-size: 14px; color: #334155; margin: 0;">5월 해운대 모래축제(<a href="/station/haeundae">해운대역</a> 1·3번 출구 엘리베이터, 구남로 평지 광장 직결)와 부산항축제, 7~8월 부산바다축제 및 다대포 해변공원 낙조분수 공연(<a href="/station/dadaepo">다대포해수욕장역</a> 2·3·4번 출구 무장애 탐방로) 등 해변 데크길을 따라 단차 없이 관람 가능한 여름 축제가 펼쳐집니다.</p>
+              <p style="font-size: 14px; color: #334155; margin: 0;">5월 해운대 모래축제(<a href="/station/haeundae">해운대역</a> 2·4·5·7번 출구 엘리베이터, 구남로 평지 광장 직결)와 부산항축제, 7~8월 부산바다축제 및 다대포 해변공원 낙조분수 공연(<a href="/station/dadaepo">다대포해수욕장역</a> 2·3·4번 출구 엘리베이터, 무장애 탐방로) 등 해변 데크길을 따라 단차 없이 관람 가능한 여름 축제가 펼쳐집니다.</p>
             </article>
             <article style="margin-bottom: 0;">
               <h3 style="font-size: 16px; font-weight: 800; color: #11161B; margin-bottom: 4px;">3. 가을·겨울 대표 축제 (부산국제영화제 BIFF · 부산국제록페스티벌 · 부산불꽃축제 · 해운대 빛축제)</h3>
@@ -1338,7 +1339,8 @@ function buildAllStaticPages(): StaticRoutePage[] {
             </article>
             <article style="margin-bottom: 0;">
               <h3 style="font-size: 16px; font-weight: 800; color: #11161B;">4. 광안리 권역: 광안리 관광안내소 무거운 짐 보관 서비스</h3>
-              <p style="font-size: 14px; color: #334155; margin: 0;">부산 수영구 광안해변로 219 (<a href="/station/gwangan">광안역</a> 3번·5번 출구에서 해변 방면 직진). 광안리 해변 산책로 중앙에 위치하여 단차 없이 캐리어를 끌고 방문할 수 있습니다.</p>
+              <p style="font-size: 14px; color: #334155; margin: 0;">부산 수영구 광안해변로 219 (<a href="/station/gwangan">광안역</a> 5번·6번 출구 엘리베이터에서 해변 방면 직진). 광안리 해변 산책로 중앙에 위치하여 단차 없이 캐리어를 끌고 방문할 수 있습니다.</p>
+            </article>
             </article>
           </section>`
     },
@@ -1412,7 +1414,7 @@ function buildAllStaticPages(): StaticRoutePage[] {
       bodyHtml: `
           <section style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
             <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">KTX 부산역에서 계단 ZERO로 이어지는 북항 워터프론트</h2>
-            <p style="font-size: 14px; color: #334155;"><a href="/station/busan">부산역</a>(도시철도 1호선 4·6번 출구 엘리베이터)과 KTX 부산역 2층 대합실은 대형 승강기와 보행데크로 연결되어 있으며, 바다 방향으로 뻗은 북항 공중보행교를 따라 이동하면 횡단보도나 계단 하나 없이 북항 친수공원 해안 산책로로 진입할 수 있습니다. 넓은 수변 데크와 완만한 잔디 광장, 장애인 화장실이 잘 갖춰져 있어 기차 탑승 전후 유모차·휠체어 산책 코스로 강력히 추천합니다.</p>
+            <p style="font-size: 14px; color: #334155;"><a href="/station/busan">부산역</a>(도시철도 1호선 4·5번 출구 엘리베이터 및 6·7번 출구 에스컬레이터)과 KTX 부산역 2층 대합실은 대형 승강기와 보행데크로 연결되어 있으며, 바다 방향으로 뻗은 북항 공중보행교를 따라 이동하면 횡단보도나 계단 하나 없이 북항 친수공원 해안 산책로로 진입할 수 있습니다. 넓은 수변 데크와 완만한 잔디 광장, 장애인 화장실이 잘 갖춰져 있어 기차 탑승 전후 유모차·휠체어 산책 코스로 강력히 추천합니다.</p>
             <p style="font-size: 14px; color: #334155; margin-bottom: 0;">공중보행교 내부에는 평지형 무빙워크와 전망 엘리베이터가 설치되어 있어 무거운 캐리어를 끌거나 유모차를 밀면서도 부산항대교의 파노라마 오션뷰와 야경을 안전하게 감상할 수 있습니다.</p>
           </section>`
     }
@@ -2254,8 +2256,8 @@ const HUB_AND_ARTICLE_META: Record<string, MultilingualRouteMeta> = {
           'Busan hosts iconic seaside festivals throughout the year. Use our step-free subway exit recommendations below to enjoy major events comfortably even during peak crowds.',
         ],
         bulletsEn: [
-          'Gwangalli M Drone Light Show (Every Saturday Year-Round): Held twice every Saturday evening over Gwangalli Beach (20:00 & 22:00 Apr–Sep; 19:00 & 21:00 Oct–Mar). Take Line 2 Gwangan Station Exit 3 or Exit 5 elevator for a flat walk to the beachfront promenade.',
-          'Spring & Summer Festivals (May–August): Haeundae Sand Festival (Haeundae Station Exit 1/3 elevator to Gunam-ro Plaza), Busan Port Festival, Busan Sea Festival, and Dadaepo Sunset Fountain of Dreams (Dadaepo Beach Station Exit 2/4 elevator).',
+          'Gwangalli M Drone Light Show (Every Saturday Year-Round): Held twice every Saturday evening over Gwangalli Beach (20:00 & 22:00 Apr–Sep; 19:00 & 21:00 Oct–Mar). Take Line 2 Gwangan Station Exit 5 or Exit 6 elevator for a flat walk to the beachfront promenade.',
+          'Spring & Summer Festivals (May–August): Haeundae Sand Festival (Haeundae Station Exits 2, 4, 5 & 7 elevators to Gunam-ro Plaza), Busan Port Festival, Busan Sea Festival, and Dadaepo Sunset Fountain of Dreams (Dadaepo Beach Station Exits 2, 3 & 4 elevators).',
           'Autumn & Winter Festivals (September–January): Busan International Film Festival (BIFF at Centum City Station & Jagalchi Station), Busan International Rock Festival (Sasang Station), Busan Fireworks Festival (November at Gwangalli Beach), and Haeundae Light Festival (December–January).',
         ],
       },
@@ -2445,7 +2447,7 @@ const HUB_AND_ARTICLE_META: Record<string, MultilingualRouteMeta> = {
           '1. Busan Station Area — Busan Travel Lounge: 12-3 Jungang-daero 196beon-gil, Dong-gu (3-minute flat walk from Line 1 Busan Station Exit 2 or Exit 4 elevator). Free luggage keeping and traveler lounge.',
           '2. Seomyeon Area — Lotte Department Store Busan Main Branch B1F Service Desk & Lockers: 772 Gaya-daero, Busanjin-gu (directly connected underground to Seomyeon Station concourse and elevators). Ideal while exploring Seomyeon and Jeonpo Cafe Street.',
           '3. Haeundae Area — Haeundae Platform (Former Haeundae Station Atelier): 621 Haeundaehaebyeon-ro, Haeundae-gu (directly in front of Line 2 Haeundae Station Exit 4). Store your bags before walking down Gunam-ro to Haeundae Beach.',
-          '4. Gwangalli Area — Gwangalli Tourist Information Center: 219 Gwanganhaebyeon-ro, Suyeong-gu (straight down to the beach from Line 2 Gwangan Station Exit 3 or Exit 5 elevator). Free daytime luggage storage right on the flat beachfront promenade.',
+          '4. Gwangalli Area — Gwangalli Tourist Information Center: 219 Gwanganhaebyeon-ro, Suyeong-gu (straight down to the beach from Line 2 Gwangan Station Exit 5 or Exit 6 elevator). Free daytime luggage storage right on the flat beachfront promenade.',
         ],
       },
     ],
@@ -2474,7 +2476,7 @@ const HUB_AND_ARTICLE_META: Record<string, MultilingualRouteMeta> = {
           'If you did not bring a stroller on your flight or a family member needs a wheelchair at large venues, bring a valid ID or passport to borrow equipment free of charge at these locations:',
         ],
         bulletsEn: [
-          'Gwangalli Beach Tourist Information Center: Free baby strollers and manual wheelchairs for same-day beachfront walks (accessible via Gwangan Station Exit 3/5 elevator).',
+          'Gwangalli Beach Tourist Information Center: Free baby strollers and manual wheelchairs for same-day beachfront walks (accessible via Gwangan Station Exits 5 & 6 elevators).',
           'National Maritime Museum & Busan National Science Museum: 1F information desk provides complimentary strollers and manual wheelchairs; all exhibition halls have spacious elevators and ramps.',
           'BEXCO & Busan Museum of Art: Complimentary wheelchair and stroller loans at the main lobby desk (Centum City Station & BEXCO Station elevators).',
           'Shinsegae Centum City & Lotte Department Stores (Gwangbok & Seomyeon): Dedicated stroller/wheelchair rental lounges on 1F or B1F connected directly to subway concourses.',
@@ -2599,7 +2601,7 @@ const HUB_AND_ARTICLE_META: Record<string, MultilingualRouteMeta> = {
           'The Busan North Port Redevelopment Waterfront Park offers one of the flattest, most scenic harbor promenades in Korea right outside Busan Station.',
         ],
         bulletsEn: [
-          'Direct Elevated Pedestrian Deck: Take the elevator from Subway Line 1 Busan Station (Exit 4 or Exit 6) up to KTX Busan Station 2F, then follow the harbourside skywalk equipped with moving walkways and large elevators down to the waterfront park.',
+          'Direct Elevated Pedestrian Deck: Take the elevator from Subway Line 1 Busan Station (Exits 4 & 5 elevators or Exits 6 & 7 escalators) up to KTX Busan Station 2F, then follow the harbourside skywalk equipped with moving walkways and large elevators down to the waterfront park.',
           'Wheelchair & Stroller Friendly Waterfront: Wide level wooden decks, gentle lawn plazas, waterfront viewing zones, and clean accessible restrooms make it an ideal 1-hour stroll before or after your KTX train.',
         ],
       },
@@ -2851,7 +2853,7 @@ function localizeStaticPage(basePage: StaticRoutePage, lang: Language): StaticRo
             </ul>
           </section>
           <section style="background: #F4F6F0; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-            <h2 style="font-size: 18px; font-weight: 800; margin-top: 0; color: #11161B;">${escapeHtml(d.utility.sectionTitle)} (22 Busan Subway Stations)</h2>
+            <h2 style="font-size: 18px; font-weight: 800; margin-top: 0; color: #11161B;">${escapeHtml(d.utility.sectionTitle)} (${escapeHtml(pickLang(lang, { KR: '부산 지하철 22개 역', EN: '22 Busan Subway Stations', JA: '釜山地下鉄 主要22駅', ZH_TW: '釜山地鐵 22 個主要車站', ZH_CN: '釜山地铁 22 个主要车站', ES: '22 Estaciones del Metro de Busan', FR: '22 Stations du Métro de Busan' }))})</h2>
             <div>${stationsListHtml}</div>
           </section>`,
     };
@@ -2892,10 +2894,10 @@ function localizeStaticPage(basePage: StaticRoutePage, lang: Language): StaticRo
             <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%; border-color: #E5E2DC; font-size: 14px; background: #FFFFFF;">
               <thead>
                 <tr style="background: #F4F6F0; text-align: left;">
-                  <th>Station</th>
-                  <th>Lines</th>
-                  <th>Elevator / Escalator Exits</th>
-                  <th>Elevator Location &amp; Step-Free Route</th>
+                  <th>${escapeHtml(pickLang(lang, { KR: '역명', EN: 'Station', JA: '駅名', ZH_TW: '車站名稱', ZH_CN: '车站名称', ES: 'Estación', FR: 'Station' }))}</th>
+                  <th>${escapeHtml(pickLang(lang, { KR: '노선', EN: 'Lines', JA: '路線', ZH_TW: '路線', ZH_CN: '路线', ES: 'Líneas', FR: 'Lignes' }))}</th>
+                  <th>${escapeHtml(pickLang(lang, { KR: '엘리베이터 · 에스컬레이터 출구', EN: 'Elevator / Escalator Exits', JA: 'エレベーター・エスカレーター出口', ZH_TW: '電梯・電扶梯出口', ZH_CN: '直梯・扶梯出口', ES: 'Salidas con Ascensor / Escalera Mecánica', FR: 'Sorties Ascenseur / Escalator' }))}</th>
+                  <th>${escapeHtml(pickLang(lang, { KR: '승강기 위치 및 무장애 동선', EN: 'Elevator Location & Step-Free Route', JA: 'エレベーター位置・バリアフリー動線', ZH_TW: '電梯位置與無障礙動線', ZH_CN: '直梯位置与无障碍路线', ES: 'Ubicación del Ascensor y Ruta Sin Escalones', FR: 'Emplacement de l’Ascenseur et Parcours Sans Marche' }))}</th>
                 </tr>
               </thead>
               <tbody>
@@ -2952,7 +2954,8 @@ function localizeStaticPage(basePage: StaticRoutePage, lang: Language): StaticRo
       cleanPath === '/about' ||
       cleanPath.startsWith('/about/') ||
       cleanPath === '/my-route' ||
-      cleanPath === '/tips';
+      cleanPath === '/tips' ||
+      cleanPath === '/tips/exploration';
 
     const relatedDirectoryHtml = isPolicyOrUtilityMetaPage
       ? ''
@@ -3012,6 +3015,7 @@ function generateRouteHtml(
     cleanRoutePath === '/my-route' ||
     cleanRoutePath === '/tips' ||
     cleanRoutePath === '/tips/courses' ||
+    cleanRoutePath === '/tips/exploration' ||
     cleanRoutePath === '/about' ||
     cleanRoutePath === '/about/privacy' ||
     cleanRoutePath === '/about/terms' ||

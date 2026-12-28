@@ -676,13 +676,13 @@ export function HomeOverviewSection({
             </div>
             <p className="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed break-keep">
               {pickLang(language, {
-                KR: '서면역(7·11·12·13번), 부산역(4·6번), 해운대역(1·3번), 광안역(3·5번) 등 22개 주요 역사의 승강장부터 지상 보도까지 계단 없이 직결되는 엘리베이터 출구 번호를 안내합니다.',
-                EN: 'Find direct platform-to-street elevator exits across 22 major stations including Seomyeon, Busan Station, Haeundae, Gwangan, and Centum City.',
-                JA: '西面駅（7・11・12・13番）、釜山駅（4・6番）、海雲台駅（1・3番）、広安駅（3・5番）、センタムシティ駅など主要22駅のホームから地上歩道まで階段なしで直結するエレベーター出口を正確に案内します。',
-                ZH_TW: '精準標示西面站（7・11・12・13號）、釜山站（4・6號）、海雲台站（1・3號）、廣安站（3・5號）、Centum City 站等 22 個主要車站從月台直達地面的無障礙電梯出口。',
-                ZH_CN: '精准标示西面站（7・11・12・13号）、釜山站（4・6号）、海云台站（1・3号）、广安站（3・5号）、Centum City 站等 22 个主要车站从站台直达地面的无障碍直梯出口。',
-                ES: 'Consulta las salidas exactas con ascensor desde el andén hasta la acera en las 22 estaciones principales, incluidas Seomyeon, Busan Station, Haeundae, Gwangan y Centum City.',
-                FR: 'Retrouvez les numéros exacts des sorties avec ascenseur reliant les quais à la chaussée dans 22 grandes stations (Seomyeon, Gare de Busan, Haeundae, Gwangan, Centum City).',
+                KR: '서면역(7·11·12·13번 엘리베이터), 부산역(4·5번 엘리베이터 · 6·7번 에스컬레이터), 해운대역(2·4·5·7번 엘리베이터), 광안역(5·6번 엘리베이터) 등 22개 주요 역사의 승강장부터 지상 보도까지 계단 없이 직결되는 출구 번호를 안내합니다.',
+                EN: 'Find direct platform-to-street elevator exits across 22 major stations including Seomyeon (Exits 7/11/12/13), Busan Station (Exits 4/5 elevators & 6/7 escalators), Haeundae (Exits 2/4/5/7), and Gwangan (Exits 5/6).',
+                JA: '西面駅（7・11・12・13番エレベーター）、釜山駅（4・5番エレベーター／6・7番エスカレーター）、海雲台駅（2・4・5・7番エレベーター）、広安駅（5・6番エレベーター）など主要22駅の段差なし出口を正確に案内します。',
+                ZH_TW: '精準標示西面站（7・11・12・13號電梯）、釜山站（4・5號電梯／6・7號電扶梯）、海雲台站（2・4・5・7號電梯）、廣安站（5・6號電梯）等 22 個主要車站從月台直達地面的無障礙出口。',
+                ZH_CN: '精准标示西面站（7・11・12・13号直梯）、釜山站（4・5号直梯／6・7号扶梯）、海云台站（2・4・5・7号直梯）、广安站（5・6号直梯）等 22 个主要车站从站台直达地面的无障碍出口。',
+                ES: 'Consulta las salidas exactas con ascensor en las 22 estaciones principales: Seomyeon (7/11/12/13), Busan Station (ascensores 4/5 y escaleras 6/7), Haeundae (2/4/5/7) y Gwangan (5/6).',
+                FR: 'Retrouvez les sorties exactes avec ascenseur dans 22 grandes stations : Seomyeon (7/11/12/13), Gare de Busan (ascenseurs 4/5 et escalators 6/7), Haeundae (2/4/5/7) et Gwangan (5/6).',
               })}
             </p>
           </a>
@@ -821,13 +821,13 @@ export function HomeOverviewSection({
             </h3>
             <p className="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed break-keep">
               {pickLang(language, {
-                KR: '1·2호선 최대 환승역인 서면역(7·11·12·13번 출구 엘리베이터)과 KTX 부산역(1호선 4·6번 출구 엘리베이터 및 2층 보행데크 직결), 김해국제공항 관문인 사상역(경전철-2호선 무장애 환승통로)은 승강장부터 대합실·지상 보도까지 끊김 없이 이어지는 1동선 엘리베이터 확인이 핵심입니다. 상대식 승강장 역사에서는 개찰구 진입 전 행선지 방향을 먼저 확인하시고, 실수로 반대편 개찰구에 진입하더라도 10분 이내 동일 역 재진입 시 추가 요금이 부과되지 않습니다.',
-                EN: 'At major hubs like Seomyeon Station (Exits 7, 11, 12, 13 elevators), KTX Busan Station (Line 1 Exits 4 & 6 elevators linked to the 2F skywalk deck), and Sasang Station (Gimhae Airport LRT to Line 2 transfer), checking continuous platform-to-street elevators saves time. At side-platform stations, if you accidentally enter the wrong direction gate, tapping out and re-entering the opposite gate within 10 minutes at the same station is completely free.',
-                JA: '1・2号線最大の乗換駅である西面駅（7・11・12・13番出口エレベーター）、KTX釜山駅（1号線4・6番出口エレベーター＆2階歩行デッキ直結）、金海空港玄関口の沙上駅ではホームから地上歩道まで直結するエレベーター確認が重要です。また相対式ホームの駅で反対方向の改札に誤入場しても、同じ駅で10分以内にタッチし直せば追加料金なしで再入場できます。',
-                ZH_TW: '在 1・2 號線最大轉乘站西面站（7、11、12、13 號出口電梯）、KTX 釜山站（1 號線 4、6 號出口電梯直通 2 樓空中步道）與金海機場門戶沙上站，事先確認從月台直達地面的電梯最能節省體力。若在側式月台不小心進錯方向閘門，同站 10 分鐘內刷卡出站再進站享免費重進優惠。',
-                ZH_CN: '在 1・2 号线最大换乘站西面站（7、11、12、13 号出口直梯）、KTX 釜山站（1 号线 4、6 号出口直梯连通 2 楼空中廊桥）与金海机场门户沙上站，提前确认从站台直达地面的电梯最省力。若在侧式站台误入反方向闸机，同站 10 分钟内刷卡出站再进站免收额外车费。',
-                ES: 'En estaciones clave como Seomyeon (salidas 7, 11, 12 y 13 con ascensor), Estación KTX de Busan (salidas 4 y 6) y Sasang (enlace con el Aeropuerto de Gimhae), verificar los ascensores directos desde el andén evita rodeos. Si entras al andén equivocado, puedes salir y reingresar gratis en menos de 10 minutos.',
-                FR: 'Dans les gares majeures comme Seomyeon (ascenseurs sorties 7, 11, 12, 13), Gare KTX de Busan (sorties 4 et 6) et Sasang (liaison aéroport de Gimhae), repérer les ascenseurs directs du quai à la rue est essentiel. En cas d’erreur de quai, la réentrée dans les 10 minutes à la même station est gratuite.',
+                KR: '1·2호선 최대 환승역인 서면역(7·11·12·13번 출구 엘리베이터)과 KTX 부산역(1호선 4·5번 출구 엘리베이터, 6·7번 에스컬레이터 및 2층 보행데크 연계), 김해국제공항 관문인 사상역(2호선 3·4번 및 경전철 1·2번 환승 엘리베이터)은 승강장부터 지상 보도까지 이어지는 1동선 승강기 확인이 핵심입니다. 상대식 승강장 역사에서는 개찰구 진입 전 행선지 방향을 먼저 확인하시고, 실수로 반대편 개찰구에 진입하더라도 10분 이내 동일 역 재진입 시 추가 요금이 부과되지 않습니다.',
+                EN: 'At major hubs like Seomyeon Station (Exits 7, 11, 12, 13 elevators), KTX Busan Station (Line 1 Exits 4 & 5 elevators, Exits 6 & 7 escalators, and 2F skywalk link), and Sasang Station (Line 2 Exits 3 & 4 and Gimhae LRT Exits 1 & 2 elevators), checking continuous platform-to-street elevators saves time. At side-platform stations, tapping out and re-entering the opposite gate within 10 minutes at the same station is completely free.',
+                JA: '1・2号線最大の乗換駅である西面駅（7・11・12・13番出口エレベーター）、KTX釜山駅（1号線4・5番出口エレベーター、6・7番エスカレーター＆2階歩行デッキ連携）、金海空港玄関口の沙上駅（2号線3・4番および軽電鉄1・2番乗換エレベーター）では地上直結ルート確認が重要です。また相対式ホームの駅で反対方向の改札に誤入場しても、同じ駅で10分以内にタッチし直せば追加料金なしで再入場できます。',
+                ZH_TW: '在 1・2 號線最大轉乘站西面站（7、11、12、13 號出口電梯）、KTX 釜山站（1 號線 4、5 號出口電梯與 6、7 號電扶梯連通 2 樓空中步道）與金海機場門戶沙上站（2 號線 3、4 號及輕軌 1、2 號轉乘電梯），事先確認直達地面的電梯最能節省體力。若在側式月台不小心進錯方向閘門，同站 10 分鐘內刷卡出站再進站享免費重進優惠。',
+                ZH_CN: '在 1・2 号线最大换乘站西面站（7、11、12、13 号出口直梯）、KTX 釜山站（1 号线 4、5 号出口直梯与 6、7 号扶梯连通 2 楼空中廊桥）与金海机场门户沙上站（2 号线 3、4 号及轻轨 1、2 号换乘电梯），提前确认直达地面的电梯最省力。若在侧式站台误入反方向闸机，同站 10 分钟内刷卡出站再进站免收额外车费。',
+                ES: 'En estaciones clave como Seomyeon (ascensores salidas 7, 11, 12 y 13), Estación KTX de Busan (ascensores salidas 4 y 5, escaleras mecánicas 6 y 7) y Sasang (ascensores salidas 3 y 4 y enlace LRT 1 y 2), verificar los ascensores directos evita rodeos. Si entras al andén equivocado, puedes salir y reingresar gratis en menos de 10 minutos.',
+                FR: 'Dans les gares majeures comme Seomyeon (ascenseurs sorties 7, 11, 12, 13), Gare KTX de Busan (ascenseurs sorties 4 et 5, escalators 6 et 7) et Sasang (ascenseurs sorties 3 et 4 et liaison LRT 1 et 2), repérer les ascenseurs directs est essentiel. En cas d’erreur de quai, la réentrée dans les 10 minutes à la même station est gratuite.',
               })}
             </p>
           </article>
@@ -846,13 +846,13 @@ export function HomeOverviewSection({
             </h3>
             <p className="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed break-keep">
               {pickLang(language, {
-                KR: '동부산 권역은 해운대역(1·3번 출구 엘리베이터)에서 구남로 문화광장, 해운대 해수욕장 호안도로 우든 데크길, 동백섬 APEC나루공원 평지 산책로, 블루라인파크 미포정거장까지 단차 없이 이어지며, 센텀시티역·벡스코역·오시리아역(동해선)을 통해 신세계 센텀시티와 롯데월드·국립부산과학관으로 편리하게 이동할 수 있습니다. 원도심 권역은 자갈치역(3·6·10번 출구)과 남포역(1·7번 출구 및 백화점 엘리베이터)을 거점으로 자갈치시장 현대화 건물, BIFF광장, 부평깡통시장·국제시장 평지 아케이드와 영도 국립해양박물관을 묶어 여행하는 코스가 가장 효율적입니다.',
-                EN: 'In East Busan, take Haeundae Station (Exit 1 or 3 elevator) to walk along flat Gunam-ro Plaza, Haeundae Beach Wooden Deck, Dongbaekseom APEC Park, and Blueline Park Mipo Station, or connect via Centum City, BEXCO, and Osiria Station to Shinsegae Centum City and Lotte World Busan. In Old Town, use Jagalchi Station (Exits 3/6/10) and Nampo Station (Exits 1/7) to explore the modern Jagalchi Fish Market building, BIFF Square, Gukje & Bupyeong Kkangtong Market flat arcades, and the National Maritime Museum in Yeongdo.',
-                JA: '東釜山エリアは海雲台駅（1・3番出口エレベーター）から亀南路広場、海雲台ビーチの海辺ウッドデッキ、冬柏島APECナル公園、ブルーラインパーク尾浦停留場まで段差なしで繋がり、センタムシティ駅やオシリア駅経由で新世界百貨店やロッテワールドへ快適に移動できます。旧都心エリアはチャガルチ駅（3・6・10番出口）と南浦駅を拠点に、チャガルチ市場ビル、BIFF広場、国際市場・富平カントン夜市の平坦なアーケードや国立海洋博物館を巡るのが効率的です。',
-                ZH_TW: '東釜山區域可由海雲台站（1・3 號出口電梯）沿平坦的龜南路廣場、海雲台海濱木棧道、冬柏島 APEC 公園一路漫步至藍線公園尾浦站，並可搭乘地鐵與東海線前往新世界百貨 Centum City 與 오시리아(Osiria) 樂天世界。舊城區則建議以札嘎其站（3・6・10 號出口）與南浦站為中心，串聯札嘎其市場大樓、BIFF 廣場、國際市場與富平罐頭夜市平坦拱廊及影島國立海洋博物館。',
-                ZH_CN: '东釜山区域可由海云台站（1・3 号出口直梯）沿平坦的龟南路广场、海云台海滨木栈道、冬柏岛 APEC 公园漫步至蓝线公园尾浦站，并可乘地铁与东海线前往新世界百货 Centum City 与奥西利亚乐天世界。老城区建议以札嘎其站（3・6・10 号出口）与南浦站为中心，串联札嘎其市场大楼、BIFF 广场、国际市场与富平罐头夜市平坦拱廊及影岛国立海洋博物馆。',
-                ES: 'En el Este de Busan, la estación Haeundae (ascensor salidas 1 y 3) conecta sin escalones con la plaza Gunam-ro, el paseo entarimado de Haeundae, la isla Dongbaekseom y Blueline Park, además de Centum City y Osiria. En el Casco Antiguo, las estaciones Jagalchi y Nampo permiten recorrer sin barreras el Mercado de Pescado Jagalchi, la plaza BIFF, el Mercado Gukje y el Museo Marítimo Nacional.',
-                FR: 'À l’Est de Busan, la station Haeundae (ascenseur sorties 1 et 3) rejoint sans marche la place Gunam-ro, la promenade en bois de Haeundae, l’île de Dongbaekseom et le Blueline Park, ainsi que Centum City et Osiria. Dans la Vieille Ville, les stations Jagalchi et Nampo donnent un accès plat au marché aux poissons de Jagalchi, à la place BIFF, au marché Gukje et au Musée Maritime National.',
+                KR: '동부산 권역은 해운대역(2·4·5·7번 출구 엘리베이터)에서 구남로 문화광장, 해운대 해수욕장 호안도로 우든 데크길, 동백섬 APEC나루공원 평지 산책로, 블루라인파크 미포정거장까지 단차 없이 이어지며, 센텀시티역(1·3·5·6·7·8·10·12번 엘리베이터)·벡스코역·오시리아역(1~3번 전 출구 1층 평지 직결)을 통해 신세계 센텀시티와 롯데월드·국립부산과학관으로 편리하게 이동할 수 있습니다. 원도심 권역은 자갈치역(3·6번 엘리베이터 · 10번 에스컬레이터)과 남포역(4·8·10번 엘리베이터 · 2·6·7번 에스컬레이터)을 거점으로 자갈치시장 현대화 건물, BIFF광장, 부평깡통시장·국제시장 평지 아케이드와 영도 국립해양박물관을 묶어 여행하는 코스가 가장 효율적입니다.',
+                EN: 'In East Busan, take Haeundae Station (Exits 2, 4, 5, 7 elevators) to walk along flat Gunam-ro Plaza, Haeundae Beach Wooden Deck, Dongbaekseom APEC Park, and Blueline Park Mipo Station, or connect via Centum City, BEXCO, and Osiria Station (all Exits 1–3 ground-level flat access) to Shinsegae Centum City and Lotte World Busan. In Old Town, use Jagalchi Station (Exits 3 & 6 elevators; Exit 10 escalator) and Nampo Station (Exits 4, 8, 10 elevators; Exits 2, 6, 7 escalators) to explore Jagalchi Market, BIFF Square, Gukje & Bupyeong Kkangtong Market arcades, and the National Maritime Museum.',
+                JA: '東釜山エリアは海雲台駅（2・4・5・7番出口エレベーター）から亀南路広場、海雲台ビーチの海辺ウッドデッキ、冬柏島APECナル公園、ブルーラインパーク尾浦停留場まで段差なしで繋がり、センタムシティ駅やオシリア駅（1〜3番全出口1階平地直結）経由で新世界百貨店やロッテワールドへ快適に移動できます。旧都心エリアはチャガルチ駅（3・6番エレベーター／10番エスカレーター）と南浦駅（4・8・10番エレベーター／2・6・7番エスカレーター）を拠点に巡るのが効率的です。',
+                ZH_TW: '東釜山區域可由海雲台站（2・4・5・7 號出口電梯）沿平坦的龜南路廣場、海雲台海濱木棧道、冬柏島 APEC 公園漫步至藍線公園尾浦站，並可經由 Centum City 站與奧西利亞站（1～3 號出口皆為 1 樓平地直通）前往新世界百貨與樂天世界。舊城區建議以札嘎其站（3・6 號電梯／10 號電扶梯）與南浦站（4・8・10 號電梯／2・6・7 號電扶梯）為中心串聯各大市場與國立海洋博物館。',
+                ZH_CN: '东釜山区域可由海云台站（2・4・5・7 号出口直梯）沿平坦的龟南路广场、海云台海滨木栈道、冬柏岛 APEC 公园漫步至蓝线公园尾浦站，并可经由 Centum City 站与奥西利亚站（1～3 号出口均为 1 楼平地直通）前往新世界百货与乐天世界。老城区建议以札嘎其站（3・6 号直梯／10 号扶梯）与南浦站（4・8・10 号直梯／2・6・7 号扶梯）为中心串联各大传统市场与国立海洋博物馆。',
+                ES: 'En el Este de Busan, la estación Haeundae (ascensores salidas 2, 4, 5 y 7) conecta sin escalones con la plaza Gunam-ro, el paseo entarimado de Haeundae, Dongbaekseom y Blueline Park, además de Centum City y Osiria (salidas 1–3 a nivel de calle). En el Casco Antiguo, Jagalchi (ascensores 3 y 6; escalera mecánica 10) y Nampo (ascensores 4, 8 y 10) dan acceso llano a los mercados tradicionales.',
+                FR: 'À l’Est de Busan, la station Haeundae (ascenseurs sorties 2, 4, 5 et 7) rejoint sans marche la place Gunam-ro, la promenade en bois de Haeundae, Dongbaekseom et le Blueline Park, ainsi que Centum City et Osiria (sorties 1 à 3 de plain-pied). Dans la Vieille Ville, Jagalchi (ascenseurs 3 et 6 ; escalator 10) et Nampo (ascenseurs 4, 8 et 10) mènent à plat aux marchés.',
               })}
             </p>
           </article>
@@ -945,13 +945,13 @@ export function HomeOverviewSection({
                 FR: 'Q2. Quelles sorties avec ascenseur utiliser à la station Seomyeon et à la gare KTX de Busan ?',
               }),
               a: pickLang(language, {
-                KR: '1·2호선 환승역인 서면역은 지상 직결 엘리베이터가 설치된 7번·11번·12번·13번 출구 및 롯데백화점 지하 연결 통로를 이용하면 계단 없이 지상으로 나갈 수 있습니다. KTX 부산역은 지하철 1호선 부산역 4번·6번 출구 지상 엘리베이터와 KTX 역사 2층 보행 데크 엘리베이터가 평지로 연결되어 있습니다.',
-                EN: 'At Seomyeon Station (Lines 1 & 2 transfer hub), Exits 7, 11, 12, and 13 have direct street-level elevators, alongside underground elevator access through Lotte Department Store. At Busan Station, Subway Line 1 Exits 4 and 6 provide street-level elevators that connect across a flat plaza directly to the KTX Busan Station elevators.',
-                JA: '1・2号線乗換駅の西面駅では7番・11番・12番・13番出口に地上直結エレベーターがあり、ロッテ百貨店地下連絡通路も利用可能です。KTX釜山駅では地下鉄1号線・釜山駅の4番・6番出口エレベーターから平坦な広場を通ってKTX駅舎エレベーターへ直結しています。',
-                ZH_TW: '在 1・2 號線交會的西面站，7 號、11 號、12 號與 13 號出口設有地面直達電梯，亦可連通樂天百貨地下電梯。在 KTX 釜山站，地鐵 1 號線釜山站 4 號與 6 號出口設有地面電梯，出站後經平坦廣場即可直達 KTX 車站大樓電梯。',
-                ZH_CN: '在 1・2 号线换乘枢纽西面站，7 号、11 号、12 号与 13 号出口设有地面直达电梯，也可连通乐天百货地下电梯。在 KTX 釜山站，地铁 1 号线釜山站 4 号与 6 号出口设有地面直梯，出站后经平坦广场即可直达 KTX 车站大楼电梯。',
-                ES: 'En la estación Seomyeon (transbordo Líneas 1 y 2), las salidas 7, 11, 12 y 13 cuentan con ascensores directos a la calle. En la estación de Busan, las salidas 4 y 6 de la Línea 1 tienen ascensores que conectan en llano con los ascensores de la terminal KTX.',
-                FR: 'À la station Seomyeon (correspondance Lignes 1 et 2), les sorties 7, 11, 12 et 13 disposent d’ascenseurs directs vers la rue. À la gare de Busan, les sorties 4 et 6 de la Ligne 1 offrent des ascenseurs reliés à plat au hall de la gare KTX.',
+                KR: '1·2호선 환승역인 서면역은 지상 직결 엘리베이터가 설치된 7번·11번·12번·13번 출구 및 롯데백화점 지하 연결 통로를 이용하면 계단 없이 지상으로 나갈 수 있습니다. KTX 부산역은 지하철 1호선 부산역 4번·5번 출구 지상 엘리베이터(6번·7번 출구 에스컬레이터)와 KTX 역사 광장·2층 보행 데크 엘리베이터가 평지로 연결되어 있습니다.',
+                EN: 'At Seomyeon Station (Lines 1 & 2 transfer hub), Exits 7, 11, 12, and 13 have direct street-level elevators, alongside underground elevator access through Lotte Department Store. At Busan Station, Subway Line 1 Exits 4 and 5 provide street-level elevators (with escalators at Exits 6 and 7) connecting across the flat plaza directly to the KTX Busan Station elevators.',
+                JA: '1・2号線乗換駅の西面駅では7番・11番・12番・13番出口に地上直結エレベーターがあり、ロッテ百貨店地下連絡通路も利用可能です。KTX釜山駅では地下鉄1号線・釜山駅の4番・5番出口エレベーター（6番・7番出口エスカレーター）から平坦な広場を通ってKTX駅舎エレベーターへ直結しています。',
+                ZH_TW: '在 1・2 號線交會的西面站，7 號、11 號、12 號與 13 號出口設有地面直達電梯，亦可連通樂天百貨地下電梯。在 KTX 釜山站，地鐵 1 號線釜山站 4 號與 5 號出口設有地面電梯（6 號與 7 號出口設電扶梯），出站後經平坦廣場即可直達 KTX 車站大樓電梯。',
+                ZH_CN: '在 1・2 号线换乘枢纽西面站，7 号、11 号、12 号与 13 号出口设有地面直达电梯，也可连通乐天百货地下电梯。在 KTX 釜山站，地铁 1 号线釜山站 4 号与 5 号出口设有地面直梯（6 号与 7 号出口设自动扶梯），出站后经平坦广场即可直达 KTX 车站大楼电梯。',
+                ES: 'En la estación Seomyeon (transbordo Líneas 1 y 2), las salidas 7, 11, 12 y 13 cuentan con ascensores directos a la calle. En la estación de Busan, las salidas 4 y 5 de la Línea 1 tienen ascensores a nivel de calle (y escaleras mecánicas en las salidas 6 y 7) que conectan en llano con la terminal KTX.',
+                FR: 'À la station Seomyeon (correspondance Lignes 1 et 2), les sorties 7, 11, 12 et 13 disposent d’ascenseurs directs vers la rue. À la gare de Busan, les sorties 4 et 5 de la Ligne 1 offrent des ascenseurs vers la rue (escalators aux sorties 6 et 7) reliés à plat au hall de la gare KTX.',
               }),
             },
             {
@@ -985,13 +985,13 @@ export function HomeOverviewSection({
                 FR: 'Q4. À quelle heure a lieu le spectacle de drones de Gwangalli et comment accéder à la Sky Capsule ?',
               }),
               a: pickLang(language, {
-                KR: '광안리 M 드론라이트쇼는 매주 토요일 저녁 2회(4~9월 20:00·22:00 / 10~3월 19:00·21:00) 무료로 열리며 2호선 광안역 3·5번 출구 엘리베이터에서 평지로 도보 7분 거리입니다. 해운대 블루라인파크 미포정거장은 해운대역 1·3번 출구 엘리베이터에서 구남로와 해변 데크길을 따라 단차 없이 이동할 수 있으며, 탑승장 내 승강기가 설치되어 있습니다.',
-                EN: 'The free Gwangalli M Drone Light Show runs every Saturday evening twice (20:00 & 22:00 Apr–Sep; 19:00 & 21:00 Oct–Mar)—take Line 2 Gwangan Station Exit 3 or 5 elevator for a flat 7-minute walk. For Haeundae Blueline Park Mipo Station, take Haeundae Station Exit 1 or 3 elevator and follow flat Gunam-ro and the beachfront wooden deck; Mipo Station has elevator access to the boarding platform.',
-                JA: '広安里Mドローンライトショーは毎週土曜夜に2回（4〜9月は20:00・22:00、10〜3月は19:00・21:00）無料開催され、2号線広安駅3・5番出口エレベーターから平坦な道で徒歩7分です。海雲台ブルーラインパーク尾浦停留場は海雲台駅1・3番出口エレベーターから亀南路と海辺デッキ経由で段差なしでアクセスでき、乗り場にもエレベーターがあります。',
-                ZH_TW: '廣安里 M 無人機秀每週六晚間免費演出兩場（4～9 月 20:00、22:00；10～3 月 19:00、21:00），從 2 號線廣安站 3・5 號出口電梯直走 7 分鐘即達。海雲台藍線公園尾浦站則可由海雲台站 1・3 號出口電梯沿龜南路與海濱木棧道平地前往，車站內設有電梯直達月台。',
-                ZH_CN: '广安里 M 无人机秀每周六晚免费演出两场（4～9 月 20:00、22:00；10～3 月 19:00、21:00），从 2 号线广安站 3・5 号出口直梯直行 7 分钟即达。海云台蓝线公园尾浦站可由海云台站 1・3 号出口直梯沿龟南路与海滨木栈道平地前往，站内设有电梯直达乘车层。',
-                ES: 'El show gratuito de drones en Gwangalli se realiza cada sábado por la noche (20:00 y 22:00 abr–sep; 19:00 y 21:00 oct–mar), a 7 minutos en llano desde el ascensor de la salida 3 o 5 de Gwangan. Para la estación Mipo del Sky Capsule, usa el ascensor de la salida 1 o 3 de Haeundae y camina por el paseo marítimo llano.',
-                FR: 'Le spectacle gratuit de drones à Gwangalli a lieu chaque samedi soir (20h et 22h avr–sep ; 19h et 21h oct–mar), à 7 minutes à plat de l’ascenseur des sorties 3 ou 5 de Gwangan. Pour la gare Mipo de la Sky Capsule, prenez l’ascenseur des sorties 1 ou 3 de Haeundae puis la promenade côtière plate.',
+                KR: '광안리 M 드론라이트쇼는 매주 토요일 저녁 2회(4~9월 20:00·22:00 / 10~3월 19:00·21:00) 무료로 열리며 2호선 광안역 5·6번 출구 엘리베이터(또는 금련산역 3·4번 출구 엘리베이터)에서 평지로 해변까지 이동할 수 있습니다. 해운대 블루라인파크 미포정거장은 해운대역 2·4·5·7번 출구 엘리베이터에서 구남로와 해변 데크길을 따라 단차 없이 이동할 수 있으며, 탑승장 내 승강기가 설치되어 있습니다.',
+                EN: 'The free Gwangalli M Drone Light Show runs every Saturday evening twice (20:00 & 22:00 Apr–Sep; 19:00 & 21:00 Oct–Mar)—take Line 2 Gwangan Station Exit 5 or 6 elevator (or Geumnyeonsan Station Exit 3 or 4 elevator) for a flat walk to the beach. For Haeundae Blueline Park Mipo Station, take Haeundae Station Exits 2, 4, 5, or 7 elevator and follow flat Gunam-ro and the beachfront wooden deck; Mipo Station has elevator access to the boarding platform.',
+                JA: '広安里Mドローンライトショーは毎週土曜夜に2回（4〜9月は20:00・22:00、10〜3月は19:00・21:00）無料開催され、2号線広安駅5・6番出口エレベーター（または金蓮山駅3・4番出口エレベーター）から平坦な道で海辺へ移動できます。海雲台ブルーラインパーク尾浦停留場は海雲台駅2・4・5・7番出口エレベーターから亀南路と海辺デッキ経由で段差なしでアクセスできます。',
+                ZH_TW: '廣安里 M 無人機秀每週六晚間免費演出兩場（4～9 月 20:00、22:00；10～3 月 19:00、21:00），從 2 號線廣安站 5・6 號出口電梯（或金蓮山站 3・4 號出口電梯）沿平地步行即達。海雲台藍線公園尾浦站則可由海雲台站 2・4・5・7 號出口電梯沿龜南路與海濱木棧道平地前往，車站內設有電梯直達月台。',
+                ZH_CN: '广安里 M 无人机秀每周六晚免费演出两场（4～9 月 20:00、22:00；10～3 月 19:00、21:00），从 2 号线广安站 5・6 号出口直梯（或金莲山站 3・4 号出口直梯）沿平地步行即达。海云台蓝线公园尾浦站可由海云台站 2・4・5・7 号出口直梯沿龟南路与海滨木栈道平地前往，站内设有电梯直达乘车层。',
+                ES: 'El show gratuito de drones en Gwangalli se realiza cada sábado por la noche (20:00 y 22:00 abr–sep; 19:00 y 21:00 oct–mar), con acceso llano desde el ascensor de las salidas 5 o 6 de Gwangan. Para la estación Mipo del Sky Capsule, usa el ascensor de las salidas 2, 4, 5 o 7 de Haeundae y camina por el paseo marítimo llano.',
+                FR: 'Le spectacle gratuit de drones à Gwangalli a lieu chaque samedi soir (20h et 22h avr–sep ; 19h et 21h oct–mar), avec accès plat depuis l’ascenseur des sorties 5 ou 6 de Gwangan. Pour la gare Mipo de la Sky Capsule, prenez l’ascenseur des sorties 2, 4, 5 ou 7 de Haeundae puis la promenade côtière plate.',
               }),
             },
           ].map((item, idx) => (

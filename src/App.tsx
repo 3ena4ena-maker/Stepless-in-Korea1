@@ -1025,9 +1025,12 @@ export default function App() {
     if (typeof document !== 'undefined' && document.body) {
       const adEligible = isAdEligibleScreen({
         currentTab,
+        searchViewMode,
+        selectedStationId,
         tipsSubPage,
         siteSubPage,
         selectedItineraryCategory,
+        explorationItemId,
         showPrivacyModal,
         showTermsModal,
         submittingReport,
@@ -1035,7 +1038,9 @@ export default function App() {
         geoLoading,
         isAdminMode,
       });
-      document.body.dataset.adEligible = adEligible ? 'true' : 'false';
+      const adEligibleFlag = adEligible ? 'true' : 'false';
+      document.body.dataset.adEligible = adEligibleFlag;
+      document.documentElement.dataset.adEligible = adEligibleFlag;
     }
 
     let pageTitle = pickLang(language, {
@@ -2282,8 +2287,12 @@ export default function App() {
 
   const adParams: AdEligibilityParams = {
     currentTab,
+    searchViewMode,
+    selectedStationId,
     tipsSubPage,
     siteSubPage,
+    selectedItineraryCategory,
+    explorationItemId,
     showPrivacyModal,
     showTermsModal,
     submittingReport,
@@ -2531,22 +2540,26 @@ export default function App() {
                 <div className="space-y-8 animate-fadeIn">
                   {/* Search Header */}
                   <div>
-                    <h2 className="text-2xl font-extrabold font-heading text-slate-800">
+                    <h1 className="text-2xl font-extrabold font-heading text-slate-800">
                       {pickLang(language, {
                         KR: '부산 지하철역 출구 정보 둘러보기',
                         EN: 'Subway Exit Information Index',
                         JA: '釜山地下鉄 駅・出口バリアフリー案内',
                         ZH_TW: '釜山地鐵站出口無障礙資訊總覽',
-                        ZH_CN: '釜山地铁站出口无障碍信息总览'
+                        ZH_CN: '釜山地铁站出口无障碍信息总览',
+                        ES: 'Índice de Salidas Accesibles del Metro de Busan',
+                        FR: 'Index des Sorties Accessibles du Métro de Busan',
                       })}
-                    </h2>
+                    </h1>
                     <p className="text-sm text-slate-500 mt-1">
                       {pickLang(language, {
-                        KR: '부산 핵심 주요역의 총 엘리베이터 수, 에스컬레이터 대수를 한눈에 비교하고 탐색해보세요.',
-                        EN: 'Analyze general escalators, elevator configurations across major transit sectors.',
+                        KR: '부산 핵심 주요 22개 역의 엘리베이터·에스컬레이터 출구 번호와 무장애 동선을 한눈에 비교하고 탐색해보세요.',
+                        EN: 'Compare elevator and escalator exit numbers and step-free pathways across 22 major Busan subway stations.',
                         JA: '釜山の主要22駅のエレベーター・エスカレーター・段差なし出口情報をひと目で比較・検索できます。',
                         ZH_TW: '一目了然比較並搜尋釜山 22 個主要地鐵站的電梯、電扶梯與無階梯出口資訊。',
-                        ZH_CN: '一目了然比较并搜索釜山 22 个主要地铁站的直梯、扶梯与无台阶出口信息。'
+                        ZH_CN: '一目了然比较并搜索釜山 22 个主要地铁站的直梯、扶梯与无台阶出口信息。',
+                        ES: 'Compara las salidas con ascensor, escaleras mecánicas y rutas sin escalones en las 22 principales estaciones del metro de Busan.',
+                        FR: 'Comparez les sorties avec ascenseur, escalators et parcours sans marche dans les 22 principales stations du métro de Busan.',
                       })}
                     </p>
 

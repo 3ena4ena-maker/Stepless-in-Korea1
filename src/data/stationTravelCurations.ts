@@ -58,10 +58,10 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
         hasEscalator: false
       },
       {
-        exitNum: '6번 출구',
-        targetTitle: 'KTX/SRT 부산역 2층 대합실 직통 환승 데크',
-        reason: '지하철 개찰구에서 나와 6번 출구 엘리베이터나 상하행 에스컬레이터를 타면 KTX 2층 대합실로 비나 계단 없이 곧바로 이동할 수 있습니다.',
-        hasElevator: true,
+        exitNum: '6번·7번 출구',
+        targetTitle: 'KTX/SRT 부산역 환승 통로 & 북항 보행 데크',
+        reason: '지하철 개찰구에서 나와 6번·7번 출구 에스컬레이터 및 KTX 연결 통로(승강기)를 이용하면 KTX 대합실로 곧바로 이동할 수 있습니다.',
+        hasElevator: false,
         hasEscalator: true
       }
     ],
@@ -74,10 +74,10 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
         hasEscalator: false
       },
       {
-        exitNum: 'Exit 6',
-        targetTitle: 'KTX / SRT Rail Station 2F Concourse Deck',
-        reason: 'Direct elevator and bidirectional escalators take you to the 2F high-speed rail concourse without walking through rain or stairs.',
-        hasElevator: true,
+        exitNum: 'Exits 6 & 7',
+        targetTitle: 'KTX / SRT Rail Station Concourse & Skywalk',
+        reason: 'Escalators and the direct underground KTX passage connect you to the high-speed rail station and North Port deck.',
+        hasElevator: false,
         hasEscalator: true
       }
     ],
@@ -98,7 +98,7 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
         step: 3,
         title: '목적지별 승강기 탑승',
         location: '출구 연결 통로',
-        desc: 'KTX 환승은 6번 출구 엘리베이터로, 광장/시내 이동은 4·5번 출구 엘리베이터를 이용해 지상으로 올라갑니다.'
+        desc: '광장·시내·KTX 지상 이동은 4·5번 출구 엘리베이터를, 에스컬레이터 환승은 6·7번 출구 통로를 이용합니다.'
       },
       {
         step: 4,
@@ -124,7 +124,7 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
         step: 3,
         title: 'Exit Elevator Boarding',
         location: 'Exit Corridors',
-        desc: 'Take Exit 6 elevator for KTX connection, or Exit 4/5 elevators for street level.'
+        desc: 'Take Exits 4 & 5 elevators for step-free street/plaza level, or Exits 6 & 7 escalators for KTX passage.'
       },
       {
         step: 4,
@@ -189,8 +189,8 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
 
   // 2. 서면역 (Seomyeon Station)
   seomyeon: {
-    introKo: '서면역은 부산 지하철 1호선과 2호선이 교차하는 최대의 환승 거점이자 상업 중심지입니다. 지하 1·2층의 거대한 지하상가 구조로 인해 자칫 출구를 헷갈리기 쉬우므로, 롯데백화점 방면 7번 출구 엘리베이터와 9·11번 출구 엘리베이터 위치를 숙지하는 것이 핵심입니다.',
-    introEn: 'Seomyeon Station is the central transfer hub connecting Line 1 and Line 2, surrounded by Busan’s biggest shopping and dining quarters. Due to the expansive multi-level underground mall, knowing Exit 7 and Exit 9/11 elevator locations is essential.',
+    introKo: '서면역은 부산 지하철 1호선과 2호선이 교차하는 최대의 환승 거점이자 상업 중심지입니다. 지하 1·2층의 거대한 지하상가 구조로 인해 자칫 출구를 헷갈리기 쉬우므로, 롯데백화점 방면 7번 출구 엘리베이터와 11·12·13번 출구 엘리베이터 위치를 숙지하는 것이 핵심입니다.',
+    introEn: 'Seomyeon Station is the central transfer hub connecting Line 1 and Line 2, surrounded by Busan’s biggest shopping and dining quarters. Due to the expansive multi-level underground mall, knowing Exits 7, 11, 12, and 13 elevator locations is essential.',
     stationRoleKo: '1·2호선 환승 중심지 & 젊음의 거리, 롯데백화점, 삼정타워 쇼핑의 메카',
     stationRoleEn: 'Core transfer intersection & hub for shopping malls, youth culture, and cafes',
     recommendedExitsExplanationKo: [
@@ -202,11 +202,11 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
         hasEscalator: false
       },
       {
-        exitNum: '9번·11번 사이 출구',
+        exitNum: '11번 출구',
         targetTitle: '영광도서 & 부전동 오피스 상권 방면',
-        reason: '도로 중앙 화단형 수직 엘리베이터로 서면 북측 방면을 단차 없이 이동할 수 있습니다.',
+        reason: '지상 수직 엘리베이터와 에스컬레이터가 모두 설치되어 있어 서면 북측 방면을 단차 없이 이동할 수 있습니다.',
         hasElevator: true,
-        hasEscalator: false
+        hasEscalator: true
       },
       {
         exitNum: '12번 출구',
@@ -232,11 +232,11 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
         hasEscalator: false
       },
       {
-        exitNum: 'Exits 9 & 11',
+        exitNum: 'Exit 11',
         targetTitle: 'Yeonggwang Bookstore & Northern District',
-        reason: 'Street median elevator offering seamless, step-free access to the northern business corridor.',
+        reason: 'Equipped with both a street elevator and escalator for seamless, step-free access to the northern corridor.',
         hasElevator: true,
-        hasEscalator: false
+        hasEscalator: true
       },
       {
         exitNum: 'Exit 12',
@@ -320,9 +320,9 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
       },
       {
         name: '🏢 삼정타워 복합문화몰',
-        tag: '도보 6분 · 1번 출구 에스컬레이터',
+        tag: '도보 6분 · 5번 출구 에스컬레이터 / 7번 엘리베이터',
         whyVisit: '쉑쉑버거, CGV, 다양한 엔터테인먼트 시설이 모여 있는 대형 쇼핑몰입니다.',
-        exitInfo: '1번 출구 방면'
+        exitInfo: '5·7번 출구 방면'
       }
     ],
     nearbyPlacesWithContextEn: [
@@ -340,17 +340,17 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
       },
       {
         name: '🏢 Samjung Tower Complex',
-        tag: '6 min walk · Exit 1 Escalator',
+        tag: '6 min walk · Exit 5 Escalator / Exit 7 Elevator',
         whyVisit: 'Multi-level lifestyle center housing Shake Shack, CGV cinema, and experiential entertainment.',
-        exitInfo: 'Exit 1 Direction'
+        exitInfo: 'Exits 5 & 7 Direction'
       }
     ]
   },
 
   // 3. 해운대역 (Haeundae Station)
   haeundae: {
-    introKo: '해운대역은 대한민국을 대표하는 해변인 해운대 해수욕장과 구남로 문화광장으로 이어지는 거점역입니다. 5번과 7번 출구 사이에 구남로 보행자 전용도로로 바로 이어지는 엘리베이터가 있어 유모차나 캐리어를 끌고 바다까지 편안하게 걸어갈 수 있습니다.',
-    introEn: 'Haeundae Station is the gateway to Korea’s most famous beach and the pedestrian-only Gunam-ro cultural avenue. The elevator between Exits 5 and 7 leads directly into Gunam-ro for a scenic, step-free stroll to the ocean.',
+    introKo: '해운대역은 대한민국을 대표하는 해변인 해운대 해수욕장과 구남로 문화광장으로 이어지는 거점역입니다. 5·7번 출구 사이 및 2·4번 출구 사이에 지상 보도로 바로 이어지는 수직 엘리베이터(2·4·5·7번 출구)가 있어 유모차나 캐리어를 끌고 바다까지 편안하게 걸어갈 수 있습니다.',
+    introEn: 'Haeundae Station is the gateway to Korea’s most famous beach and the pedestrian-only Gunam-ro cultural avenue. Ground vertical elevators at Exits 2, 4, 5, and 7 (between 2/4 and 5/7) lead directly to flat sidewalks for a step-free stroll to the ocean.',
     stationRoleKo: '해운대 해수욕장, 구남로 광장, 해운대 전통시장, 블루라인파크 관광의 출발점',
     stationRoleEn: 'Launchpad for Haeundae Beach, Gunam-ro street, traditional market, and coastal trains',
     recommendedExitsExplanationKo: [
@@ -362,11 +362,11 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
         hasEscalator: false
       },
       {
-        exitNum: '3번 출구',
-        targetTitle: '구 해운대역사 & 해리단길 카페거리 방면',
-        reason: '에스컬레이터와 지상 횡단로를 통해 해운대 뒤편의 감성 골목인 해리단길로 접근하기 편리합니다.',
-        hasElevator: false,
-        hasEscalator: true
+        exitNum: '2번·4번 사이 출구',
+        targetTitle: '구 해운대역사(해운대 플랫폼) & 해리단길 카페거리 방면',
+        reason: '지상 수직 엘리베이터로 올라와 평탄한 구 역사 광장 횡단로를 지나면 감성 골목인 해리단길로 단차 없이 접근할 수 있습니다.',
+        hasElevator: true,
+        hasEscalator: false
       }
     ],
     recommendedExitsExplanationEn: [
@@ -378,11 +378,11 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
         hasEscalator: false
       },
       {
-        exitNum: 'Exit 3',
-        targetTitle: 'Old Haeundae Station & Haeridan-gil',
-        reason: 'Escalator access toward the trendy boutique and cafe alleys behind the railway plaza.',
-        hasElevator: false,
-        hasEscalator: true
+        exitNum: 'Between Exits 2 & 4',
+        targetTitle: 'Old Haeundae Station Plaza & Haeridan-gil',
+        reason: 'Ground vertical elevator leading directly to the flat railway plaza toward Haeridan-gil cafe alleys.',
+        hasElevator: true,
+        hasEscalator: false
       }
     ],
     movementStepsKo: [
@@ -481,40 +481,40 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
 
   // 4. 광안역 (Gwangan Station)
   gwangan: {
-    introKo: '광안역은 광안대교 오션뷰와 광안리 해변 테마거리로 연결되는 2호선 대표 해양 관광 거점역입니다. 3번과 5번 출구 엘리베이터를 통해 지상으로 올라오면 해수욕장 중앙 광장과 드론쇼 관람 구역까지 완만한 보도로 이어집니다.',
-    introEn: 'Gwangan Station is the gateway to Gwangalli Beach, renowned for its panoramic Gwangan Bridge ocean view and weekend drone light shows. Exits 3 and 5 elevators provide smooth, step-free access to the beach center.',
+    introKo: '광안역은 광안대교 오션뷰와 광안리 해변 테마거리로 연결되는 2호선 대표 해양 관광 거점역입니다. 5번과 6번 출구 엘리베이터를 통해 지상으로 올라오면 해수욕장 중앙 광장과 드론쇼 관람 구역까지 완만한 보도로 이어집니다.',
+    introEn: 'Gwangan Station is the gateway to Gwangalli Beach, renowned for its panoramic Gwangan Bridge ocean view and weekend drone light shows. Exits 5 and 6 elevators provide smooth, step-free access to the beach center.',
     stationRoleKo: '광안리 해수욕장, 광안대교 야경 및 해변 카페·펍 테마거리 접근 거점',
     stationRoleEn: 'Access hub for Gwangalli Beach, Gwangan Bridge night views, and coastal cafes',
     recommendedExitsExplanationKo: [
       {
-        exitNum: '3번·5번 사이 출구',
-        targetTitle: '광안리 해변 테마거리 & 수영구 생활문화센터 방면',
-        reason: '광안리 해변 중앙 도로로 직결되는 지상 엘리베이터입니다. 캐리어와 유모차 통행 시 계단 없이 안전하게 지상 보도로 나갈 수 있습니다.',
+        exitNum: '5번 출구',
+        targetTitle: '광안리 해변 테마거리 & 해수욕장 중앙 방면',
+        reason: '광안리 해변 중앙 도로(광안로)로 직결되는 지상 엘리베이터입니다. 캐리어와 유모차 통행 시 계단 없이 안전하게 지상 보도로 나갈 수 있습니다.',
         hasElevator: true,
         hasEscalator: false
       },
       {
-        exitNum: '1번 출구',
-        targetTitle: '광안2동 행정복지센터 & 광안시장 방면',
-        reason: '광안교차로 북측 주거·상가 방면으로 연결되며 상하행 에스컬레이터가 완비되어 있습니다.',
-        hasElevator: false,
-        hasEscalator: true
+        exitNum: '6번 출구',
+        targetTitle: '광안역 북측 상가 & 수영구 생활문화센터 방면',
+        reason: '지상 수직 엘리베이터가 설치되어 있어 대합실에서 지상 인도까지 단차 없이 진출입할 수 있습니다.',
+        hasElevator: true,
+        hasEscalator: false
       }
     ],
     recommendedExitsExplanationEn: [
       {
-        exitNum: 'Between Exits 3 & 5',
+        exitNum: 'Exit 5',
         targetTitle: 'Gwangalli Beach Theme Street & Center',
         reason: 'Direct elevator leading to the central beach access street with smooth sidewalks all the way to the water.',
         hasElevator: true,
         hasEscalator: false
       },
       {
-        exitNum: 'Exit 1',
-        targetTitle: 'Gwangan-dong Community Center & Market',
-        reason: 'Bidirectional escalator access toward northern commercial and residential districts.',
-        hasElevator: false,
-        hasEscalator: true
+        exitNum: 'Exit 6',
+        targetTitle: 'Northern Commercial District & Community Center',
+        reason: 'Ground vertical elevator connecting the B1 concourse directly to street-level sidewalks.',
+        hasElevator: true,
+        hasEscalator: false
       }
     ],
     movementStepsKo: [
@@ -528,12 +528,12 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
         step: 2,
         title: '대합실 와이드 게이트 통과',
         location: '지하 1층 대합실',
-        desc: '광폭 개찰구를 통과한 후 3·5번 출구 방면 수직 엘리베이터로 이동합니다.'
+        desc: '광폭 개찰구를 통과한 후 5번·6번 출구 방면 수직 엘리베이터로 이동합니다.'
       },
       {
         step: 3,
         title: '지상 엘리베이터 탑승',
-        location: '3·5번 출구 승강기',
+        location: '5·6번 출구 승강기',
         desc: '엘리베이터를 타고 지상 1층 도로변 인도로 올라옵니다.'
       },
       {
@@ -554,12 +554,12 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
         step: 2,
         title: 'Wide Gate Passage',
         location: 'B1 Concourse',
-        desc: 'Pass through the wide turnstiles toward Exits 3 and 5.'
+        desc: 'Pass through the wide turnstiles toward Exits 5 and 6.'
       },
       {
         step: 3,
         title: 'Ground Elevator Ascent',
-        location: 'Exit 3/5 Elevator',
+        location: 'Exit 5/6 Elevator',
         desc: 'Ride the elevator up to street level.'
       },
       {
@@ -572,25 +572,25 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
     travelerTipsKo: {
       luggage: '대합실에 소형 50개, 대형 20개, 특대 10개의 물품보관함이 구비되어 있어 바다 산책 전 캐리어를 맡기기 좋습니다.',
       stroller: '광안로 보도는 정비가 잘 되어 있어 유모차 주행이 무난하며, 해변 산책로도 평탄한 보행 데크로 구성되어 있습니다.',
-      wheelchair: '광안리 해변로 진입 시 3·5번 출구 엘리베이터를 이용하시면 단차 없이 도로변으로 진입할 수 있습니다.',
+      wheelchair: '광안리 해변로 진입 시 5·6번 출구 엘리베이터를 이용하시면 단차 없이 도로변으로 진입할 수 있습니다.',
       mobility: '주말 드론쇼 관람 시간대에는 인파가 몰리므로 엘리베이터 탑승에 약간의 여유 시간을 두시길 권장합니다.'
     },
     travelerTipsEn: {
       luggage: 'Lockers (50 S, 20 L, 10 XL) in the concourse let you store heavy bags before exploring the beach.',
       stroller: 'Gwangan-ro sidewalk and the beachfront promenade are paved and flat, suitable for strollers.',
-      wheelchair: 'Take Exits 3/5 elevator to street level for a barrier-free route directly to the seaside.',
+      wheelchair: 'Take Exits 5/6 elevator to street level for a barrier-free route directly to the seaside.',
       mobility: 'Allow extra time for elevators on Saturday evenings when crowds gather for the drone shows.'
     },
     nearbyPlacesWithContextKo: [
       {
         name: '🌉 광안리 해수욕장 & 드론 라이트쇼',
-        tag: '도보 10분 · 3번·5번 출구 엘리베이터',
+        tag: '도보 10분 · 5번·6번 출구 엘리베이터',
         whyVisit: '광안대교의 다채로운 야경과 매주 토요일 밤 펼쳐지는 상설 드론쇼를 관람할 수 있습니다.',
-        exitInfo: '3·5번 출구 방면'
+        exitInfo: '5·6번 출구 방면'
       },
       {
         name: '☕ 광안리 해변 카페거리 & 펍',
-        tag: '도보 10분 · 3번·5번 출구',
+        tag: '도보 10분 · 5번·6번 출구',
         whyVisit: '바다를 마주보며 커피와 수제맥주를 즐길 수 있는 오션뷰 테라스 매장들이 밀집해 있습니다.',
         exitInfo: '해변로 일대'
       },
@@ -604,13 +604,13 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
     nearbyPlacesWithContextEn: [
       {
         name: '🌉 Gwangalli Beach & Drone Light Show',
-        tag: '10 min walk · Exit 3/5 Elevator',
+        tag: '10 min walk · Exit 5/6 Elevator',
         whyVisit: 'Spectacular views of Gwangan Diamond Bridge and weekly Saturday evening drone displays.',
-        exitInfo: 'Exits 3 & 5 Direction'
+        exitInfo: 'Exits 5 & 6 Direction'
       },
       {
         name: '☕ Gwangalli Oceanfront Cafe & Pub Street',
-        tag: '10 min walk · Exits 3 & 5',
+        tag: '10 min walk · Exits 5 & 6',
         whyVisit: 'Scenic terraces offering specialty coffee, craft beer, and panoramic sunset beach views.',
         exitInfo: 'Along Beach Road'
       },
@@ -625,38 +625,38 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
 
   // 5. 벡스코역 (Bexco Station)
   bexco: {
-    introKo: '벡스코역은 부산 지하철 2호선과 동해선 광역전철이 만나는 환승역이자, 국제 컨벤션 센터인 벡스코(BEXCO)와 센텀시티 문화 상권으로 이어지는 핵심 관문입니다. 7번과 9번 출구의 대형 엘리베이터를 이용하면 박람회장과 미술관까지 무거운 짐이나 전시 물품을 편안하게 운반할 수 있습니다.',
-    introEn: 'BEXCO Station is the major transfer interchange between Line 2 and the Donghae Line, serving the world-class BEXCO Exhibition Center and Centum City arts quarter. Exits 7 and 9 elevators provide direct step-free access to conventions and museums.',
+    introKo: '벡스코역은 부산 지하철 2호선과 동해선 광역전철이 만나는 환승역이자, 국제 컨벤션 센터인 벡스코(BEXCO)와 센텀시티 문화 상권으로 이어지는 핵심 관문입니다. 6번·7번 출구 및 2·4번 사이, 9·11번 사이의 대형 엘리베이터를 이용하면 박람회장과 미술관까지 무거운 짐이나 유모차를 편안하게 이동할 수 있습니다.',
+    introEn: 'BEXCO Station is the major transfer interchange between Line 2 and the Donghae Line, serving the world-class BEXCO Exhibition Center and Centum City arts quarter. Elevators at Exits 6, 7, between 2/4, and between 9/11 provide direct step-free access to conventions and museums.',
     stationRoleKo: '국제 박람회/전시(BEXCO), 시립미술관, 동해선 광역전철 환승의 중심',
     stationRoleEn: 'International exhibition hub (BEXCO), arts district, and Donghae commuter rail junction',
     recommendedExitsExplanationKo: [
       {
-        exitNum: '7번 출구',
+        exitNum: '7번 출구 · 9·11번 사이',
         targetTitle: '벡스코 제1전시장 & 오디토리움 방면',
         reason: '벡스코 제1전시장 야외 광장으로 직통 연결되는 광폭 엘리베이터입니다. 대형 캐리어와 휠체어가 가장 쾌적하게 이동할 수 있습니다.',
         hasElevator: true,
-        hasEscalator: false
+        hasEscalator: true
       },
       {
-        exitNum: '5번 출구',
+        exitNum: '6번 출구 · 2·4번 사이',
         targetTitle: '부산시립미술관 & 이우환공간 방면',
-        reason: '시립미술관 정문 및 조각 공원으로 연결되는 승강기로 문화 예술 관람객에게 최적입니다.',
+        reason: '시립미술관 및 조각 공원 방면 평지 보도로 연결되는 지상 승강기로 문화 예술 관람객에게 최적입니다.',
         hasElevator: true,
         hasEscalator: false
       }
     ],
     recommendedExitsExplanationEn: [
       {
-        exitNum: 'Exit 7',
+        exitNum: 'Exit 7 & Exits 9/11',
         targetTitle: 'BEXCO Main Exhibition Hall 1 & Auditorium',
         reason: 'Direct spacious elevator opening directly onto the BEXCO open-air plaza. Ideal for luggage and wheelchairs.',
         hasElevator: true,
-        hasEscalator: false
+        hasEscalator: true
       },
       {
-        exitNum: 'Exit 5',
+        exitNum: 'Exit 6 & Exits 2/4',
         targetTitle: 'Busan Museum of Art & Space Lee Ufan',
-        reason: 'Direct elevator leading to the museum entrance and sculpture garden.',
+        reason: 'Ground vertical elevators leading to the flat sidewalk toward the museum entrance and sculpture garden.',
         hasElevator: true,
         hasEscalator: false
       }
@@ -722,9 +722,9 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
       },
       {
         name: '🖼️ 부산시립미술관 & 이우환공간',
-        tag: '도보 4분 · 5번 출구 엘리베이터',
+        tag: '도보 4분 · 6번 출구 엘리베이터',
         whyVisit: '한국 현대 미술의 정수를 감상할 수 있는 미술관과 세계적인 거장 이우환 화백의 전용 전시 공간입니다.',
-        exitInfo: '5번 출구'
+        exitInfo: '6번 출구'
       },
       {
         name: '🏬 신세계백화점 센텀시티점 & 스파랜드',
@@ -742,9 +742,9 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
       },
       {
         name: '🖼️ Busan Museum of Art & Space Lee Ufan',
-        tag: '4 min walk · Exit 5 Elevator',
+        tag: '4 min walk · Exit 6 Elevator',
         whyVisit: 'Renowned modern art exhibitions and the dedicated pavilion of master artist Lee Ufan.',
-        exitInfo: 'Exit 5'
+        exitInfo: 'Exit 6'
       },
       {
         name: '🏬 Shinsegae Centum City & Spa Land',
@@ -2007,8 +2007,8 @@ export const STATION_CURATIONS: Record<string, StationCurationData> = {
 
   // 14. 다대포해수욕장역 (Dadaepo Beach Station)
   dadaepo: {
-    introKo: '다대포해수욕장역은 부산 지하철 1호선의 남서측 종착역으로, 환상적인 일몰과 세계 최대 규모의 ‘꿈의 낙조분수’, 고우니 생태길 목재 데크로 직결되는 거점역입니다. 1호선 종착역 특성상 승강장 깊이가 얕고, 1번·2번 출구의 엘리베이터와 상하행 에스컬레이터를 통해 해변공원 평지로 바로 진입할 수 있어 이동 편의성이 매우 뛰어납니다.',
-    introEn: 'Dadaepo Beach Station is the southwestern terminus of Metro Line 1, leading directly to golden sunsets, the Sunset Dream Fountain, and Gowuni Ecological Boardwalk. Due to its shallow depth, Exits 1 and 2 elevators and escalators offer immediate, barrier-free access to the beach park.',
+    introKo: '다대포해수욕장역은 부산 지하철 1호선의 남서측 종착역으로, 환상적인 일몰과 세계 최대 규모의 ‘꿈의 낙조분수’, 고우니 생태길 목재 데크로 직결되는 거점역입니다. 1호선 종착역 특성상 승강장 깊이가 얕고, 2번·3번·4번 출구의 엘리베이터와 1번·2번·4번 출구의 상하행 에스컬레이터를 통해 해변공원 평지로 바로 진입할 수 있어 이동 편의성이 매우 뛰어납니다.',
+    introEn: 'Dadaepo Beach Station is the southwestern terminus of Metro Line 1, leading directly to golden sunsets, the Sunset Dream Fountain, and Gowuni Ecological Boardwalk. Due to its shallow depth, Exits 2, 3, and 4 elevators and Exits 1, 2, and 4 escalators offer immediate, barrier-free access to the beach park.',
     stationRoleKo: '다대포 해수욕장·꿈의 낙조분수 및 고우니 생태길 직결 거점',
     stationRoleEn: 'Terminus for Dadaepo Beach, Sunset Fountain & Gowuni Wetlands',
     recommendedExitsExplanationKo: [

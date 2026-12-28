@@ -144,8 +144,8 @@ export const ITINERARY_TRAVEL_GUIDE_DATA: Record<string, ItineraryTravelGuideIte
         labelKo: '휠체어 / 보행약자',
         labelEn: 'Wheelchair / Accessible',
         icon: '♿',
-        reasonKo: '자갈치역 10번, 남포역 1번/7번 승강기 출구를 활용하면 원도심 주요 거리로 단차 없이 진입합니다.',
-        reasonEn: 'Utilize Jagalchi Station Exit 10 and Nampo Station Exits 1/7 elevators for seamless ground entrance.'
+        reasonKo: '자갈치역 3·6번 엘리베이터(10번 에스컬레이터), 남포역 4·8·10번 엘리베이터 출구를 활용하면 원도심 주요 거리로 단차 없이 진입합니다.',
+        reasonEn: 'Utilize Jagalchi Station Exits 3 & 6 elevators (Exit 10 escalator) and Nampo Station Exits 4, 8 & 10 elevators for seamless ground entrance.'
       },
       {
         type: 'MIN_WALK',
@@ -205,10 +205,10 @@ export const ITINERARY_TRAVEL_GUIDE_DATA: Record<string, ItineraryTravelGuideIte
       },
       {
         icon: 'Sunset',
-        titleKo: '광안역 3번 출구 엘리베이터',
-        titleEn: 'Gwangan Station Exit 3 Elevator',
-        descKo: '3번 출구 승강기로 지상 진입 후 해변 방향으로 600m 완만한 인도를 따라 내려가면 광안대교 수평선이 바로 나타납니다.',
-        descEn: 'Take Exit 3 elevator to the surface and follow the 600m level sidewalk down to the beachfront.'
+        titleKo: '광안역 5·6번 출구 엘리베이터',
+        titleEn: 'Gwangan Station Exits 5 & 6 Elevators',
+        descKo: '5·6번 출구 승강기로 지상 진입 후 해변 방향으로 600m 완만한 인도를 따라 내려가면 광안대교 수평선이 바로 나타납니다.',
+        descEn: 'Take Exit 5 or 6 elevator to the surface and follow the 600m level sidewalk down to the beachfront.'
       }
     ],
 
@@ -257,8 +257,8 @@ export const ITINERARY_TRAVEL_GUIDE_DATA: Record<string, ItineraryTravelGuideIte
         nameEn: 'Yongdusan Park & Busan Tower',
         connectionReasonKo: '남포동 광복로와 연결되어 있으며, 광복로에서 에스컬레이터로 올라가 원도심 파노라마 뷰를 볼 수 있습니다.',
         connectionReasonEn: 'Directly linked to Gwangbok-ro, accessible via escalators for panoramic downtown vistas.',
-        transitTipKo: '남포역 1번 출구에서 광복로 진입 후 수직 엘리베이터 타워 이용 권장',
-        transitTipEn: 'From Nampo Station Exit 1, use the vertical elevator tower inside the park.'
+        transitTipKo: '남포역 4번 엘리베이터(7번 에스컬레이터)에서 광복로 진입 후 수직 엘리베이터 타워 이용 권장',
+        transitTipEn: 'From Nampo Station Exit 4 elevator (or Exit 7 escalator), use the vertical elevator tower inside the park.'
       },
       {
         nameKo: '보수동 책방골목',
@@ -381,8 +381,8 @@ export const ITINERARY_TRAVEL_GUIDE_DATA: Record<string, ItineraryTravelGuideIte
         nameEn: 'Sasang Apple Outlet & Lotte Cinema',
         connectionReasonKo: '사상역 지하철과 직결되어 있어 산책 후 시원한 실내 쇼핑과 식사를 즐기기 좋습니다.',
         connectionReasonEn: 'Directly linked underground to Sasang Station for indoor shopping and dining after the walk.',
-        transitTipKo: '사상역 3번·5번 출구 지하 직결 통로 이용',
-        transitTipEn: 'Use Sasang Station Exits 3/5 direct indoor passages.'
+        transitTipKo: '사상역 3번·4번 출구 엘리베이터 및 지하 직결 통로 이용',
+        transitTipEn: 'Use Sasang Station Exits 3 & 4 elevators and direct indoor passages.'
       }
     ]
   },
@@ -469,10 +469,10 @@ export const ITINERARY_TRAVEL_GUIDE_DATA: Record<string, ItineraryTravelGuideIte
     steplessPoints: [
       {
         icon: 'Train',
-        titleKo: '동백역 1번 출구 ➔ 동백섬 무단차 직결',
-        titleEn: 'Dongbaek Station Exit 1 to Island',
-        descKo: '동백역 1번 출구 승강기를 이용해 웨스틴조선 방면으로 수평 보도를 따라가면 계단 없이 동백섬 순환 목재 데크로 연결됩니다.',
-        descEn: 'Take Dongbaek Exit 1 elevator down the level road toward Westin Chosun to join the flat circular boardwalk.'
+        titleKo: '동백역 4번 출구 ➔ 동백섬 무단차 직결',
+        titleEn: 'Dongbaek Station Exit 4 to Island',
+        descKo: '동백역 4번 출구 승강기를 이용해 웨스틴조선 방면으로 수평 보도를 따라가면 계단 없이 동백섬 순환 목재 데크로 연결됩니다.',
+        descEn: 'Take Dongbaek Exit 4 elevator down the level road toward Westin Chosun to join the flat circular boardwalk.'
       },
       {
         icon: 'Compass',
@@ -931,8 +931,8 @@ export const ITINERARY_TRAVEL_GUIDE_DATA: Record<string, ItineraryTravelGuideIte
         nameEn: 'Bujeon Market Food Alley',
         connectionReasonKo: '서면역 다음 정거장인 부전역 1번 출구에 위치한 동남권 최대 전통시장으로 곰장어와 죽 골목이 유명합니다.',
         connectionReasonEn: 'One station from Seomyeon, famous for fresh seafood snacks and porridge.',
-        transitTipKo: '1호선 부전역 1번 출구 엘리베이터 직결',
-        transitTipEn: 'Line 1 Bujeon Station Exit 1 elevator direct link.'
+        transitTipKo: '1호선 부전역 3·6번 출구 엘리베이터(부전몰 3·5번 에스컬레이터) 직결',
+        transitTipEn: 'Line 1 Bujeon Station Exits 3 & 6 elevators direct link.'
       }
     ]
   },
@@ -1091,10 +1091,10 @@ export const ITINERARY_TRAVEL_GUIDE_DATA: Record<string, ItineraryTravelGuideIte
     steplessPoints: [
       {
         icon: 'Train',
-        titleKo: '자갈치역 10번 출구 엘리베이터 직결',
-        titleEn: 'Jagalchi Station Exit 10 Elevator',
-        descKo: '자갈치역 10번 출구의 옥외 엘리베이터를 이용하면 자갈치시장 정문까지 완만한 평지로 이동할 수 있습니다.',
-        descEn: 'Outdoor elevator at Exit 10 provides flat, step-free access towards Jagalchi Market.'
+        titleKo: '자갈치역 3·6번 출구 엘리베이터 / 10번 에스컬레이터 직결',
+        titleEn: 'Jagalchi Station Exits 3 & 6 Elevators / Exit 10 Escalator',
+        descKo: '자갈치역 3·6번 출구 엘리베이터(또는 10번 출구 에스컬레이터)를 이용하면 자갈치시장 정문까지 완만한 평지로 이동할 수 있습니다.',
+        descEn: 'Elevators at Exits 3 & 6 (and Exit 10 escalator) provide flat, step-free access towards Jagalchi Market.'
       }
     ],
 

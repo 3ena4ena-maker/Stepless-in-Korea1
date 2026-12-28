@@ -519,8 +519,8 @@ const REGION_RECOMMENDATIONS: RegionDetail[] = [
         tagEn: 'Hot Spring Spa in Hotel Nongshim',
         addressKo: '부산 동래구 온천장로107번길 32 호텔농심',
         addressEn: 'Hotel Nongshim, 32, Oncheonjang-ro 107beon-gil, Dongnae-gu, Busan',
-        tipKo: '온천장역 1번 출구에서 육교 엘리베이터를 이용해 평지로 도보 약 5분 이동 가능하며 농심호텔 단지 내에 위치해 있습니다.',
-        tipEn: '5 mins walk from Oncheonjang Stn Exit 1 elevator, located inside Hotel Nongshim complex.',
+        tipKo: '온천장역 2층 대합실 연결 보행육교 엘리베이터(또는 3·7번 출구 엘리베이터)를 이용해 평지로 도보 약 5분 이동 가능하며 농심호텔 단지 내에 위치해 있습니다.',
+        tipEn: '5 mins walk from Oncheonjang Stn overpass elevator (or Exits 3 & 7 elevator), located inside Hotel Nongshim complex.',
         imageUrl: 'https://tong.visitkorea.or.kr/cms/resource/37/4090237_image2_1.jpg',
         isTourApi: true
       },
@@ -2250,20 +2250,21 @@ export default function BusanItinerariesView({
       {/* VIEW 1: TRAVEL TIPS HUB OVERVIEW (부산 여행에 대한 모든 것)                 */}
       {/* ========================================================================= */}
       {activeSection === 'SELECTION' && (
-        <div className="font-sans">
+        <div className="font-sans space-y-3 sm:space-y-4">
+          {/* Unified visible H1 across mobile & desktop viewports */}
+          <div className="space-y-1 sm:space-y-2 pt-0.5 text-left">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight">
+              {language === 'KR' ? '부산 여행을 더 편하게 (부산 여행 팁 허브)' : 'Busan Travel Guide & Transit Tips Hub'}
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 max-w-3xl leading-relaxed">
+              {language === 'KR'
+                ? '부산을 여행하기 전에 알아두면 좋은 대중교통 이용 팁부터 현지인이 추천하는 무장애 여행 코스, 축제 일정까지 한곳에서 확인하세요.'
+                : 'Everything you need before visiting Busan—from essential public transit rules to curated step-free itineraries and festival schedules.'}
+            </p>
+          </div>
+
           {/* [모바일 전용] 컴팩트 뷰: 스크롤 최소화, 부가설명 최소화, 박스 전체 클릭 즉시 이동, 하단 버튼 제거 */}
           <div className="md:hidden space-y-2.5 animate-fade-in text-left">
-            {/* Header Banner (모바일 최소화) */}
-            <div className="space-y-0.5 pt-0.5 pb-0.5 text-left">
-              <h2 className="text-lg font-black text-[#11161B] tracking-tight">
-                {language === 'KR' ? '부산 여행 팁 허브' : 'Busan Travel Tips Hub'}
-              </h2>
-              <p className="text-xs text-[#4A5568]">
-                {language === 'KR' 
-                  ? '대중교통 이용 팁, 추천 여행 코스, 축제 일정을 확인하세요.' 
-                  : 'Essential public transit tips, recommended courses, and event schedules.'}
-              </p>
-            </div>
 
             {/* 4 Compact Category Cards (2x2 Grid) */}
             <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
@@ -2386,17 +2387,6 @@ export default function BusanItinerariesView({
 
           {/* [웹/데스크톱 전용] Image 2 원본 화면 100% 동일 복구 */}
           <div className="hidden md:block space-y-4 sm:space-y-5 animate-fade-in text-left">
-            {/* Header Banner */}
-            <div className="space-y-2 pt-1 text-left">
-              <h1 className="text-2xl lg:text-3xl font-black text-slate-900 tracking-tight">
-                {language === 'KR' ? '부산 여행을 더 편하게' : 'Make Your Busan Trip Easier'}
-              </h1>
-              <p className="text-sm text-slate-500 max-w-3xl leading-relaxed">
-                {language === 'KR' 
-                  ? '부산을 여행하기 전에 알아두면 좋은 정보부터 현지인이 추천하는 여행 코스까지 한곳에서 확인하세요.' 
-                  : 'Everything you need before visiting Busan—from essential transit tips to curated local itineraries.'}
-              </p>
-            </div>
 
             {/* 2x2 Grid */}
             <div className="grid grid-cols-2 gap-4 sm:gap-5">
@@ -2894,6 +2884,16 @@ export default function BusanItinerariesView({
               {/* [모바일 전용] 4열 2행 (ㅁㅁㅁㅁ / ㅁㅁㅁㅁ) 컴팩트 그리드: 부가설명 없이 한 화면에 전체 표시 */}
               <div className="space-y-2 py-1">
                 {/* 시안 A: 에디토리얼 오픈 그리드 (상단 세이지 그린 #8EA85E 바 + 4열×2행 미니멀 라인 드로잉 + 상하 가로선) */}
+                <div className="mb-3 text-left">
+                  <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight font-heading">
+                    {language === 'KR' ? '부산 테마별 · 일정별 추천 여행 코스' : 'Busan Recommended Travel Courses'}
+                  </h1>
+                  <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+                    {language === 'KR'
+                      ? '식도락·박물관·전통시장·핵심 명소 및 당일치기~4박 5일 무장애 추천 동선'
+                      : 'Curated step-free itineraries by theme and trip duration (1 to 5 days)'}
+                  </p>
+                </div>
                 <div className="bg-[#8EA85E] text-white px-5 py-2.5 rounded-lg flex items-center justify-between shadow-2xs">
                   <span className="text-xs font-extrabold tracking-[0.14em] uppercase">CATEGORIES · 08</span>
                   <span className="text-xs font-medium text-white/95">
@@ -3647,16 +3647,11 @@ export default function BusanItinerariesView({
                   {isScheduleActive && (
                     <div className="space-y-5 animate-fade-in text-left">
                       {/* Main Header with line icon */}
-                      <div className="space-y-2 border-b border-slate-200 pb-5 text-left">
-                        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-                          <Calendar className="w-7 h-7 sm:w-8 sm:h-8 text-[#8EA85E] shrink-0" />
-                          <span>{language === 'KR' ? '일정별 여행' : 'Itinerary Travel'}</span>
-                        </h2>
-                        <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl empty:hidden">
-                          {language === 'KR'
-                            ? ''
-                            : ''}
-                        </p>
+                      <div className="space-y-2 border-b border-slate-200 pb-4 text-left">
+                        <div className="text-sm sm:text-base font-extrabold text-[#5B7332] tracking-tight flex items-center gap-2">
+                          <Calendar className="w-5 h-5 text-[#8EA85E] shrink-0" />
+                          <span>{language === 'KR' ? '일정별 여행 코스' : 'Itineraries by Duration'}</span>
+                        </div>
                       </div>
 
                       {/* Category Filter Pills: 당일치기 | 1박 | 2박 | 3박 */}
@@ -3750,10 +3745,10 @@ export default function BusanItinerariesView({
                       {/* Sub-course Title with line icon & course tabs */}
                       <div className="space-y-3 text-left pt-1">
                         <div className="space-y-1 text-left">
-                          <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                          <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                             <Compass className="w-5 h-5 sm:w-6 sm:h-6 text-[#8EA85E] shrink-0" />
                             <span>{language === 'KR' ? (currentCourse.id === 'itinerary-day-coffee-tour' ? '당일치기 코스 (부산 스페셜티 커피투어)' : '당일치기 코스') : (currentCourse.id === 'itinerary-day-coffee-tour' ? '1-Day Course (Busan Specialty Coffee Tour)' : '1-Day Course')}</span>
-                          </h3>
+                          </h1>
                           <p className="hidden">
                             {language === 'KR'
                               ? ''
@@ -3847,10 +3842,10 @@ export default function BusanItinerariesView({
                   <div className="space-y-6 animate-fade-in text-left">
                     {/* Sub-course Title with line icon */}
                     <div className="space-y-1 text-left pt-1">
-                      <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                      <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                         <Compass className="w-5 h-5 sm:w-6 sm:h-6 text-[#8EA85E] shrink-0" />
                         <span>{language === 'KR' ? '1박 2일 코스' : '1 Night 2 Days Course'}</span>
-                      </h3>
+                      </h1>
                       <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl empty:hidden">
                         {language === 'KR'
                           ? ''
@@ -3980,10 +3975,10 @@ export default function BusanItinerariesView({
                   <div className="space-y-6 animate-fade-in text-left">
                     {/* Sub-course Title with line icon */}
                     <div className="space-y-1 text-left pt-1">
-                      <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                      <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                         <Compass className="w-5 h-5 sm:w-6 sm:h-6 text-[#8EA85E] shrink-0" />
                         <span>{language === 'KR' ? '2박 3일 코스' : '2 Nights 3 Days Course'}</span>
-                      </h3>
+                      </h1>
                       <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl empty:hidden">
                         {language === 'KR'
                           ? ''
@@ -4079,10 +4074,10 @@ export default function BusanItinerariesView({
                   <div className="space-y-6 animate-fade-in text-left">
                     {/* Sub-course Title with line icon */}
                     <div className="space-y-1 text-left pt-1">
-                      <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                      <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                         <Compass className="w-5 h-5 sm:w-6 sm:h-6 text-[#8EA85E] shrink-0" />
                         <span>{language === 'KR' ? '3박 4일 코스' : '3 Nights 4 Days Course'}</span>
-                      </h3>
+                      </h1>
                       <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl empty:hidden">
                         {language === 'KR'
                           ? ''
@@ -4167,9 +4162,9 @@ export default function BusanItinerariesView({
                   <div className="space-y-6 animate-fade-in text-left">
                     {/* Header */}
                     <div className="space-y-2 border-b border-slate-200 pb-5 text-left">
-                      <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                      <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                         {language === 'KR' ? '4박 5일 코스' : '4 Nights 5 Days Course'}
-                      </h2>
+                      </h1>
                       <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl empty:hidden">
                         {language === 'KR'
                           ? ''
@@ -4465,10 +4460,10 @@ export default function BusanItinerariesView({
                   <div className="space-y-6 animate-fade-in text-left">
                     {/* Header */}
                     <div className="space-y-2 border-b border-slate-200 pb-5 text-left">
-                      <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+                      <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
                         <Utensils className="w-7 h-7 sm:w-8 sm:h-8 text-[#8EA85E] shrink-0" />
                         <span>{language === 'KR' ? '식도락 여행' : 'Gourmet Tour'}</span>
-                      </h2>
+                      </h1>
                       <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl empty:hidden">
                         {language === 'KR'
                           ? '현지인이 검증한 대표 맛집부터 감성 카페, 전통시장 및 명물 디저트까지 만나보세요.'
@@ -4943,10 +4938,10 @@ case 'EXPERIENCE': {
                   <div className="space-y-6 animate-fade-in text-left">
                     {/* Header */}
                     <div className="space-y-2 border-b border-slate-200 pb-5 text-left">
-                      <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+                      <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
                         <Compass className="w-7 h-7 sm:w-8 sm:h-8 text-[#8EA85E] shrink-0" />
                         <span>{language === 'KR' ? '체험 & 박물관' : 'Museums & Experiences'}</span>
-                      </h2>
+                      </h1>
                       <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl empty:hidden">
                         {language === 'KR'
                           ? '날씨에 구애받지 않고 편안하게 즐기는 다채로운 전시와 문화공간을 만나보세요.'
@@ -5457,10 +5452,10 @@ case 'EXPERIENCE': {
                   <div className="space-y-6 animate-fade-in text-left">
                     {/* Header */}
                     <div className="space-y-2 border-b border-slate-200 pb-5 text-left">
-                      <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+                      <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
                         <Store className="w-7 h-7 sm:w-8 sm:h-8 text-[#8EA85E] shrink-0" />
                         <span>{language === 'KR' ? '부산 전통시장' : 'Busan Traditional Markets'}</span>
-                      </h2>
+                      </h1>
                       <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl empty:hidden">
                         {language === 'KR'
                           ? '전통시장에는 정해진 날짜에 열리는 ‘장날’이 있으며, 5일장은 5일에 한 번(특정 날짜 끝자리) 더 큰 장터가 열립니다. 시장마다 열리는 장날이 다르니 미리 확인하고 방문하시면 더욱 활기차고 재미있게 즐기실 수 있습니다.'
@@ -5843,10 +5838,10 @@ case 'EXPERIENCE': {
                   <div className="space-y-6 animate-fade-in text-left">
                     {/* Header with Line Icon */}
                     <div className="space-y-2 border-b border-slate-200 pb-5 text-left">
-                      <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+                      <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
                         <Train className="w-7 h-7 sm:w-8 sm:h-8 text-[#8EA85E] shrink-0 stroke-[2.2]" />
                         <span>{language === 'KR' ? '부산 도시철도 코스' : 'Busan Metro Course'}</span>
-                      </h2>
+                      </h1>
                       <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl empty:hidden">
                         {language === 'KR'
                           ? '지하철 1·2호선 노선축을 따라 역세권 명소와 맛집을 한눈에 둘러보는 코스입니다.'
@@ -6164,10 +6159,10 @@ case 'EXPERIENCE': {
                   <div className="space-y-6 animate-fade-in text-left">
                     {/* Header with Landmark Icon */}
                     <div className="space-y-2 border-b border-slate-200 pb-5 text-left">
-                      <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
+                      <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
                         <Landmark className="w-7 h-7 sm:w-8 sm:h-8 text-[#8EA85E] shrink-0" />
                         <span>{language === 'KR' ? '부산 명소' : 'Busan Attractions'}</span>
-                      </h2>
+                      </h1>
                       <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl empty:hidden">
                         {language === 'KR'
                           ? '해동 용궁사, 해광사 용왕단, 이기대 해안산책로, 태종대, 황령산전망대, 부산용두산공원, 영도대교, 보수동책방골목 등 부산을 대표하는 핵심 명소를 만나보세요.'
@@ -6405,18 +6400,33 @@ case 'EXPERIENCE': {
           {/* Header Bar (Borderless with clean line icon) */}
           <div className="space-y-1.5 border-b border-slate-200 pb-4 text-left">
             <div className="flex flex-col gap-1.5">
-              <h2 className="text-xl sm:text-2xl font-heading font-black text-slate-900 flex items-center gap-2.5 shrink-0 tracking-tight">
-                <svg className="w-6 h-6 sm:w-7 sm:h-7 stroke-[#8EA85E] shrink-0" viewBox="0 0 24 24" fill="none" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="4" y="3" width="16" height="15" rx="3" />
-                  <path d="M4 11h16" />
-                  <path d="M12 3v8" />
-                  <circle cx="8.5" cy="14.5" r="1" />
-                  <circle cx="15.5" cy="14.5" r="1" />
-                  <path d="M7 18l-2 3" />
-                  <path d="M17 18l2 3" />
-                </svg>
-                <span>{language === 'KR' ? '부산 대중교통 이용 팁' : 'Busan Public Transit Guide'}</span>
-              </h2>
+              {transitSection === 'SUBMENU' ? (
+                <h1 className="text-xl sm:text-2xl font-heading font-black text-slate-900 flex items-center gap-2.5 shrink-0 tracking-tight">
+                  <svg className="w-6 h-6 sm:w-7 sm:h-7 stroke-[#8EA85E] shrink-0" viewBox="0 0 24 24" fill="none" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="4" y="3" width="16" height="15" rx="3" />
+                    <path d="M4 11h16" />
+                    <path d="M12 3v8" />
+                    <circle cx="8.5" cy="14.5" r="1" />
+                    <circle cx="15.5" cy="14.5" r="1" />
+                    <path d="M7 18l-2 3" />
+                    <path d="M17 18l2 3" />
+                  </svg>
+                  <span>{language === 'KR' ? '부산 대중교통 이용 팁' : 'Busan Public Transit Guide'}</span>
+                </h1>
+              ) : (
+                <div className="text-xl sm:text-2xl font-heading font-black text-slate-900 flex items-center gap-2.5 shrink-0 tracking-tight">
+                  <svg className="w-6 h-6 sm:w-7 sm:h-7 stroke-[#8EA85E] shrink-0" viewBox="0 0 24 24" fill="none" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="4" y="3" width="16" height="15" rx="3" />
+                    <path d="M4 11h16" />
+                    <path d="M12 3v8" />
+                    <circle cx="8.5" cy="14.5" r="1" />
+                    <circle cx="15.5" cy="14.5" r="1" />
+                    <path d="M7 18l-2 3" />
+                    <path d="M17 18l2 3" />
+                  </svg>
+                  <span>{language === 'KR' ? '부산 대중교통 이용 팁' : 'Busan Public Transit Guide'}</span>
+                </div>
+              )}
               <p className="text-xs sm:text-sm text-slate-500 font-medium">
                 {language === 'KR' 
                   ? '현지인이 전수하는 최신 대중교통 할인 정책과 무료 환승 완전 정복 가이드' 
@@ -9610,9 +9620,15 @@ case 'EXPERIENCE': {
           <div className="space-y-1.5 text-left pt-1">
             <div className="flex items-center gap-2.5">
               <Compass className="w-6 h-6 text-[#8EA85E] shrink-0 stroke-[2.2]" />
-              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">
-                {language === 'KR' ? '부산 탐구생활' : 'Busan Exploration'}
-              </h1>
+              {selectedExplorationItem ? (
+                <div className="text-lg sm:text-xl font-black text-slate-700 tracking-tight font-heading">
+                  {language === 'KR' ? '부산 탐구생활' : 'Busan Exploration'}
+                </div>
+              ) : (
+                <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-heading">
+                  {language === 'KR' ? '부산 탐구생활' : 'Busan Exploration'}
+                </h1>
+              )}
             </div>
             <p className="text-xs sm:text-sm text-slate-500 font-medium">
               {language === 'KR' ? '로컬만이 아는 꿀팁부터 요즘 핫한 부산 소식까지!' : 'Local hacks & trending Busan news'}
@@ -9721,6 +9737,24 @@ case 'EXPERIENCE': {
                       </div>
                     </div>
 
+                    {/* Item 2.5: 지하철 반대편 승강장 실수 시 10분 내 무료 재진입 */}
+                    <div
+                      onClick={() => handleSelectExplorationItem('metro-reentry')}
+                      className="group p-4 rounded-xl border border-slate-100 hover:border-[#8EA85E] bg-[#FAF9F6] hover:bg-white hover:shadow-md transition-all duration-200 cursor-pointer"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-[#0A2540] transition-colors leading-snug">
+                          {language === 'KR'
+                            ? '부산 지하철 반대편 승강장 실수 시 10분 내 무료 재진입 팁'
+                            : 'Busan Subway 10-Minute Free Same-Station Re-Entry Rule'}
+                        </h3>
+                        <div className="flex items-center text-xs font-bold text-slate-400 group-hover:text-[#8EA85E] transition-colors shrink-0">
+                          <span>{language === 'KR' ? '자세히 보기' : 'Details'}</span>
+                          <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </div>
+                    </div>
+
                     {/* Item 3: 5초 한국어 발음 치트키 */}
                     <div
                       onClick={() => handleSelectExplorationItem('korean-cheat-codes')}
@@ -9788,11 +9822,11 @@ case 'EXPERIENCE': {
                   <div className="space-y-2.5">
                     <div className="flex items-center gap-2">
                       <Train className="w-5 h-5 text-[#8EA85E] shrink-0 stroke-[2.2]" />
-                      <h3 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
+                      <h1 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
                         {language === 'KR'
                           ? '2027년 4월 1일 부전~마산 복선전철 부분 개통 예정 안내'
                           : 'Bujeon–Masan Double-Track Railway Partial Opening Guide (April 1, 2027)'}
-                      </h3>
+                      </h1>
                     </div>
                     <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
                       {language === 'KR'
@@ -9874,11 +9908,11 @@ case 'EXPERIENCE': {
                   <div className="space-y-2.5">
                     <div className="flex items-center gap-2">
                       <Theater className="w-5 h-5 text-[#8EA85E] shrink-0 stroke-[2.2]" />
-                      <h3 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
+                      <h1 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
                         {language === 'KR'
                           ? '북항의 새로운 문화 랜드마크! 부산오페라하우스 2027년 시범공연 예정'
                           : 'Busan Opera House Scheduled for 2027 Trial Performances: New North Port Landmark'}
-                      </h3>
+                      </h1>
                     </div>
                     <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
                       {language === 'KR'
@@ -9964,9 +9998,9 @@ case 'EXPERIENCE': {
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
                       <Luggage className="w-5 h-5 text-[#8EA85E] shrink-0 stroke-[2.2]" />
-                      <h3 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
+                      <h1 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
                         {language === 'KR' ? '부산에서 무료로 짐 맡길 수 있는 곳이 있다고요?' : 'Free Luggage Storage in Busan?'}
-                      </h3>
+                      </h1>
                     </div>
                     <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
                       {language === 'KR'
@@ -10203,9 +10237,9 @@ case 'EXPERIENCE': {
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
                       <Users className="w-5 h-5 text-[#8EA85E] shrink-0 stroke-[2.2]" />
-                      <h3 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
+                      <h1 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
                         {language === 'KR' ? '보행 약자 & 가족을 위한 유모차 / 휠체어 무료 대여소' : 'Free Stroller & Wheelchair Rental Locations'}
-                      </h3>
+                      </h1>
                     </div>
                     <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
                       {language === 'KR'
@@ -10434,17 +10468,115 @@ case 'EXPERIENCE': {
                 </div>
               )}
 
+              {/* 6. 부산 지하철 반대편 승강장 실수 시 10분 내 무료 재진입 DETAIL */}
+              {selectedExplorationItem === 'metro-reentry' && (
+                <div className="bg-white border border-[#E5E2DC] rounded-2xl p-5 sm:p-8 space-y-6 shadow-2xs">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-2">
+                      <Train className="w-5 h-5 text-[#8EA85E] shrink-0 stroke-[2.2]" />
+                      <h1 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
+                        {language === 'KR'
+                          ? '부산 지하철 반대편 승강장 실수 시 10분 내 무료 재진입 가이드'
+                          : 'Busan Subway 10-Minute Free Same-Station Re-Entry Guide'}
+                      </h1>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
+                      {language === 'KR'
+                        ? '엘리베이터를 타고 내려왔는데 반대 방향 승강장이어서 당황하셨나요? 부산 도시철도 1~4호선에서는 상대식 승강장 개찰구를 잘못 진입했거나 대합실 화장실을 다녀올 때, 동일 역에서 10분 이내에 퇴장 후 재입장하면 기본운임이 추가 차감되지 않는 무료 재진입 제도를 운영하고 있습니다.'
+                        : 'Took the elevator down only to realize you entered the wrong direction platform? On Busan Subway Lines 1–4, if you tap out and tap back into the opposite gate at the same station within 10 minutes, no extra base fare is charged.'}
+                    </p>
+                  </div>
+
+                  {/* 핵심 요약 바 */}
+                  <div className="flex items-center gap-2 flex-wrap text-xs sm:text-sm py-2.5 px-3.5 bg-[#FAF9F6] rounded-xl border border-[#E5E2DC]">
+                    <span className="font-extrabold text-[#0A2540]">
+                      {language === 'KR' ? '적용 노선:' : 'Eligible Lines:'}
+                    </span>
+                    <span className="font-bold text-[#5B7332]">
+                      {language === 'KR'
+                        ? '부산 도시철도 1·2·3·4호선 (선불·후불 교통카드 1인 1카드 기준)'
+                        : 'Busan Subway Lines 1–4 (Prepaid & Postpaid Transit Cards, 1 rider per card)'}
+                    </span>
+                  </div>
+
+                  <div className="space-y-6 pt-1 text-xs sm:text-sm text-[#4A5568] leading-relaxed">
+                    {/* 1. 이용 방법 3단계 */}
+                    <div className="space-y-2 border-b border-slate-100 pb-5">
+                      <h2 className="font-extrabold text-base sm:text-lg text-[#0A2540] flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-[#8EA85E] shrink-0" />
+                        <span>{language === 'KR' ? '추가 요금 0원으로 반대편 승강장 건너가는 방법' : 'How to Switch Platforms for 0 KRW'}</span>
+                      </h2>
+                      <ol className="space-y-2 pl-3.5 border-l-2 border-slate-200 list-decimal list-inside">
+                        <li>
+                          <strong className="text-slate-800">{language === 'KR' ? '개찰구 하차 태그' : 'Tap Out at the Same Gate'}:</strong>{' '}
+                          {language === 'KR'
+                            ? '호출 벨을 누를 필요 없이, 유모차·휠체어 전용 넓은 개찰구(플랩 게이트)에 들어올 때 찍었던 교통카드를 그대로 태그하고 대합실로 나옵니다.'
+                            : 'Simply tap the same transit card at the wide barrier-free gate to exit back into the concourse.'}
+                        </li>
+                        <li>
+                          <strong className="text-slate-800">{language === 'KR' ? '10분 이내 반대편 개찰구 재태그' : 'Re-Enter Within 10 Minutes'}:</strong>{' '}
+                          {language === 'KR'
+                            ? '최초 입장 태그 시점으로부터 10분 이내에 동일 역의 반대 방향 개찰구에 카드를 다시 태그하면 추가 요금(0원)으로 무료 재진입 처리됩니다.'
+                            : 'Tap into the opposite direction gate at the exact same station within 10 minutes of your initial tap—the turnstile displays 0 KRW transfer.'}
+                        </li>
+                        <li>
+                          <strong className="text-slate-800">{language === 'KR' ? '대합실 장애인 화장실 이용 시에도 동일 적용' : 'Restroom Visits Included'}:</strong>{' '}
+                          {language === 'KR'
+                            ? '개찰구 바깥 대합실에 위치한 장애인·가족 화장실을 급히 이용하고 10분 안에 다시 들어올 때도 동일하게 1회 무료 재진입이 적용됩니다.'
+                            : 'This rule also works if you need to exit briefly to use an accessible restroom located outside the fare gates.'}
+                        </li>
+                      </ol>
+                    </div>
+
+                    {/* 2. 꼭 기억해야 할 예외 및 주의사항 */}
+                    <div className="space-y-2 border-b border-slate-100 pb-5">
+                      <h2 className="font-extrabold text-base sm:text-lg text-[#0A2540] flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-[#8EA85E] shrink-0" />
+                        <span>{language === 'KR' ? '무료 재진입 적용 조건 및 예외 사항' : 'Important Conditions & Exceptions'}</span>
+                      </h2>
+                      <ul className="space-y-2 pl-3.5 border-l-2 border-slate-200">
+                        <li>
+                          <strong className="text-slate-800">{language === 'KR' ? '1회 한정 & 환승 횟수 차감' : 'Once Per Entry & Counts as 1 Transfer'}:</strong>{' '}
+                          {language === 'KR'
+                            ? '동일 역 무료 재진입은 1회만 인정되며 대중교통 환승 횟수(최대 2회) 중 1회가 사용되므로, 직전에 버스를 2번 갈아타고 지하철에 탄 경우에는 기본요금이 부과될 수 있습니다.'
+                            : 'Applies once per entry and uses 1 of your 2 free transit transfer slots.'}
+                        </li>
+                        <li>
+                          <strong className="text-slate-800">{language === 'KR' ? '1회용 승차권 · 다인승 결제 제외' : 'Single-Journey Tickets Excluded'}:</strong>{' '}
+                          {language === 'KR'
+                            ? '1회용 종이·QR 승차권이나 카드 1장으로 여러 명 요금을 함께 결제한 경우, 또는 10분이 초과된 경우에는 혜택이 적용되지 않습니다.'
+                            : 'Single-journey tickets, multi-passenger taps on a single card, and re-entries after 10 minutes are excluded.'}
+                        </li>
+                      </ul>
+                    </div>
+
+                    {/* 3. 상대식 승강장 주요 역 안내 */}
+                    <div className="space-y-2">
+                      <h2 className="font-extrabold text-base sm:text-lg text-[#0A2540] flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-[#8EA85E] shrink-0" />
+                        <span>{language === 'KR' ? '방향 확인이 꼭 필요한 부산 대표 상대식 승강장 역' : 'Major Side-Platform Stations to Watch in Busan'}</span>
+                      </h2>
+                      <p className="pl-3.5 border-l-2 border-slate-200">
+                        {language === 'KR'
+                          ? '1호선 부산역·중앙역·남포역·자갈치역·토성역(노포 방면 vs 다대포해수욕장 방면)과 2호선 해운대역·광안역·금련산역·센텀시티역(장산 방면 vs 양산 방면)은 상·하행 승강장과 엘리베이터가 분리되어 있으니 대합실 엘리베이터 탑승 전 행선지 안내판을 먼저 확인하세요.'
+                          : 'Line 1 (Busan Station, Jungang, Nampo, Jagalchi, Toseong) and Line 2 (Haeundae, Gwangan, Geumnyeonsan, Centum City) have separated side platforms—always check the terminal direction sign before boarding the concourse elevator.'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* 3. 5초 한국어 발음 치트키 DETAIL */}
-              {(selectedExplorationItem === 'korean-cheat-codes' || selectedExplorationItem === 'metro-reentry') && (
+              {selectedExplorationItem === 'korean-cheat-codes' && (
                 <div className="bg-white border border-[#E5E2DC] rounded-2xl p-5 sm:p-7 space-y-6 shadow-2xs">
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-5 h-5 text-[#8EA85E] shrink-0 stroke-[2.2]" />
-                      <h3 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
+                      <h1 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
                         {language === 'KR'
                           ? '5초 만에 끝내는 한국어 발음 치트키 😂'
                           : 'How I teach Korean to my American friends in 5 seconds!! Korean pronunciation cheat codes 😂'}
-                      </h3>
+                      </h1>
                     </div>
                     <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
                       {language === 'KR'

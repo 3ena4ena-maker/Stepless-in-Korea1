@@ -21,12 +21,11 @@ export function SiteIntroductionView({
   React.useEffect(() => {
     setActiveSubTab(initialPage);
     if (initialPage !== 'about') {
-      setTimeout(() => {
-        const navEl = document.getElementById('site-intro-nav');
-        if (navEl) {
-          navEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 100);
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch {
+        window.scrollTo(0, 0);
+      }
     }
   }, [initialPage]);
 
@@ -128,11 +127,10 @@ export function SiteIntroductionView({
     setActiveSubTab(tabId);
     onSubTabChange?.(tabId);
     setIsMobileMoreOpen(false);
-    if (tabId !== 'about') {
-      const navEl = document.getElementById('site-intro-nav');
-      if (navEl) {
-        navEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch {
+      window.scrollTo(0, 0);
     }
   };
 
@@ -141,13 +139,133 @@ export function SiteIntroductionView({
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8 py-3 sm:py-6 text-left animate-fade-in" id="site-intro-container">
-      
-      {/* 1. 소개글 (Site Introduction & Operator Story - Always at Top) */}
+      {/* 1. 카테고리 네비게이션 (항상 최상단 배치하여 정책·문의 페이지가 공통 소개글 없이 고유 본문으로 바로 시작) */}
+      <div id="site-intro-nav">
+        {/* DESKTOP (md+): Minimalist flat horizontal nav matching home screen */}
+        <div className="hidden md:block border-b border-[#E5E2DC]">
+          <nav
+            className="flex items-center space-x-1 sm:space-x-2 min-w-max pb-px"
+            aria-label={pickLang(language, {
+              KR: '사이트 소개 카테고리',
+              EN: 'About & Policy Categories',
+              JA: 'サイト紹介カテゴリー',
+              ZH_TW: '網站介紹分類',
+              ZH_CN: '网站介绍分类',
+              ES: 'Categorías de información y políticas',
+              FR: 'Catégories à propos et politiques',
+            })}
+          >
+            {subTabs.map(tab => {
+              const Icon = tab.icon;
+              const isActive = activeSubTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  id={`site-intro-tab-${tab.id}`}
+                  onClick={() => handleSelectTab(tab.id as 'about' | 'privacy' | 'terms' | 'contact' | 'data-source')}
+                  className={`flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? 'text-[#0A2540] bg-[#F1EFEC] font-bold'
+                      : 'text-[#4A5568] hover:text-[#11161B] hover:bg-[#F1EFEC]/60'
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#8EA85E]' : 'text-slate-400'}`} />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* MOBILE (< md): Optimized with Operator tab first + "More" dropdown for one-glance clarity */}
+        <div className="md:hidden border-b border-[#E5E2DC] pb-2 relative" ref={moreMenuRef}>
+          <div className="flex items-center gap-2 justify-between">
+            <div className="flex items-center gap-1.5 flex-1 min-w-0">
+              {/* 운영자 소개 (Always First) */}
+              <button
+                id="site-intro-mobile-tab-about"
+                onClick={() => handleSelectTab('about')}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                  activeSubTab === 'about'
+                    ? 'text-[#0A2540] bg-[#F1EFEC]'
+                    : 'text-[#4A5568] hover:bg-[#F1EFEC]/60'
+                }`}
+              >
+                <UserCheck className={`w-3.5 h-3.5 shrink-0 ${activeSubTab === 'about' ? 'text-[#8EA85E]' : 'text-slate-400'}`} />
+                <span>{subTabs[0].label}</span>
+              </button>
+
+              {/* If a secondary tab is active, display it next to About */}
+              {currentSecondaryTab && (
+                <div className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-bold text-[#0A2540] bg-[#F1EFEC] truncate shrink-0 max-w-[150px]">
+                  <currentSecondaryTab.icon className="w-3.5 h-3.5 text-[#0A2540] shrink-0" />
+                  <span className="truncate">{currentSecondaryTab.label}</span>
+                </div>
+              )}
+            </div>
+
+            {/* 더보기 (More) Button */}
+            <div className="relative shrink-0">
+              <button
+                type="button"
+                id="site-intro-mobile-more-btn"
+                onClick={() => setIsMobileMoreOpen(prev => !prev)}
+                aria-expanded={isMobileMoreOpen}
+                className={`flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  isMobileMoreOpen || (activeSubTab !== 'about')
+                    ? 'text-[#8EA85E] bg-[#8EA85E]/10 border border-[#8EA85E]/30'
+                    : 'text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80'
+                }`}
+              >
+                <span>{pickLang(language, { KR: '더보기', EN: 'More', JA: 'その他', ZH_TW: '更多', ZH_CN: '更多', ES: 'Más', FR: 'Plus' })}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isMobileMoreOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {/* More Dropdown Menu */}
+              {isMobileMoreOpen && (
+                <div 
+                  className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50 animate-fade-in"
+                  role="menu"
+                >
+                  <div className="px-3 py-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 mb-1">
+                    {pickLang(language, { KR: '전체 카테고리', EN: 'All Categories', JA: 'すべてのカテゴリー', ZH_TW: '所有分類', ZH_CN: '所有分类', ES: 'Todas las categorías', FR: 'Toutes les catégories' })}
+                  </div>
+                  {subTabs.map(tab => {
+                    const Icon = tab.icon;
+                    const isActive = activeSubTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        role="menuitem"
+                        onClick={() => handleSelectTab(tab.id as 'about' | 'privacy' | 'terms' | 'contact' | 'data-source')}
+                        className={`w-full flex items-center justify-between px-3.5 py-2.5 text-xs text-left transition-colors cursor-pointer ${
+                          isActive 
+                            ? 'bg-[#8EA85E]/15 text-[#2D6A4F] font-bold' 
+                            : 'text-slate-700 hover:bg-slate-50 font-medium'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#8EA85E]' : 'text-slate-400'}`} />
+                          <span>{tab.label}</span>
+                        </div>
+                        {isActive && <CheckCircle2 className="w-3.5 h-3.5 text-[#8EA85E]" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. 소개글 (오직 'about' 탭에서만 노출 — 개인정보·이용약관·문의·데이터출처 페이지에는 반복 노출하지 않음) */}
+      {activeSubTab === 'about' && (
       <section className="space-y-6 sm:space-y-8 animate-fade-in text-left" aria-label="Stepless 소개 및 운영자 이야기">
         <div className="flex flex-col md:flex-row items-start gap-6 sm:gap-8">
           <div className="flex-1 space-y-4 text-left">
             <div className="space-y-1">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-snug">
+              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-snug">
                 {pickLang(language, {
                   KR: '모두를 위한 문턱 없는 여행',
                   EN: 'Barrier-Free Travel for Everyone',
@@ -157,7 +275,7 @@ export function SiteIntroductionView({
                   ES: 'Un Viaje por Busan Sin Barreras para Todos',
                   FR: 'Un Voyage à Busan Sans Obstacle pour Tous',
                 })}
-              </h2>
+              </h1>
               <p className="text-sm sm:text-base font-bold text-[#8EA85E] leading-relaxed">
                 {pickLang(language, {
                   KR: '계단과 턱 앞에서 누구도 망설이지 않도록, 발로 뛰며 만든 무장애 보행 지도입니다.',
@@ -339,115 +457,7 @@ export function SiteIntroductionView({
           </div>
         </div>
       </section>
-
-      {/* 2. 카테고리 네비게이션 (소개글 바로 아래 위치) */}
-      <div id="site-intro-nav" className="pt-2 sm:pt-4">
-        {/* DESKTOP (md+): Minimalist flat horizontal nav matching home screen */}
-        <div className="hidden md:block border-b border-[#E5E2DC]">
-          <nav className="flex items-center space-x-1 sm:space-x-2 min-w-max pb-px" aria-label="사이트 소개 카테고리">
-            {subTabs.map(tab => {
-              const Icon = tab.icon;
-              const isActive = activeSubTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  id={`site-intro-tab-${tab.id}`}
-                  onClick={() => handleSelectTab(tab.id as 'about' | 'privacy' | 'terms' | 'contact' | 'data-source')}
-                  className={`flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                    isActive
-                      ? 'text-[#0A2540] bg-[#F1EFEC] font-bold'
-                      : 'text-[#4A5568] hover:text-[#11161B] hover:bg-[#F1EFEC]/60'
-                  }`}
-                >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#8EA85E]' : 'text-slate-400'}`} />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* MOBILE (< md): Optimized with Operator tab first + "More" dropdown for one-glance clarity */}
-        <div className="md:hidden border-b border-[#E5E2DC] pb-2 relative" ref={moreMenuRef}>
-          <div className="flex items-center gap-2 justify-between">
-            <div className="flex items-center gap-1.5 flex-1 min-w-0">
-              {/* 운영자 소개 (Always First) */}
-              <button
-                id="site-intro-mobile-tab-about"
-                onClick={() => handleSelectTab('about')}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
-                  activeSubTab === 'about'
-                    ? 'text-[#0A2540] bg-[#F1EFEC]'
-                    : 'text-[#4A5568] hover:bg-[#F1EFEC]/60'
-                }`}
-              >
-                <UserCheck className={`w-3.5 h-3.5 shrink-0 ${activeSubTab === 'about' ? 'text-[#8EA85E]' : 'text-slate-400'}`} />
-                <span>{subTabs[0].label}</span>
-              </button>
-
-              {/* If a secondary tab is active, display it next to About */}
-              {currentSecondaryTab && (
-                <div className="flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-bold text-[#0A2540] bg-[#F1EFEC] truncate shrink-0 max-w-[150px]">
-                  <currentSecondaryTab.icon className="w-3.5 h-3.5 text-[#0A2540] shrink-0" />
-                  <span className="truncate">{currentSecondaryTab.label}</span>
-                </div>
-              )}
-            </div>
-
-            {/* 더보기 (More) Button */}
-            <div className="relative shrink-0">
-              <button
-                type="button"
-                id="site-intro-mobile-more-btn"
-                onClick={() => setIsMobileMoreOpen(prev => !prev)}
-                aria-expanded={isMobileMoreOpen}
-                className={`flex items-center gap-1 px-2.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  isMobileMoreOpen || (activeSubTab !== 'about')
-                    ? 'text-[#8EA85E] bg-[#8EA85E]/10 border border-[#8EA85E]/30'
-                    : 'text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80'
-                }`}
-              >
-                <span>{pickLang(language, { KR: '더보기', EN: 'More', JA: 'その他', ZH_TW: '更多', ZH_CN: '更多', ES: 'Más', FR: 'Plus' })}</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isMobileMoreOpen ? 'rotate-180' : ''}`} />
-              </button>
-
-              {/* More Dropdown Menu */}
-              {isMobileMoreOpen && (
-                <div 
-                  className="absolute right-0 top-full mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-2 z-50 animate-fade-in"
-                  role="menu"
-                >
-                  <div className="px-3 py-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 mb-1">
-                    {pickLang(language, { KR: '전체 카테고리', EN: 'All Categories', JA: 'すべてのカテゴリー', ZH_TW: '所有分類', ZH_CN: '所有分类', ES: 'Todas las categorías', FR: 'Toutes les catégories' })}
-                  </div>
-                  {subTabs.map(tab => {
-                    const Icon = tab.icon;
-                    const isActive = activeSubTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        role="menuitem"
-                        onClick={() => handleSelectTab(tab.id as 'about' | 'privacy' | 'terms' | 'contact' | 'data-source')}
-                        className={`w-full flex items-center justify-between px-3.5 py-2.5 text-xs text-left transition-colors cursor-pointer ${
-                          isActive 
-                            ? 'bg-[#8EA85E]/15 text-[#2D6A4F] font-bold' 
-                            : 'text-slate-700 hover:bg-slate-50 font-medium'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#8EA85E]' : 'text-slate-400'}`} />
-                          <span>{tab.label}</span>
-                        </div>
-                        {isActive && <CheckCircle2 className="w-3.5 h-3.5 text-[#8EA85E]" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
+      )}
 
       {/* 3. 하단 탭별 상세 내용 */}
       {/* PAGE 1: 운영자 소개 활성화 시 (에디터 프로필 & 미니 Q&A) */}
@@ -568,11 +578,6 @@ export function SiteIntroductionView({
               </p>
             </div>
           </div>
-
-          {/* AdSense Unit */}
-          <div className="pt-2">
-            <AdSenseUnit currentParams={{ currentTab: 'about', siteSubPage: 'about' }} />
-          </div>
         </div>
       )}
 
@@ -580,7 +585,7 @@ export function SiteIntroductionView({
       {activeSubTab === 'contact' && (
         <div className="space-y-4 sm:space-y-5 animate-fade-in text-left pt-1 sm:pt-2">
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
               <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-[#8EA85E] shrink-0" />
               <span>
                 {pickLang(language, {
@@ -588,17 +593,21 @@ export function SiteIntroductionView({
                   EN: 'Inquiries & Field Feedback',
                   JA: '情報修正のご連絡・公式お問い合わせ',
                   ZH_TW: '資訊勘誤回報與官方聯絡',
-                  ZH_CN: '信息勘误反馈与官方联系'
+                  ZH_CN: '信息勘误反馈与官方联系',
+                  ES: 'Consultas Oficiales y Reporte de Correcciones',
+                  FR: 'Contact Officiel et Signalement de Mises à Jour',
                 })}
               </span>
-            </h2>
+            </h1>
             <p className="text-xs sm:text-sm text-slate-500 font-medium">
               {pickLang(language, {
                 KR: '부산 지하철역 엘리베이터 위치, 출구 정정, 시설 공사 정보 제보 및 서비스 공식 문의 창구',
                 EN: 'Official contact channel for elevator maintenance feedback, exit corrections, and service inquiries.',
                 JA: '釜山地下鉄駅のエレベーター位置、出口情報の修正、工事情報の提供および公式お問い合わせ窓口',
                 ZH_TW: '釜山地鐵站電梯位置、出口更正、設施施工回報及服務官方聯絡窗口',
-                ZH_CN: '釜山地铁站直梯位置、出口更正、设施施工反馈及服务官方联系窗口'
+                ZH_CN: '釜山地铁站直梯位置、出口更正、设施施工反馈及服务官方联系窗口',
+                ES: 'Canal oficial para informar sobre mantenimiento de ascensores, corrección de salidas y consultas del servicio.',
+                FR: 'Canal officiel pour signaler la maintenance d’un ascenseur, une mise à jour de sortie ou toute question.',
               })}
             </p>
           </div>
@@ -609,7 +618,9 @@ export function SiteIntroductionView({
               EN: 'For transit corrections, out-of-order elevator alerts, or privacy inquiries, contact the operator directly via our verified email below.',
               JA: '釜山地下鉄のバリアフリー情報の修正リクエスト、点検・工事の通報、お問い合わせは下記の公式メールまでお送りください。運営者が確認の上、迅速にご返信いたします。',
               ZH_TW: '若需更正釜山地鐵無障礙資訊、回報電梯施工或洽詢服務事宜，請寄信至下方官方信箱，營運者確認後將儘速回覆。',
-              ZH_CN: '若需更正釜山地铁无障碍信息、反馈直梯施工或洽询服务事宜，请发送邮件至下方官方邮箱，运营者确认后将尽快回复。'
+              ZH_CN: '若需更正釜山地铁无障碍信息、反馈直梯施工或洽询服务事宜，请发送邮件至下方官方邮箱，运营者确认后将尽快回复。',
+              ES: 'Para correcciones de datos de accesibilidad, avisos de obras en ascensores o consultas sobre privacidad, escríbenos directamente al correo oficial indicado abajo.',
+              FR: 'Pour toute correction d’accessibilité, alerte de travaux d’ascenseur ou question relative à la confidentialité, contactez directement l’éditeur à l’adresse e-mail officielle ci-dessous.',
             })}
           </p>
 
@@ -630,12 +641,12 @@ export function SiteIntroductionView({
                 <>
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                   <span className="text-emerald-700 font-bold">
-                    {pickLang(language, { KR: '복사됨!', EN: 'Copied!', JA: 'コピー完了！', ZH_TW: '已複製！', ZH_CN: '已复制！' })}
+                    {pickLang(language, { KR: '복사됨!', EN: 'Copied!', JA: 'コピー完了！', ZH_TW: '已複製！', ZH_CN: '已复制！', ES: '¡Copiado!', FR: 'Copié !' })}
                   </span>
                 </>
               ) : (
                 <span>
-                  {pickLang(language, { KR: '주소 복사', EN: 'Copy', JA: 'アドレスをコピー', ZH_TW: '複製信箱', ZH_CN: '复制邮箱' })}
+                  {pickLang(language, { KR: '주소 복사', EN: 'Copy', JA: 'アドレスをコピー', ZH_TW: '複製信箱', ZH_CN: '复制邮箱', ES: 'Copiar correo', FR: 'Copier l’adresse' })}
                 </span>
               )}
             </button>
@@ -646,7 +657,7 @@ export function SiteIntroductionView({
             >
               <Send className="w-3.5 h-3.5" />
               <span>
-                {pickLang(language, { KR: '메일 보내기', EN: 'Send Mail', JA: 'メールを送る', ZH_TW: '發送郵件', ZH_CN: '发送邮件' })}
+                {pickLang(language, { KR: '메일 보내기', EN: 'Send Mail', JA: 'メールを送る', ZH_TW: '發送郵件', ZH_CN: '发送邮件', ES: 'Enviar correo', FR: 'Envoyer un e-mail' })}
               </span>
             </a>
           </div>
@@ -657,17 +668,19 @@ export function SiteIntroductionView({
       {activeSubTab === 'privacy' && (
         <div className="space-y-6 animate-fade-in text-left pt-1 sm:pt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
               <Shield className="w-5 h-5 sm:w-6 sm:h-6 text-[#8EA85E] shrink-0" />
-              <span>{pickLang(language, { KR: '개인정보처리방침', EN: 'Privacy Policy', JA: 'プライバシーポリシー', ZH_TW: '隱私權政策', ZH_CN: '隐私政策' })}</span>
-            </h2>
+              <span>{pickLang(language, { KR: '개인정보처리방침', EN: 'Privacy Policy', JA: 'プライバシーポリシー', ZH_TW: '隱私權政策', ZH_CN: '隐私政策', ES: 'Política de Privacidad', FR: 'Politique de Confidentialité' })}</span>
+            </h1>
             <p className="text-xs sm:text-sm text-slate-500 font-medium">
               {pickLang(language, {
                 KR: '쿠키·광고·분석·위치·제보 데이터 처리 수칙 및 프라이버시 보호 안내',
                 EN: 'Cookie disclosure, personalized advertising, geolocation data, and privacy protection guidelines.',
                 JA: 'Cookie・広告・分析・位置情報・お問い合わせデータの取り扱いおよびプライバシー保護に関するご案内',
                 ZH_TW: 'Cookie、廣告、分析、位置資訊與回報資料處理原則及隱私保護說明',
-                ZH_CN: 'Cookie、广告、分析、位置信息与反馈数据处理原则及隐私保护说明'
+                ZH_CN: 'Cookie、广告、分析、位置信息与反馈数据处理原则及隐私保护说明',
+                ES: 'Información sobre cookies, publicidad personalizada, geolocalización y protección de datos.',
+                FR: 'Informations sur les cookies, la publicité personnalisée, la géolocalisation et la protection des données.',
               })}
             </p>
           </div>
@@ -678,61 +691,69 @@ export function SiteIntroductionView({
               EN: 'Stepless is a privacy-first service that does not collect, store, or require personal identifiers like logins, phone numbers, or national identification numbers.',
               JA: 'Steplessは会員登録やログイン、個人識別情報の収集を一切行わないプライバシー重視のサービスです。',
               ZH_TW: 'Stepless 是以隱私保護為核心的服務，完全不要求會員註冊、登入，亦不收集或儲存任何可識別個人身分的資料。',
-              ZH_CN: 'Stepless 是以隐私保护为核心的服务，完全不要求会员注册、登录，亦不收集或存储任何可识别个人身份的信息。'
+              ZH_CN: 'Stepless 是以隐私保护为核心的服务，完全不要求会员注册、登录，亦不收集或存储任何可识别个人身份的信息。',
+              ES: 'Stepless es un servicio centrado en la privacidad que no solicita registro ni inicio de sesión, ni almacena datos personales identificables como números de teléfono o documentos de identidad.',
+              FR: 'Stepless est un service axé sur le respect de la vie privée qui n’exige ni inscription ni connexion, et ne collecte aucune donnée d’identification personnelle telle que numéro de téléphone ou pièce d’identité.',
             })}
           </div>
 
           <div className="space-y-5 pt-2 border-t border-slate-200/80">
             <div>
-              <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
+              <h2 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8EA85E]"></span>
-                <span>{pickLang(language, { KR: '1. 위치정보(Geolocation) 처리 안내', EN: '1. Geolocation Data Handling', JA: '1. 位置情報（Geolocation）の取り扱い', ZH_TW: '1. 位置資訊（Geolocation）處理說明', ZH_CN: '1. 位置信息（Geolocation）处理说明' })}</span>
-              </h3>
+                <span>{pickLang(language, { KR: '1. 위치정보(Geolocation) 처리 안내', EN: '1. Geolocation Data Handling', JA: '1. 位置情報（Geolocation）の取り扱い', ZH_TW: '1. 位置資訊（Geolocation）處理說明', ZH_CN: '1. 位置信息（Geolocation）处理说明', ES: '1. Tratamiento de Datos de Geolocalización', FR: '1. Traitement des Données de Géolocalisation' })}</span>
+              </h2>
               <p className="font-medium text-slate-600 leading-relaxed pl-3 sm:pl-3.5">
                 {pickLang(language, {
                   KR: "'내 주변 역 및 출구 검색' 기능을 사용할 때 이용자의 위치 정보(GPS 및 네트워크 좌표)는 사용자의 브라우저 동의 하에 단말기 내부에서 일회성 거리 계산 용도로만 활용됩니다. 해당 위치 데이터는 외부 서버로 전송되거나 저장되지 않으며 연산 즉시 파기됩니다.",
                   EN: 'When using nearby station search, your GPS/network coordinates are processed strictly inside your device browser session for one-time distance calculation. No location history is transmitted to or stored on remote servers.',
                   JA: '周辺駅検索機能を利用する際の位置情報（GPS座標）は、ブラウザの許可のもと端末内での一時的な距離計算にのみ使用され、外部サーバーへの送信や保存は一切行われません。',
                   ZH_TW: '使用附近車站搜尋功能時，您的位置資訊（GPS 座標）僅在瀏覽器授權下於裝置內部進行單次距離計算，不會傳送或儲存至外部伺服器。',
-                  ZH_CN: '使用附近车站搜索功能时，您的位置信息（GPS 坐标）仅在浏览器授权下于设备内部进行单次距离计算，不会传输或存储至外部服务器。'
+                  ZH_CN: '使用附近车站搜索功能时，您的位置信息（GPS 坐标）仅在浏览器授权下于设备内部进行单次距离计算，不会传输或存储至外部服务器。',
+                  ES: 'Al utilizar la búsqueda de estaciones cercanas, tus coordenadas GPS se procesan únicamente dentro del navegador de tu dispositivo con tu permiso para calcular la distancia puntual. Ningún dato de ubicación se envía ni se guarda en servidores externos.',
+                  FR: 'Lorsque vous utilisez la recherche de station à proximité, vos coordonnées GPS sont traitées uniquement en local dans votre navigateur, avec votre autorisation, pour un calcul ponctuel de distance. Aucune donnée de localisation n’est transmise ni stockée sur nos serveurs.',
                 })}
               </p>
             </div>
 
             <div>
-              <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
+              <h2 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8EA85E]"></span>
-                <span>{pickLang(language, { KR: '2. 쿠키(Cookie) 수집 및 이용 목적', EN: '2. Cookies & Purpose of Collection', JA: '2. Cookieの利用目的', ZH_TW: '2. Cookie 收集與使用目的', ZH_CN: '2. Cookie 收集与使用目的' })}</span>
-              </h3>
+                <span>{pickLang(language, { KR: '2. 쿠키(Cookie) 수집 및 이용 목적', EN: '2. Cookies & Purpose of Collection', JA: '2. Cookieの利用目的', ZH_TW: '2. Cookie 收集與使用目的', ZH_CN: '2. Cookie 收集与使用目的', ES: '2. Uso de Cookies y Almacenamiento Local', FR: '2. Utilisation des Cookies et du Stockage Local' })}</span>
+              </h2>
               <p className="font-medium text-slate-600 leading-relaxed pl-3 sm:pl-3.5">
                 {pickLang(language, {
                   KR: '쿠키는 웹사이트 이용 시 이용자의 브라우저에 저장되는 소규모 텍스트 파일입니다. 본 서비스는 사용자 환경설정(언어 선택 등) 유지, 접속 품질 향상, 그리고 서비스의 지속적인 데이터 업데이트 운영을 위한 타사 서비스 연동 시 쿠키를 활용할 수 있습니다.',
                   EN: 'Cookies are small text files stored in your browser. We use cookies to remember preferences (such as language), optimize performance, and support third-party integrations essential for maintaining data updates.',
                   JA: '当サービスでは、言語設定などのユーザー設定の保持、表示品質の向上、およびサービス運営を支える外部連携のためにCookieを使用する場合があります。',
                   ZH_TW: '本服務可能會使用 Cookie 以保存您的語言偏好設定、提升連線品質，並支援維持資料更新所需的第三方服務整合。',
-                  ZH_CN: '本服务可能会使用 Cookie 以保存您的语言偏好设置、提升访问品质，并支持维持数据更新所需的第三方服务集成。'
+                  ZH_CN: '本服务可能会使用 Cookie 以保存您的语言偏好设置、提升访问品质，并支持维持数据更新所需的第三方服务集成。',
+                  ES: 'Las cookies son pequeños archivos de texto almacenados en tu navegador. Utilizamos cookies y almacenamiento local para recordar tus preferencias (como el idioma o tu ruta guardada), mejorar el rendimiento y permitir integraciones esenciales del servicio.',
+                  FR: 'Les cookies sont de petits fichiers texte enregistrés dans votre navigateur. Nous utilisons des cookies et le stockage local pour mémoriser vos préférences (comme la langue ou votre itinéraire), optimiser l’affichage et assurer le fonctionnement des services partenaires.',
                 })}
               </p>
             </div>
 
             <div>
-              <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
+              <h2 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8EA85E]"></span>
-                <span>{pickLang(language, { KR: '3. 웹/앱 서비스 사용 분석(Analytics)', EN: '3. Anonymous Web Analytics', JA: '3. 匿名アクセス解析（Analytics）', ZH_TW: '3. 匿名網站使用分析（Analytics）', ZH_CN: '3. 匿名网站使用分析（Analytics）' })}</span>
-              </h3>
+                <span>{pickLang(language, { KR: '3. 웹/앱 서비스 사용 분석(Analytics)', EN: '3. Anonymous Web Analytics', JA: '3. 匿名アクセス解析（Analytics）', ZH_TW: '3. 匿名網站使用分析（Analytics）', ZH_CN: '3. 匿名网站使用分析（Analytics）', ES: '3. Estadísticas Anónimas de Uso (Analytics)', FR: '3. Mesure d’Audience Anonyme (Analytics)' })}</span>
+              </h2>
               <p className="font-medium text-slate-600 leading-relaxed pl-3 sm:pl-3.5">
                 {pickLang(language, {
                   KR: '본 웹사이트는 이용자의 방문 패턴, 검색 빈도가 높은 주요 역, 접속 기기 유형 등 익명의 통계성 데이터(Analytics)를 수집 및 분석할 수 있습니다. 수집된 통계 데이터는 오직 서비스 기능 개선 및 보행자 동선 가이드 품질 향상 목적으로만 활용되며 개인을 식별하지 않습니다.',
                   EN: 'We may process anonymous analytics regarding aggregate visit frequency and device types. This anonymous statistical data is used solely to improve navigation guide quality and does not identify individuals.',
                   JA: '当サイトでは、訪問傾向やよく検索される駅などの匿名統計データを分析する場合があります。これらは歩行ガイドの品質向上のみに使用され、個人を特定することはありません。',
                   ZH_TW: '本網站可能會分析熱門搜尋車站與裝置類型等匿名統計資料，僅用於提升無障礙動線指南品質，不會識別個人身分。',
-                  ZH_CN: '本网站可能会分析热门搜索车站与设备类型等匿名统计数据，仅用于提升无障碍动线指南品质，不会识别个人身份。'
+                  ZH_CN: '本网站可能会分析热门搜索车站与设备类型等匿名统计数据，仅用于提升无障碍动线指南品质，不会识别个人身份。',
+                  ES: 'Este sitio web puede recopilar estadísticas agregadas y anónimas sobre tendencias de visita, estaciones más consultadas y tipos de dispositivo, con el único fin de mejorar la calidad de las guías peatonales sin identificar a ningún usuario.',
+                  FR: 'Ce site peut analyser des statistiques agrégées et anonymes sur la fréquentation, les stations les plus consultées et le type d’appareil, uniquement afin d’améliorer la qualité de nos guides d’accessibilité sans identifier les visiteurs.',
                 })}
               </p>
             </div>
 
             <div>
-              <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
+              <h2 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8EA85E]"></span>
                 <span>
                   {pickLang(language, {
@@ -745,7 +766,7 @@ export function SiteIntroductionView({
                     FR: '4. Cookies Publicitaires de Google et de Tiers & Désactivation (Opt-out)',
                   })}
                 </span>
-              </h3>
+              </h2>
               <div className="pl-3 sm:pl-3.5 space-y-2 text-slate-600 font-medium">
                 <p>
                   {pickLang(language, {
@@ -798,17 +819,19 @@ export function SiteIntroductionView({
             </div>
 
             <div>
-              <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
+              <h2 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8EA85E]"></span>
-                <span>{pickLang(language, { KR: '5. 정보 오류 제보 및 문의 데이터 처리 방침', EN: '5. Handling of Inquiries & Feedback', JA: '5. お問い合わせ・情報提供データの取り扱い', ZH_TW: '5. 勘誤回報與聯絡資料處理原則', ZH_CN: '5. 勘误反馈与联系数据处理原则' })}</span>
-              </h3>
+                <span>{pickLang(language, { KR: '5. 정보 오류 제보 및 문의 데이터 처리 방침', EN: '5. Handling of Inquiries & Feedback', JA: '5. お問い合わせ・情報提供データの取り扱い', ZH_TW: '5. 勘誤回報與聯絡資料處理原則', ZH_CN: '5. 勘误反馈与联系数据处理原则', ES: '5. Tratamiento de Consultas y Correcciones por Correo', FR: '5. Traitement des Demandes de Contact et Signalements' })}</span>
+              </h2>
               <p className="font-medium text-slate-600 leading-relaxed pl-3 sm:pl-3.5">
                 {pickLang(language, {
                   KR: `이용자가 대표 이메일(${officialEmail})을 통해 정보 오류 제보, 정정 요청, 일반 문의를 전송하는 경우, 수신된 작성 내용 및 이메일 주소는 오직 제보 내용의 현장 검증, 데이터 정정, 문의 답변 목적으로만 한정하여 이용됩니다. 해당 문의 처리 및 검증 목적이 달성된 후에는 수신된 이메일 데이터를 즉시 파기하거나 안전하게 관리합니다.`,
                   EN: `When users submit feedback or inquiries to ${officialEmail}, the provided message and sender email address are used strictly for auditing transit data and replying to user requests, after which they are securely managed or discarded.`,
                   JA: `公式メール（${officialEmail}）宛にお送りいただいた内容およびメールアドレスは、現地確認・データ修正・返信の目的のみに使用され、目的達成後は安全に管理または破棄されます。`,
                   ZH_TW: `當您透過官方信箱（${officialEmail}）寄送回報或詢問時，信件內容與電子郵件地址僅用於現場查核、資料更正與回覆，完成後將安全管理或刪除。`,
-                  ZH_CN: `当您通过官方邮箱（${officialEmail}）发送反馈或咨询时，邮件内容与电子邮箱地址仅用于现场核实、数据更正与回复，完成后将安全管理或删除。`
+                  ZH_CN: `当您通过官方邮箱（${officialEmail}）发送反馈或咨询时，邮件内容与电子邮箱地址仅用于现场核实、数据更正与回复，完成后将安全管理或删除。`,
+                  ES: `Cuando envías sugerencias, avisos de mantenimiento o consultas a nuestro correo oficial (${officialEmail}), el mensaje y tu dirección de correo electrónico se utilizan exclusivamente para verificar los datos de accesibilidad y responder a tu solicitud, tras lo cual se gestionan de forma segura o se eliminan.`,
+                  FR: `Lorsque vous envoyez un signalement ou une question à notre adresse officielle (${officialEmail}), votre message et votre adresse e-mail sont utilisés exclusivement pour vérifier les informations de terrain et vous répondre, puis sont gérés de manière sécurisée ou supprimés une fois la demande traitée.`,
                 })}
               </p>
             </div>
@@ -820,17 +843,19 @@ export function SiteIntroductionView({
       {activeSubTab === 'terms' && (
         <div className="space-y-6 animate-fade-in text-left pt-1 sm:pt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
               <FileText className="w-5 h-5 sm:w-6 sm:h-6 text-[#8EA85E] shrink-0" />
-              <span>{pickLang(language, { KR: '서비스 이용약관 및 면책사항', EN: 'Terms of Service & Disclaimer', JA: '利用規約および免責事項', ZH_TW: '服務條款與免責聲明', ZH_CN: '服务条款与免责声明' })}</span>
-            </h2>
+              <span>{pickLang(language, { KR: '서비스 이용약관 및 면책사항', EN: 'Terms of Service & Disclaimer', JA: '利用規約および免責事項', ZH_TW: '服務條款與免責聲明', ZH_CN: '服务条款与免责声明', ES: 'Términos de Uso y Aviso de Responsabilidad', FR: 'Conditions d’Utilisation et Clause de Non-Responsabilité' })}</span>
+            </h1>
             <p className="text-xs sm:text-sm text-slate-500 font-medium">
               {pickLang(language, {
                 KR: '실시간 시설 변동 가능성, 안전 가이드라인 및 면책 기준',
                 EN: 'Facility variability, safety guidelines, and limitation of liability.',
                 JA: '施設のリアルタイム変動の可能性、安全ガイドラインおよび免責基準',
                 ZH_TW: '設施即時變動可能性、安全指引與免責基準',
-                ZH_CN: '设施实时变动可能性、安全指引与免责基准'
+                ZH_CN: '设施实时变动可能性、安全指引与免责基准',
+                ES: 'Variabilidad del estado de las instalaciones, pautas de seguridad y alcance de responsabilidad.',
+                FR: 'Variabilité de l’état des équipements, consignes de sécurité et limitation de responsabilité.',
               })}
             </p>
           </div>
@@ -841,32 +866,36 @@ export function SiteIntroductionView({
               EN: 'Stepless is an informational pedestrian guide. Please prioritize on-site transit station signs, staff directions, and local street safety regulations at all times.',
               JA: '当サービスは釜山地下鉄利用者の利便性を支援する歩行ガイドです。移動時は現地の案内標識や駅係員の指示、安全規則を常に最優先してください。',
               ZH_TW: '本服務為協助釜山地鐵旅客之步行指南平台。移動時請務必優先遵守現場即時指示牌、站務人員引導與安全規定。',
-              ZH_CN: '本服务为协助釜山地铁旅客的步行指南平台。出行时请务必优先遵守现场实时指示牌、站务人员引导与安全规定。'
+              ZH_CN: '本服务为协助釜山地铁旅客的步行指南平台。出行时请务必优先遵守现场实时指示牌、站务人员引导与安全规定。',
+              ES: 'Stepless es una guía informativa para peatones y viajeros. Durante tu desplazamiento, prioriza siempre la señalización oficial de la estación, las indicaciones del personal y las normas de seguridad vial.',
+              FR: 'Stepless est un guide piéton à caractère informatif. Lors de vos déplacements, veuillez toujours suivre en priorité la signalétique officielle des stations, les consignes du personnel et les règles de sécurité.',
             })}
           </div>
 
           <div className="space-y-5 pt-2 border-t border-slate-200/80">
             <div>
-              <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
+              <h2 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8EA85E]"></span>
-                <span>{pickLang(language, { KR: '제 1 조 (목적)', EN: 'Article 1 (Purpose)', JA: '第1条（目的）', ZH_TW: '第 1 條（目的）', ZH_CN: '第 1 条（目的）' })}</span>
-              </h3>
+                <span>{pickLang(language, { KR: '제 1 조 (목적)', EN: 'Article 1 (Purpose)', JA: '第1条（目的）', ZH_TW: '第 1 條（目的）', ZH_CN: '第 1 条（目的）', ES: 'Artículo 1 (Objeto del Servicio)', FR: 'Article 1 (Objet du Service)' })}</span>
+              </h2>
               <p className="font-medium text-slate-600 leading-relaxed pl-3 sm:pl-3.5">
                 {pickLang(language, {
                   KR: '본 약관은 Stepless(이하 "서비스")가 제공하는 부산 지하철 배리어프리, 엘리베이터 위치, 출구 안내 및 관련 정보 서비스의 이용 조건과 절차, 이용자의 주의사항을 규정함을 목적으로 합니다.',
                   EN: 'These Terms govern the use of the Stepless barrier-free transit navigation and accessibility guide for Busan metro stations and tourist itineraries.',
                   JA: '本規約は、Steplessが提供する釜山地下鉄バリアフリー案内、エレベーター位置、出口情報および関連サービスの利用条件と注意事項を定めるものです。',
                   ZH_TW: '本條款旨在規範使用 Stepless 所提供之釜山地鐵無障礙動線、電梯位置、出口指南及相關旅遊資訊服務之條件與注意事項。',
-                  ZH_CN: '本条款旨在规范使用 Stepless 所提供的釜山地铁无障碍动线、直梯位置、出口指南及相关旅游信息服务的条件与注意事项。'
+                  ZH_CN: '本条款旨在规范使用 Stepless 所提供的釜山地铁无障碍动线、直梯位置、出口指南及相关旅游信息服务的条件与注意事项。',
+                  ES: 'Los presentes Términos regulan el uso de las guías de accesibilidad, ubicación de ascensores del metro de Busan e itinerarios sin escalones ofrecidos por Stepless.',
+                  FR: 'Les présentes conditions régissent l’utilisation des guides d’accessibilité, de localisation des ascenseurs du métro de Busan et d’itinéraires sans marche proposés par Stepless.',
                 })}
               </p>
             </div>
 
             <div>
-              <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
+              <h2 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8EA85E]"></span>
-                <span>{pickLang(language, { KR: '제 2 조 (실시간 시설 변동 가능성 및 정보의 한계)', EN: 'Article 2 (Facility Variability & Disclaimer)', JA: '第2条（施設の変動可能性および免責事項）', ZH_TW: '第 2 條（設施即時變動與免責聲明）', ZH_CN: '第 2 条（设施实时变动与免责声明）' })}</span>
-              </h3>
+                <span>{pickLang(language, { KR: '제 2 조 (실시간 시설 변동 가능성 및 정보의 한계)', EN: 'Article 2 (Facility Variability & Disclaimer)', JA: '第2条（施設の変動可能性および免責事項）', ZH_TW: '第 2 條（設施即時變動與免責聲明）', ZH_CN: '第 2 条（设施实时变动与免责声明）', ES: 'Artículo 2 (Mantenimiento de Instalaciones y Exención de Responsabilidad)', FR: 'Article 2 (Maintenance des Équipements et Clause de Non-Responsabilité)' })}</span>
+              </h2>
               <div className="space-y-2 font-medium text-slate-600 leading-relaxed pl-3 sm:pl-3.5">
                 <p>
                   {pickLang(language, {
@@ -874,7 +903,9 @@ export function SiteIntroductionView({
                     EN: '1. Station elevator locations, exit numbers, and barrier-free routes are compiled via physical site audits, public open data, and verified user feedback.',
                     JA: '1. 当サービスが提供するエレベーター・エスカレーター位置や出口案内は、現地調査・公共データ・利用者からの情報提供に基づき定期的に検証されています。',
                     ZH_TW: '1. 本服務提供之電梯、電扶梯位置與出口指南，係透過實地勘查、官方開放資料與使用者回報定期收集與驗證。',
-                    ZH_CN: '1. 本服务提供的直梯、扶梯位置与出口指南，均通过实地勘查、官方开放数据与用户反馈定期收集与验证。'
+                    ZH_CN: '1. 本服务提供的直梯、扶梯位置与出口指南，均通过实地勘查、官方开放数据与用户反馈定期收集与验证。',
+                    ES: '1. Las ubicaciones de ascensores, números de salida y rutas sin escalones se recopilan y verifican periódicamente mediante inspecciones presenciales, datos públicos oficiales y avisos de viajeros.',
+                    FR: '1. Les emplacements des ascenseurs, numéros de sortie et itinéraires sans marche sont régulièrement vérifiés grâce à nos relevés sur le terrain, aux données publiques officielles et aux retours des voyageurs.',
                   })}
                 </p>
                 <p>
@@ -883,7 +914,9 @@ export function SiteIntroductionView({
                     EN: '2. Unannounced maintenance, sudden machinery failure, construction, or bad weather managed by transit authorities may cause temporary discrepancies.',
                     JA: '2. 鉄道運営機関による緊急点検や突発的な故障、改修工事、悪天候等により、現地のリアルタイム状況と案内内容に一時的な差異が生じる場合があります。',
                     ZH_TW: '2. 因營運機構之緊急檢修、突發故障、施工或天候因素，現場即時狀況可能與指南內容產生暫時性差異，敬請作為出行參考。',
-                    ZH_CN: '2. 因运营机构的紧急检修、突发故障、施工或天气因素，现场实时状况可能与指南内容产生暂时性差异，敬请作为出行参考。'
+                    ZH_CN: '2. 因运营机构的紧急检修、突发故障、施工或天气因素，现场实时状况可能与指南内容产生暂时性差异，敬请作为出行参考。',
+                    ES: '2. Debido a inspecciones de emergencia, averías imprevistas, obras o condiciones meteorológicas gestionadas por los operadores ferroviarios, pueden producirse diferencias temporales con el estado en tiempo real.',
+                    FR: '2. En raison d’inspections imprévues, de pannes techniques, de travaux ou d’intempéries gérés par les opérateurs de transport, des écarts temporaires avec l’état réel sur place peuvent survenir.',
                   })}
                 </p>
               </div>
@@ -896,54 +929,56 @@ export function SiteIntroductionView({
       {activeSubTab === 'data-source' && (
         <div className="space-y-6 animate-fade-in text-left pt-1 sm:pt-2">
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
               <Database className="w-5 h-5 sm:w-6 sm:h-6 text-[#8EA85E] shrink-0" />
-              <span>{pickLang(language, { KR: '데이터 출처', EN: 'Data Sources', JA: 'データ出典', ZH_TW: '資料來源', ZH_CN: '数据来源' })}</span>
-            </h2>
+              <span>{pickLang(language, { KR: '데이터 출처', EN: 'Data Sources', JA: 'データ出典', ZH_TW: '資料來源', ZH_CN: '数据来源', ES: 'Fuentes de Datos', FR: 'Sources des Données' })}</span>
+            </h1>
             <p className="text-xs sm:text-sm text-slate-500 font-medium">
               {pickLang(language, {
                 KR: '공식 지도, 공공데이터 및 대중교통 데이터 출처 명시',
                 EN: 'Official transit authorities and open government data credentials.',
                 JA: '公式マップ、公共データおよび公共交通データの出典明記',
                 ZH_TW: '官方地圖、開放資料與大眾運輸資料來源說明',
-                ZH_CN: '官方地图、开放数据与公共交通数据来源说明'
+                ZH_CN: '官方地图、开放数据与公共交通数据来源说明',
+                ES: 'Fuentes oficiales de mapas, transporte público y datos abiertos verificados.',
+                FR: 'Références officielles des cartes, opérateurs de transport public et données ouvertes.',
               })}
             </p>
           </div>
 
           <div className="space-y-4 pt-2 border-t border-slate-200/80">
-            <h3 className="font-bold text-slate-900 text-sm sm:text-base">
-              {pickLang(language, { KR: '공식 연계 데이터 제공처', EN: 'Official Data Providers', JA: '公式連携データ提供元', ZH_TW: '官方串聯資料提供機構', ZH_CN: '官方关联数据提供机构' })}
-            </h3>
+            <h2 className="font-bold text-slate-900 text-sm sm:text-base">
+              {pickLang(language, { KR: '공식 연계 데이터 제공처', EN: 'Official Data Providers', JA: '公式連携データ提供元', ZH_TW: '官方串聯資料提供機構', ZH_CN: '官方关联数据提供机构', ES: 'Proveedores Oficiales de Datos', FR: 'Fournisseurs Officiels de Données' })}
+            </h2>
             
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
               <div className="space-y-1 border-l-2 border-[#8EA85E]/40 pl-3.5">
                 <div className="font-bold text-slate-900 flex items-center gap-1.5 text-sm sm:text-base">
-                  <span>네이버지도 (Naver Map)</span>
+                  <span>{pickLang(language, { KR: '네이버지도 · 구글맵', EN: 'Naver Map & Google Maps', JA: 'NAVERマップ・Googleマップ', ZH_TW: 'Naver Map ＆ Google Maps', ZH_CN: 'Naver Map ＆ Google Maps', ES: 'Naver Map y Google Maps', FR: 'Naver Map et Google Maps' })}</span>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
                 </div>
                 <p className="text-slate-500 text-xs font-medium">
-                  {pickLang(language, { KR: '실시간 위치 및 역별 공식 출처 연계', EN: 'Real-time location & exit reference', JA: 'リアルタイム位置および駅別公式マップ連携', ZH_TW: '即時位置與各站官方出口地圖串聯', ZH_CN: '实时位置与各站官方出口地图关联' })}
+                  {pickLang(language, { KR: '실시간 위치 및 역별 공식 출처 연계', EN: 'Real-time location & exit reference', JA: 'リアルタイム位置および駅別公式マップ連携', ZH_TW: '即時位置與各站官方出口地圖串聯', ZH_CN: '实时位置与各站官方出口地图关联', ES: 'Coordenadas precisas y conexión de rutas de transporte en tiempo real.', FR: 'Coordonnées précises et itinéraires de transport en temps réel.' })}
                 </p>
               </div>
 
               <div className="space-y-1 border-l-2 border-[#8EA85E]/40 pl-3.5">
                 <div className="font-bold text-slate-900 flex items-center gap-1.5 text-sm sm:text-base">
-                  <span>부산교통공사 (Humetro)</span>
+                  <span>{pickLang(language, { KR: '부산교통공사 (Humetro)', EN: 'Busan Transportation Corp.', JA: '釜山交通公社 (Humetro)', ZH_TW: '釜山交通公社 (Humetro)', ZH_CN: '釜山交通公社 (Humetro)', ES: 'Corporación de Transporte de Busan', FR: 'Busan Transportation Corp. (Humetro)' })}</span>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
                 </div>
                 <p className="text-slate-500 text-xs font-medium">
-                  {pickLang(language, { KR: '도시철도 역 구조도 및 출구 규격', EN: 'Subway blueprints & exit specifications', JA: '都市鉄道駅構内図および出口・昇降機情報', ZH_TW: '都市鐵道車站結構圖與出口升降設備規格', ZH_CN: '城市铁道车站结构图与出口升降设备规格' })}
+                  {pickLang(language, { KR: '도시철도 역 구조도 및 출구 규격', EN: 'Subway blueprints & exit specifications', JA: '都市鉄道駅構内図および出口・昇降機情報', ZH_TW: '都市鐵道車站結構圖與出口升降設備規格', ZH_CN: '城市铁道车站结构图与出口升降设备规格', ES: 'Planos oficiales de estaciones, ascensores, escaleras mecánicas y baños accesibles.', FR: 'Plans officiels des stations, ascenseurs, escalators et toilettes accessibles.' })}
                 </p>
               </div>
 
               <div className="space-y-1 border-l-2 border-[#8EA85E]/40 pl-3.5">
                 <div className="font-bold text-slate-900 flex items-center gap-1.5 text-sm sm:text-base">
-                  <span>공공데이터포털 / TourAPI</span>
+                  <span>{pickLang(language, { KR: '공공데이터포털 · 열린관광', EN: 'Public Open Data Portal', JA: '公共データポータル・バリアフリー観光', ZH_TW: '公共資料入口網・無障礙觀光', ZH_CN: '公共数据门户・无障碍旅游', ES: 'Portal de Datos Abiertos y Turismo Accesible', FR: 'Portail Open Data et Tourisme Accessible' })}</span>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
                 </div>
                 <p className="text-slate-500 text-xs font-medium">
-                  {pickLang(language, { KR: '전국 도시철도 승강기 및 무장애 관광 정보', EN: 'Korea Tourism Organization Barrier-Free TourAPI', JA: '韓国観光公社バリアフリー観光情報（TourAPI）', ZH_TW: '韓國觀光公社無障礙旅遊資訊（TourAPI）', ZH_CN: '韩国观光公社无障碍旅游信息（TourAPI）' })}
+                  {pickLang(language, { KR: '전국 도시철도 승강기 및 무장애 관광 정보', EN: 'National transit elevator & barrier-free tourism datasets', JA: '都市鉄道昇降機およびバリアフリー観光オープンデータ', ZH_TW: '城市鐵道升降機與無障礙旅遊開放資料', ZH_CN: '城市铁道升降机与无障碍旅游开放数据', ES: 'Datos abiertos nacionales sobre ascensores urbanos y puntos turísticos sin barreras.', FR: 'Données publiques ouvertes sur les équipements sans obstacle et sites touristiques accessibles.' })}
                 </p>
               </div>
             </div>

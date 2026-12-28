@@ -4,9 +4,12 @@ export const ADSENSE_CLIENT_ID = 'ca-pub-1023768343506419';
 
 export interface AdEligibilityParams {
   currentTab: string;
+  searchViewMode?: 'OVERVIEW' | 'DETAIL';
+  selectedStationId?: string | null;
   tipsSubPage?: string;
   siteSubPage?: string;
   selectedItineraryCategory?: string | null;
+  explorationItemId?: string | null;
   showPrivacyModal?: boolean;
   showTermsModal?: boolean;
   submittingReport?: boolean;
@@ -33,22 +36,31 @@ export function isAdEligibleScreen(params: AdEligibilityParams): boolean {
     return false;
   }
 
-  // 2. Station Search / Exit Lookup / About & Policy pages / Interactive My-Route tool -> Strictly NO ADS
+  // 2. Station Detail pages (/station/:id) ARE rich publisher content pages;
+  //    only the /search overview directory, /about* policy pages, and /my-route tool are NO ADS.
+  if (params.currentTab === 'search') {
+    return params.searchViewMode === 'DETAIL' && Boolean(params.selectedStationId);
+  }
   if (
-    params.currentTab === 'search' ||
     params.currentTab === 'about' ||
     params.selectedItineraryCategory === 'MY_ROUTE'
   ) {
     return false;
   }
 
-  // 3. Exclude category selection hubs (/tips and /tips/courses without a selected editorial course)
+  // 3. Exclude category selection hubs (/tips, /tips/courses hub, and /tips/exploration article list hub)
   if (params.currentTab === 'tips' && (params.tipsSubPage === 'index' || !params.tipsSubPage)) {
     return false;
   }
   if (
     (params.currentTab === 'courses' || (params.currentTab === 'tips' && params.tipsSubPage === 'courses')) &&
     !params.selectedItineraryCategory
+  ) {
+    return false;
+  }
+  if (
+    (params.currentTab === 'exploration' || (params.currentTab === 'tips' && params.tipsSubPage === 'exploration')) &&
+    !params.explorationItemId
   ) {
     return false;
   }
