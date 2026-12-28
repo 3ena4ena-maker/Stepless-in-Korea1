@@ -1,4 +1,4 @@
-import { Language } from '../i18n/dictionary';
+import { Language, pickLang, buildLocalizedPath } from '../i18n/dictionary';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -1582,10 +1582,16 @@ export default function MyTravelRouteMapView({
           )}
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-3xl">
-          {language === 'KR'
-            ? '내가 즐겨찾기(⭐)한 장소들을 지도 위에 순서대로 연결하여 최적의 이동 동선을 한눈에 보여줍니다. 순서를 변경하거나 장소를 추가하여 나만의 여행 코스를 완성하세요.'
-            : 'View your bookmarked destinations connected on an interactive map. Reorder stops and plan your personalized Busan itinerary.'}
+        <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl">
+          {pickLang(language, {
+            KR: '담은 장소를 지도 위에 순서대로 연결하고 대중교통 길찾기를 바로 여는 맞춤 동선 도구입니다.',
+            EN: 'Connect your saved spots on the map in order and launch transit directions in one click.',
+            JA: '保存したスポットを地図上に順番通り繋ぎ、公共交通ルートをすぐ開けるプランナーです。',
+            ZH_TW: '將收藏地點依序串聯於地圖，並可一鍵開啟大眾運輸導航。',
+            ZH_CN: '将收藏地点按序串联在地图上，并可一键打开公共交通导航。',
+            ES: 'Conecta tus lugares guardados en el mapa y abre rutas de transporte en un clic.',
+            FR: 'Reliez vos lieux enregistrés sur la carte et lancez votre itinéraire en un clic.',
+          })}
         </p>
 
         {/* 공유받은 루트 확인 배너 (방안 A: 친구가 보낸 루트를 내 루트로 저장/복사) */}
@@ -2032,25 +2038,33 @@ export default function MyTravelRouteMapView({
         )}
 
         {displayPlaces.length === 0 && (
-          <div className="absolute inset-0 bg-white/90 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10 space-y-3">
-            <div className="w-12 h-12 rounded-full bg-amber-50 border border-amber-200 text-amber-500 flex items-center justify-center shadow-xs">
-              <Sparkles className="w-6 h-6" />
+          <div className="absolute inset-0 bg-white/92 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center z-10 space-y-2">
+            <div className="w-11 h-11 rounded-full bg-[#8EA85E]/15 border border-[#8EA85E]/30 text-[#5B7332] flex items-center justify-center shadow-xs">
+              <Compass className="w-5 h-5" />
             </div>
-            <div className="space-y-1 max-w-md">
-              <h3 className="text-base font-bold text-slate-900">
-                {language === 'KR' ? '아직 즐겨찾기한 장소가 없습니다' : 'No places added to your route yet'}
+            <div className="space-y-1 max-w-sm">
+              <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                {pickLang(language, {
+                  KR: '장소를 담으면 지도에 동선이 표시됩니다',
+                  EN: 'Add places to view your route on the map',
+                  JA: 'スポットを追加すると地図にルートが表示されます',
+                  ZH_TW: '加入地點後將於地圖顯示路線',
+                  ZH_CN: '添加地点后将在地图显示路线',
+                  ES: 'Añade lugares para ver tu ruta en el mapa',
+                  FR: 'Ajoutez des lieux pour voir l’itinéraire sur la carte',
+                })}
               </h3>
               <p className="text-xs text-slate-500 leading-relaxed">
-                {language === 'KR'
-                  ? '각 코스 추천 및 관광지 목록에서 [⭐ 루트 추가] 버튼을 누르면 이곳 지도 위에 나만의 여행 동선이 자동으로 생성됩니다.'
-                  : 'Click the [⭐ Add Route] button next to any spot or course item to build your custom map route.'}
+                {pickLang(language, {
+                  KR: '방문 순서(①→②→③) 연결 및 대중교통 길찾기를 바로 실행할 수 있습니다.',
+                  EN: 'Connects stops in order (①→②→③) with one-click transit directions.',
+                  JA: '訪問順（①→②→③）の表示と公共交通ルート検索をすぐ実行できます。',
+                  ZH_TW: '自動依序標示（①→②→③）並支援一鍵開啟大眾運輸導航。',
+                  ZH_CN: '自动按序标示（①→②→③）并支持一键打开公共交通导航。',
+                  ES: 'Conecta tus paradas en orden (①→②→③) con rutas de transporte.',
+                  FR: 'Relie vos étapes dans l’ordre (①→②→③) avec itinéraire en un clic.',
+                })}
               </p>
-            </div>
-
-            <div className="pt-2 text-xs text-slate-500 bg-slate-50 px-3.5 py-2 rounded-lg border border-slate-200">
-              {language === 'KR'
-                ? '아래 검색창에 원하시는 장소를 입력하시면 네이버 자동 검색을 통해 나만의 여행 루트에 즉시 추가할 수 있습니다.'
-                : 'Type any destination or food spot in the search bar below to add it directly to your route.'}
             </div>
           </div>
         )}
@@ -2668,18 +2682,75 @@ export default function MyTravelRouteMapView({
       )}
 
       {displayPlaces.length === 0 && (
-        <div className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-8 text-center space-y-3 shadow-2xs">
-          <div className="w-11 h-11 rounded-full bg-[#8EA85E]/15 text-[#6F8843] flex items-center justify-center mx-auto">
-            <Compass className="w-5 h-5" />
-          </div>
-          <h4 className="text-sm sm:text-base font-bold text-slate-900">
-            {language === 'KR' ? '위 검색창에서 여행지를 검색하거나 추천 코스에서 [⭐ 루트 추가]를 눌러보세요' : 'Search places above or click [⭐ Add Route] on any course card'}
-          </h4>
-          <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-            {language === 'KR'
-              ? '추가된 장소들이 이곳 왼쪽 목록에 순서대로 정리되고, 오른쪽 지도에 번호와 실시간 이동 동선으로 연결됩니다.'
-              : 'Added stops will appear here in sequence on the left while connecting on the interactive map on the right.'}
-          </p>
+        <div className="bg-white rounded-2xl border border-[#E5E2DC] p-5 text-left space-y-3.5 shadow-2xs" data-empty-route-guide="true">
+          <h3 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <Compass className="w-4 h-4 text-[#5B7332] shrink-0" />
+            <span>
+              {pickLang(language, {
+                KR: '내 여행 루트 이용 안내',
+                EN: 'How to Use My Route',
+                JA: 'マイルートの使い方',
+                ZH_TW: '我的旅遊路線使用說明',
+                ZH_CN: '我的旅游路线使用说明',
+                ES: 'Cómo Usar Mi Ruta',
+                FR: 'Comment Utiliser Mon Itinéraire',
+              })}
+            </span>
+          </h3>
+
+          <ul className="space-y-2.5 text-xs text-slate-600 leading-relaxed">
+            <li className="flex items-start gap-2">
+              <span className="w-4 h-4 rounded-full bg-[#8EA85E]/20 text-[#4D6328] text-[10px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>
+                <strong className="text-slate-800">
+                  {pickLang(language, { KR: '장소 추가:', EN: 'Add Places:', JA: 'スポット追加:', ZH_TW: '新增地點：', ZH_CN: '添加地点：', ES: 'Añadir:', FR: 'Ajouter :' })}
+                </strong>{' '}
+                {pickLang(language, {
+                  KR: '위 검색창에서 직접 추가하거나, 추천 여행 코스 카드의 [⭐ 루트 추가]를 누르세요.',
+                  EN: 'Add from the search bar above or tap [⭐ Add Route] on any recommended course card.',
+                  JA: '上の検索欄から追加するか、おすすめコースの各カードで［⭐ルート追加］を押してください。',
+                  ZH_TW: '於上方搜尋欄直接新增，或在推薦行程卡片點擊［⭐ 加入路線］。',
+                  ZH_CN: '在上方搜索栏直接添加，或在推荐路线卡片点击［⭐ 加入路线］。',
+                  ES: 'Añade desde el buscador superior o pulsa [⭐ Añadir a ruta] en los itinerarios recomendados.',
+                  FR: 'Ajoutez via la barre ci-dessus ou cliquez sur [⭐ Ajouter] dans nos itinéraires.',
+                })}
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="w-4 h-4 rounded-full bg-[#8EA85E]/20 text-[#4D6328] text-[10px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>
+                <strong className="text-slate-800">
+                  {pickLang(language, { KR: '순서·길찾기:', EN: 'Order & Transit:', JA: '順番・経路検索:', ZH_TW: '順序與導航：', ZH_CN: '顺序与导航：', ES: 'Orden y ruta:', FR: 'Ordre et trajet :' })}
+                </strong>{' '}
+                {pickLang(language, {
+                  KR: '화살표로 방문 순서를 바꾸고 구간별 거리 확인과 네이버·구글맵 길찾기를 바로 실행할 수 있습니다.',
+                  EN: 'Reorder stops with arrows, check distances, and open Google Maps or Naver Map transit directions.',
+                  JA: '矢印で順番を並び替え、区間距離の確認やGoogle・NAVERマップの乗換案内をすぐ開けます。',
+                  ZH_TW: '用箭頭調整順序，即可查看區間距離並一鍵開啟 Google／Naver 大眾運輸導航。',
+                  ZH_CN: '用箭头调整顺序，即可查看区间距离并一键打开 Google／Naver 公共交通导航。',
+                  ES: 'Cambia el orden con las flechas y abre rutas de transporte en Google Maps.',
+                  FR: 'Changez l’ordre avec les flèches et ouvrez l’itinéraire Google Maps en un clic.',
+                })}
+              </span>
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="w-4 h-4 rounded-full bg-[#8EA85E]/20 text-[#4D6328] text-[10px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>
+                <strong className="text-slate-800">
+                  {pickLang(language, { KR: '저장 위치:', EN: 'Saved Locally:', JA: '保存場所:', ZH_TW: '儲存位置：', ZH_CN: '保存位置：', ES: 'Guardado local:', FR: 'Stockage local :' })}
+                </strong>{' '}
+                {pickLang(language, {
+                  KR: '로그인 없이 현재 브라우저(localStorage)에만 보관됩니다. 다른 기기에서 볼 때는 [루트 공유하기] 링크를 복사하세요.',
+                  EN: 'Stored only in this browser (localStorage) without login. Copy a [Share Route] link to open on other devices.',
+                  JA: 'ログイン不要でこのブラウザ（localStorage）にのみ保存されます。別端末で見る際は［ルート共有］リンクをコピーしてください。',
+                  ZH_TW: '免登入僅存於目前瀏覽器（localStorage）；跨裝置查看請複製［分享路線］連結。',
+                  ZH_CN: '免登录仅存于当前浏览器（localStorage）；跨设备查看请复制［分享路线］链接。',
+                  ES: 'Se guarda solo en este navegador (localStorage); usa [Compartir ruta] para abrirlo en otro dispositivo.',
+                  FR: 'Enregistré uniquement dans ce navigateur (localStorage) ; copiez le lien [Partager] pour un autre appareil.',
+                })}
+              </span>
+            </li>
+          </ul>
         </div>
       )}
       </div>

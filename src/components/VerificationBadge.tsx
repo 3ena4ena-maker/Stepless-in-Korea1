@@ -50,13 +50,13 @@ export function VerificationBadge({
           {pickLang(language, { KR: '공식 출처:', EN: 'Source:', JA: '出典:', ZH_TW: '官方來源:', ZH_CN: '官方来源:', ES: 'Fuentes:', FR: 'Sources :' })}{' '}
           <strong className="text-slate-700 font-medium">
             {pickLang(language, {
-              KR: '네이버지도, 구글맵, 한국관광공사openAPI',
-              EN: 'Naver Map, Google Maps, Korea Tourism Org OpenAPI',
-              JA: 'NAVERマップ、Googleマップ、韓国観光公社OpenAPI',
-              ZH_TW: 'Naver地圖、Google地圖、韓國觀光公社 OpenAPI',
-              ZH_CN: 'Naver地图、Google地图、韩国观光公社 OpenAPI',
-              ES: 'Naver Map, Google Maps, OpenAPI de la Organización de Turismo de Corea',
-              FR: 'Naver Map, Google Maps, OpenAPI de l’Office du Tourisme Coréen',
+              KR: '네이버지도, 구글맵',
+              EN: 'Naver Map, Google Maps',
+              JA: 'NAVERマップ、Googleマップ',
+              ZH_TW: 'Naver地圖、Google地圖',
+              ZH_CN: 'Naver地图、Google地图',
+              ES: 'Naver Map, Google Maps',
+              FR: 'Naver Map, Google Maps',
             })}
           </strong>
         </span>
@@ -105,13 +105,13 @@ export function VerificationBadge({
             {pickLang(language, { KR: '공식 출처:', EN: 'Source:', JA: '出典:', ZH_TW: '官方來源:', ZH_CN: '官方来源:', ES: 'Fuentes:', FR: 'Sources :' })}{' '}
             <strong className="text-slate-900 font-bold">
               {pickLang(language, {
-                KR: '네이버지도, 구글맵, 한국관광공사openAPI',
-                EN: 'Naver Map, Google Maps, Korea Tourism Org OpenAPI',
-                JA: 'NAVERマップ、Googleマップ、韓国観光公社OpenAPI',
-                ZH_TW: 'Naver地圖、Google地圖、韓國觀光公社 OpenAPI',
-                ZH_CN: 'Naver地图、Google地图、韩国观光公社 OpenAPI',
-                ES: 'Naver Map, Google Maps, OpenAPI de la Organización de Turismo de Corea',
-                FR: 'Naver Map, Google Maps, OpenAPI de l’Office du Tourisme Coréen',
+                KR: '네이버지도, 구글맵',
+                EN: 'Naver Map, Google Maps',
+                JA: 'NAVERマップ、Googleマップ',
+                ZH_TW: 'Naver地圖、Google地圖',
+                ZH_CN: 'Naver地图、Google地图',
+                ES: 'Naver Map, Google Maps',
+                FR: 'Naver Map, Google Maps',
               })}
             </strong>
           </span>

@@ -1409,13 +1409,13 @@ export default function App() {
             FR: 'Sites accessibles aux fauteuils roulants et poussettes à Busan vérifiés avec les données officielles TourAPI.',
           },
           MY_ROUTE: {
-            KR: '가고 싶은 부산 명소·맛집·시장을 담아 지도 위에서 최적 이동 순서를 확인하고 네이버 지도·구글맵 길찾기로 연결하는 맞춤 루트 플래너.',
-            EN: 'Bookmark your favorite Busan spots, visualize your custom route order on an interactive map, and launch turn-by-turn transit directions.',
-            JA: '行きたい釜山の名所・グルメ・市場を保存し、地図上で最適ルート確認やGoogleマップ・NAVERマップ経路検索ができるプランナー。',
-            ZH_TW: '收藏想去的釜山景點、美食與市場，於互動地圖檢視最佳順遊動線並一鍵開啟 Google 地圖與 NAVER 地圖導航。',
-            ZH_CN: '收藏想去的釜山景点、美食与市场，在互动地图查看最佳顺游动线并一键打开 Google 地图与 NAVER 地图导航。',
-            ES: 'Guarda tus lugares favoritos de Busan, visualiza tu ruta personalizada en el mapa interactivo y abre indicaciones de transporte.',
-            FR: 'Enregistrez vos lieux favoris à Busan, visualisez votre parcours sur la carte interactive et lancez l’itinéraire en transport.',
+            KR: '부산 명소·맛집·시장을 담아 지도 위 동선 순서 조정, 구간별 거리 계산 및 네이버 지도·구글맵 길찾기를 실행하는 맞춤 루트 도구입니다. 장소 추가 방법과 기기 브라우저(localStorage) 저장 방식을 확인하세요.',
+            EN: 'Interactive Busan route planner tool: add restaurants, landmarks, and markets, reorder stops on the map, launch Google Maps transit directions, and keep your list privately in browser localStorage.',
+            JA: '釜山の観光名所・グルメ・市場を追加して順番を並び替え、区間距離計算やGoogleマップ乗換検索を実行できるルート作成ツール。スポット追加方法とブラウザ内(localStorage)保存の仕組みを案内します。',
+            ZH_TW: '將釜山景點、美食與傳統市場加入專屬路線，於地圖調整順序並一鍵開啟 Google Maps 大眾運輸導航。完整說明新增地點方式、瀏覽器本機(localStorage)儲存機制與推薦行程起點。',
+            ZH_CN: '将釜山景点、美食与传统市场加入专属路线，在地图调整顺序并一键打开 Google Maps 公共交通导航。完整说明添加地点方式、浏览器本地(localStorage)存储机制与推荐路线起点。',
+            ES: 'Herramienta interactiva para crear tu ruta por Busan: añade lugares, ordena paradas en el mapa, abre indicaciones en Google Maps y guarda tus datos localmente en el navegador (localStorage).',
+            FR: 'Outil interactif d’itinéraire à Busan : ajoutez des lieux, réorganisez vos étapes sur la carte, lancez Google Maps et conservez vos données localement dans votre navigateur (localStorage).',
           },
         };
         if (catTitles[selectedItineraryCategory]) {
@@ -1426,60 +1426,60 @@ export default function App() {
         }
       } else if (tipsSubPage === 'child-free') {
         pageTitle = pickLang(language, {
-          KR: "부산 어린이 대중교통 요금 전면 무료 가이드 & 유모차 이동 팁 | 스탭리스 Stepless",
-          EN: "Busan Free Public Transit for Children (Ages 6–12) & Stroller Gate Guide | Stepless",
-          JA: "釜山の子供（満6〜12歳）公共交通運賃無料ガイド＆ベビーカー改札通過のコツ | Stepless",
-          ZH_TW: "釜山兒童（6～12歲）大眾運輸免費搭車指南＆嬰兒車寬敞閘門通行攻略 | Stepless",
-          ZH_CN: "釜山儿童（6～12岁）公共交通免费乘车指南＆婴儿车宽敞闸机通行攻略 | Stepless",
-          ES: "Transporte Público Gratuito para Niños en Busan (6 a 12 Años) y Acceso con Cochecito | Stepless",
-          FR: "Transports Publics Gratuits pour les Enfants à Busan (6 à 12 Ans) et Accès Poussette | Stepless",
+          KR: "어린이 대중교통 무료 요금 안내 (만 6~12세 대상·교통카드 등록 방법) | 스탭리스 Stepless",
+          EN: "Busan Children Free Public Transit Fare Guide (Ages 6–12 Eligibility & Card Registration) | Stepless",
+          JA: "釜山 子供の公共交通運賃無料ガイド（満6〜12歳対象・子供用交通カード登録方法）| Stepless",
+          ZH_TW: "釜山兒童大眾運輸免費搭車指南（滿 6～12 歲適用對象＆兒童交通卡登錄教學）| Stepless",
+          ZH_CN: "釜山儿童公共交通免费乘车指南（满 6～12 岁适用对象＆儿童交通卡登记方法）| Stepless",
+          ES: "Transporte Público Gratuito para Niños en Busan (6 a 12 Años y Registro de Tarjeta) | Stepless",
+          FR: "Transports Publics Gratuits pour les Enfants à Busan (6 à 12 Ans et Carte Enfant) | Stepless",
         });
         pageDesc = pickLang(language, {
-          KR: "만 6세~12세 어린이 부산 시내버스·마을버스·도시철도 요금 무료 혜택 적용 방법, 어린이 교통카드 등록 절차 및 영유아 유모차 동반 가족 여행 팁을 안내합니다.",
-          EN: "How families can enjoy free Busan subway and bus fares for children under 6 and registered children ages 6–12, plus tips for using wide accessible stroller gates in every subway station.",
-          JA: "満6歳未満の乳幼児および子供用交通カード登録済みの満6〜12歳児童を対象とした釜山地下鉄・市内バス運賃無料特典の利用方法と、ベビーカーを畳まずに通れる幅広改札ゲート案内。",
-          ZH_TW: "介紹未滿 6 歲幼童與 6～12 歲兒童使用記名兒童交通卡免費搭乘釜山地鐵與公車的方法，以及推嬰兒車免收折直接通過地鐵站加寬無障礙閘門的實用技巧。",
-          ZH_CN: "介绍未满 6 岁幼童与 6～12 岁儿童使用实名儿童交通卡免费乘坐釜山地铁与公交的方法，以及推婴儿车免折叠直接通过地铁站加宽无障碍闸机的实用技巧。",
-          ES: "Cómo disfrutar de transporte público gratuito en Busan para niños menores de 6 años y de 6 a 12 años con tarjeta infantil, además de consejos para cruzar los torniquetes anchos con cochecito.",
-          FR: "Comment bénéficier des transports gratuits à Busan pour les enfants de moins de 6 ans et de 6 à 12 ans avec carte enfant, et utiliser les portillons larges pour poussettes.",
+          KR: "만 6세~12세 어린이(외국인 관광객 포함)를 대상으로 부산 시내버스·마을버스·지하철 1~4호선 요금이 0원 적용되는 대상 기준과 편의점 생년월일 교통카드 등록 방법, 제외 노선(2000번·동해선)을 안내합니다.",
+          EN: "All children ages 6–12 (including international tourists) ride Busan city buses, village buses, and Subway Lines 1–4 for 0 KRW. Learn convenience-store birth-date card registration and exclusions (Express Bus 2000 & Donghae Line).",
+          JA: "外国人旅行者を含む満6〜12歳の子供全員を対象に釜山市内バス・マウルバス・地下鉄1〜4号線が0円になる対象年齢基準、コンビニでの生年月日カード登録手順、対象外路線（急行2000番・東海線）を解説します。",
+          ZH_TW: "包含外國旅客在內，滿 6～12 歲兒童搭乘釜山市區公車、社區巴士與地鐵 1～4 號線享 0 元免費優惠。完整說明超商購買交通卡登錄生日流程與除外路線（2000 號急行巴士、東海線）。",
+          ZH_CN: "包含外国游客在内，满 6～12 岁儿童乘坐釜山市区公交、社区巴士与地铁 1～4 号线享 0 元免费优惠。详解便利店购买交通卡登记出生日期流程与除外路线（2000 路快线、东海线）。",
+          ES: "Todos los niños de 6 a 12 años (incluidos turistas extranjeros) viajan por 0 KRW en autobuses urbanos y Líneas 1–4 del metro de Busan. Consulta cómo registrar la fecha de nacimiento en la tarjeta y las líneas excluidas.",
+          FR: "Tous les enfants de 6 à 12 ans (touristes étrangers inclus) voyagent gratuitement (0 KRW) dans les bus et lignes 1 à 4 du métro de Busan. Découvrez l’enregistrement de la date de naissance sur la carte et les lignes exclues.",
         });
       } else if (tipsSubPage === 'bus-qr') {
         pageTitle = pickLang(language, {
-          KR: "부산 시내버스 모바일 QR 결제 가이드 (교통카드 없이 버스 타기) | 스탭리스 Stepless",
-          EN: "How to Ride Busan City Buses Without a Transit Card (Mobile QR & NFC Guide) | Stepless",
-          JA: "交通カードなしで釜山バスに乗る方法：モバイルQR決済＆スマホタッチ案内 | Stepless",
-          ZH_TW: "沒有交通卡也能搭釜山公車：手機行動交通卡＆車內 QR Code 付款指南 | Stepless",
-          ZH_CN: "没有交通卡也能坐釜山公交：手机移动交通卡＆车内 QR 二维码付款指南 | Stepless",
-          ES: "Cómo Subir a los Autobuses de Busan Sin Tarjeta Física (Pago Móvil QR y NFC) | Stepless",
-          FR: "Comment Prendre le Bus à Busan Sans Carte Physique (Paiement Mobile QR et NFC) | Stepless",
+          KR: "부산 시내버스 모바일 QR 간편결제 가이드 (결제 방법·전 노선 적용 범위·요금 규정) | 스탭리스 Stepless",
+          EN: "Busan City Bus Mobile QR Payment Guide (Zero Pay, Alipay & Coverage Rules) | Stepless",
+          JA: "釜山市内バス モバイルQR決済ガイド（PayPay・Alipay対応・全路線適用範囲と運賃規定）| Stepless",
+          ZH_TW: "釜山市區公車行動 QR 付款指南（支援 Alipay・WeChat Pay・全路線適用範圍與車資規定）| Stepless",
+          ZH_CN: "釜山市区公交手机 QR 扫码乘车指南（支持支付宝・微信支付・全路线适用范围与票价规定）| Stepless",
+          ES: "Pago Móvil con Código QR en Autobuses de Busan (Método, Cobertura y Tarifa de 1.700 KRW) | Stepless",
+          FR: "Paiement Mobile par QR Code dans les Bus de Busan (Méthode, Réseau Couvert et Tarif 1 700 KRW) | Stepless",
         });
         pageDesc = pickLang(language, {
-          KR: "실물 교통카드나 현금이 없을 때 스마트폰으로 부산 시내버스 요금을 결제하는 모바일 QR코드 탑승 방법과 외국인·여행객 이용 절차를 상세 안내합니다.",
-          EN: "Busan city buses are cashless. Learn how to board using mobile T-money/EZL NFC tap or the onboard QR code fare payment system when you do not have a physical transit card.",
-          JA: "キャッシュレス運行の釜山バスで実物の交通カードや現金がない場合でも、モバイル交通カード(NFC)や車内QRコードスキャンで運賃を支払って乗車する手順を解説します。",
-          ZH_TW: "釜山市區公車全面實施無現金搭車。若忘記攜帶實體交通卡，可透過手機 NFC 行動交通卡或掃描車門旁 QR Code 支付車資，輕鬆搭乘公車。",
-          ZH_CN: "釜山市区公交全面实施无现金乘车。若忘记携带实体交通卡，可通过手机 NFC 移动交通卡或扫描车门旁 QR 二维码支付车费，轻松搭乘公交。",
-          ES: "Los autobuses urbanos de Busan funcionan sin efectivo. Aprende a pagar con tarjeta móvil NFC o escaneando el código QR a bordo si no tienes tarjeta física T-money.",
-          FR: "Les bus de Busan fonctionnent sans espèces. Découvrez comment payer par NFC mobile ou via le QR code à bord si vous n’avez pas de carte T-money physique.",
+          KR: "현금·실물 교통카드 없이 차내 제로페이 QR코드를 스캔해 탑승하는 3단계 결제 방법(제로페이·알리페이·위챗페이·유니온페이·페이페이 지원), 부산 시내버스 전 노선 적용 범위 및 1인 1,700원 균일 요금·환승 미적용 규정을 안내합니다.",
+          EN: "How to board any Busan city bus without cash or a T-money card by scanning the in-bus Zero Pay QR code (supports Alipay, WeChat Pay, UnionPay, PayPay, Zero Pay): 3-step payment flow, all-city-bus coverage, flat 1,700 KRW fare, and no-transfer rule.",
+          JA: "現金や実物の交通カードなしで車内のZero Pay QRコードをスキャンして乗車する3ステップ（PayPay・Alipay・WeChat Pay・UnionPay対応）、釜山市内バス全路線の適用範囲、1人1,700ウォン均一運賃・乗換割引対象外ルールを案内します。",
+          ZH_TW: "免現金與實體交通卡，掃描車內 Zero Pay QR Code 即可搭乘釜山市區公車全路線（支援 Alipay、WeChat Pay、UnionPay、PayPay）：3 步驟付款教學、每人均一價 1,700 韓元與不適用轉乘優惠規定說明。",
+          ZH_CN: "无需现金与实体交通卡，扫描车内 Zero Pay 二维码即可乘坐釜山市区公交全路线（支持支付宝 Alipay、微信支付 WeChat Pay、银联 UnionPay、PayPay）：3 步扫码流程、每人 1,700 韩元均一票价及无换乘优惠规则说明。",
+          ES: "Cómo subir a todas las líneas de autobuses urbanos de Busan sin efectivo ni tarjeta física escaneando el código QR de Zero Pay a bordo (compatible con Alipay, WeChat Pay, UnionPay y PayPay), tarifa fija de 1.700 KRW y normas sin descuento de transbordo.",
+          FR: "Comment monter dans tous les bus urbains de Busan sans espèces ni carte physique en scannant le QR code Zero Pay à bord (compatible Alipay, WeChat Pay, UnionPay, PayPay) : paiement en 3 étapes, tarif fixe de 1 700 KRW et absence de correspondance gratuite.",
         });
       } else if (tipsSubPage === 'taxi') {
         pageTitle = pickLang(language, {
-          KR: "부산 콜택시 & 교통약자 특별교통수단(두리발·자비콜·동백택시) 이용 가이드 | 스탭리스 Stepless",
-          EN: "Busan Accessible Taxis (Duribal Wheelchair Van, Dongbaek Call Taxi & Jumbo Vans) | Stepless",
-          JA: "釜山タクシー＆福祉車両ガイド（車椅子対応ドリバル・椿コールタクシー・大型バン）| Stepless",
-          ZH_TW: "釜山計程車＆無障礙福祉車指南（輪椅專用車 Duribal・冬柏叫車・大型休旅計程車）| Stepless",
-          ZH_CN: "釜山出租车＆无障碍福祉车指南（轮椅专用车 Duribal・冬柏叫车・大型商务出租车）| Stepless",
-          ES: "Guía de Taxis Accesibles en Busan (Furgonetas con Rampa Duribal y Taxis Grandes) | Stepless",
-          FR: "Guide des Taxis Accessibles à Busan (Vans avec Rampe Duribal et Grands Taxis) | Stepless",
+          KR: "부산 택시 이용법 & 호출 앱 가이드 (기본요금 4,800원·카카오T·k.ride·우버·수하물 팁) | 스탭리스 Stepless",
+          EN: "Busan Taxi Fare & Calling App Guide (Kakao T, k.ride, Uber, Dongbaek & Large Vans) | Stepless",
+          JA: "釜山タクシーの乗り方＆配車アプリ完全ガイド（初乗り4,800ウォン・Kakao T・k.ride・Uber）| Stepless",
+          ZH_TW: "釜山計程車搭乘＆叫車 App 指南（起跳價 4,800 韓元・Kakao T・k.ride・Uber・大型車行李攻略）| Stepless",
+          ZH_CN: "釜山出租车乘坐＆叫车 App 指南（起步价 4,800 韩元・Kakao T・k.ride・Uber・大件行李攻略）| Stepless",
+          ES: "Cómo Tomar Taxi en Busan y Apps de Llamada (Tarifa Base 4.800 KRW, Kakao T, k.ride y Uber) | Stepless",
+          FR: "Prendre un Taxi à Busan et Applications VTC (Tarif de Base 4 800 KRW, Kakao T, k.ride et Uber) | Stepless",
         });
         pageDesc = pickLang(language, {
-          KR: "부산 지역 대표 브랜드 콜택시(동백택시·등대콜·부산콜) 및 중증장애인·휠체어 이용자 특별교통수단 두리발, 바우처 택시(자비콜·마카모디) 신청 방법과 연락처를 총정리했습니다.",
-          EN: "Complete directory of Busan call taxis, large jumbo vans for strollers and suitcases, and Duribal wheelchair-accessible lift vans operated by Busan Facilities Corporation.",
-          JA: "坂道の多い場所や雨天・深夜の移動に便利な釜山公式ブランドタクシー（椿タクシー・灯台コール）と、車椅子スロープ付きの特別交通手段「ドリバル(Duribal)」の予約・利用案内。",
-          ZH_TW: "整理釜山斜坡地形、雨天或深夜移動必備的官方計程車（冬柏計程車、燈塔叫車）、可放嬰兒車與多件行李的大型計程車，以及輪椅升降專用車「Duribal」預約電話與指南。",
-          ZH_CN: "整理釜山坡道地形、雨天或深夜出行必备的官方出租车（冬柏出租车、灯塔叫车）、可放婴儿车与多件行李的大型出租车，以及轮椅升降专用车“Duribal”预约电话与指南。",
-          ES: "Directorio completo de taxis oficiales en Busan, taxis grandes (Jumbo/Venti) para cochecitos y maletas, y furgonetas adaptadas con rampa para sillas de ruedas (Duribal).",
-          FR: "Répertoire complet des taxis officiels à Busan, grands taxis (Jumbo/Venti) pour poussettes et valises, et véhicules adaptés avec rampe pour fauteuils roulants (Duribal).",
+          KR: "부산 택시 기본요금(2km 4,800원)·결제 수단부터 내·외국인 맞춤 호출 앱(카카오T·k.ride·우버·동백택시) 비교, 대형 캐리어 다수 동반 시 벤티 대형 밴 호출 요령, 부산역·김해공항 주요 택시 승강장 및 분실물 연락처를 안내합니다.",
+          EN: "Complete guide to riding taxis in Busan: 4,800 KRW base fare (2 km) and card/T-money payment, comparing Kakao T, k.ride (for international cards), Uber, and Dongbaek Taxi, booking Venti large vans for suitcases, plus major taxi stands at KTX Busan Station and Gimhae Airport.",
+          JA: "釜山タクシーの初乗り運賃（2km 4,800ウォン）とカード・交通カード決済、旅行者向け配車アプリ比較（Kakao T・海外カード対応k.ride・Uber・椿タクシー）、大型スーツケース向けの大型バン(Venti)手配、釜山駅・金海空港のタクシー乗り場と忘れ物連絡先を解説。",
+          ZH_TW: "完整整理釜山計程車起跳車資（2 公里 4,800 韓元）與刷卡／交通卡付款方式、國內外旅客叫車 App 比較（Kakao T、支援海外信用卡的 k.ride、Uber、冬柏計程車）、多件大行李預約 Venti 大型車技巧，以及釜山站與金海機場計程車招呼站資訊。",
+          ZH_CN: "完整整理釜山出租车起步价（2 公里 4,800 韩元）与刷卡／交通卡支付方式、国内外游客叫车 App 对比（Kakao T、支持海外信用卡的 k.ride、Uber、冬柏出租车）、多件大行李预约 Venti 大型车技巧，以及釜山站与金海机场出租车乘车点信息。",
+          ES: "Guía práctica para tomar taxi en Busan: tarifa base de 4.800 KRW (2 km), pago con tarjeta o T-money, comparativa de apps (Kakao T, k.ride para tarjetas extranjeras, Uber y Dongbaek), furgonetas Venti para equipaje y paradas oficiales en la estación KTX y el aeropuerto.",
+          FR: "Guide pratique des taxis à Busan : tarif de base de 4 800 KRW (2 km), paiement par carte ou T-money, comparatif des applications (Kakao T, k.ride pour cartes étrangères, Uber, Dongbaek), vans Venti pour grandes valises et stations officielles à la gare KTX et à l’aéroport.",
         });
       } else if (tipsSubPage === 'transit' || tipsSubPage === 'transfer') {
         pageTitle = pickLang(language, {
@@ -3015,7 +3015,12 @@ export default function App() {
                 {currentTab !== 'schedule' &&
                   currentTab !== 'exploration' &&
                   tipsSubPage !== 'schedule' &&
-                  tipsSubPage !== 'exploration' && (
+                  tipsSubPage !== 'exploration' &&
+                  selectedItineraryCategory !== 'MY_ROUTE' &&
+                  !(
+                    (currentTab === 'courses' || (currentTab === 'tips' && tipsSubPage === 'courses')) &&
+                    !selectedItineraryCategory
+                  ) && (
                     <BusanAffiliateQuickBar
                       language={language}
                       variant={

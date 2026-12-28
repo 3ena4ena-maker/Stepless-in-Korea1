@@ -1176,18 +1176,17 @@ function buildAllStaticPages(): StaticRoutePage[] {
 
   pages.push({
     routePath: '/my-route',
-    title: '내 여행 루트 만들기 (맞춤 부산 여행 코스 플래너) | Custom Busan Trip Route Planner | 스텝리스 Stepless',
-    description: '부산 명소·맛집·전통시장을 내 여행 루트에 담아 경유지 순서를 조정하고, 직선거리 계산 및 네이버 지도·구글맵 실시간 대중교통 길찾기를 원클릭으로 실행하세요.',
-    h1: '내 여행 루트 플래너 (Custom Busan Trip Route Builder & Transit Navigator)',
-    lead: '스텝리스의 각 여행 코스에서 원하는 명소·식당·카페·시장을 담아 나만의 부산 여행 일정을 구성하고, 경유지 간 거리 확인과 네이버 지도(한국어) 및 구글맵(다국어) 실시간 대중교통 길찾기를 바로 연결할 수 있는 인터랙티브 플래너입니다.',
+    title: '내 여행 루트 만들기 (맞춤 부산 여행 코스 플래너 & 이용 안내) | 스텝리스 Stepless',
+    description: '담은 부산 여행지를 지도 위에 순서대로 연결하고 거리 확인 및 네이버·구글맵 길찾기를 실행하는 맞춤 동선 도구(브라우저 localStorage 저장).',
+    h1: '내 여행 루트 플래너 (Custom Busan Route Planner)',
+    lead: '담은 장소를 지도 위에 순서대로 연결하고 대중교통 길찾기를 바로 여는 맞춤 동선 도구입니다.',
     bodyHtml: `
           <section style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-            <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">스텝리스 맞춤 부산 여행 루트 플래너 주요 기능 및 활용법</h2>
-            <ol style="font-size: 14px; color: #334155; padding-left: 20px;">
-              <li><strong>경유지 담기 및 순서 최적화:</strong> <a href="/tips/courses/gourmet">식도락</a>, <a href="/tips/courses/attraction">핵심 명소</a>, <a href="/tips/courses/market">전통시장</a>, <a href="/tips/courses/experience">체험·박물관</a> 카드에서 [루트 추가] 버튼을 누르면 내 루트 지도에 자동 저장됩니다.</li>
-              <li><strong>구간별 거리 자동 계산:</strong> 담은 장소들의 위도·경도 정밀 좌표를 기반으로 이전 장소에서 다음 장소까지의 이동 거리를 자동으로 계산해 동선 낭비를 줄여줍니다.</li>
-              <li><strong>네이버 지도 &amp; 구글맵 원클릭 대중교통 길찾기:</strong> 내국인 여행객에게는 실시간 시내버스·도시철도 도착 정보가 정확한 네이버 지도 대중교통 길찾기를, 외국인 여행객에게는 영문 Google Maps Transit 길찾기를 즉시 연결합니다.</li>
-              <li><strong>배리어프리 지하철역 연계:</strong> 각 경유지에서 가장 가까운 <a href="/search">부산 지하철역 엘리베이터 출구</a> 정보를 함께 확인하여 캐리어·유모차·휠체어 이동 시 계단 없는 최적 경로를 계획할 수 있습니다.</li>
+            <h2 style="font-size: 18px; font-weight: 800; margin-top: 0; color: #11161B;">내 여행 루트 이용 안내</h2>
+            <ol style="font-size: 14px; color: #334155; padding-left: 20px; margin-bottom: 0;">
+              <li><strong>장소 추가:</strong> 검색창에서 직접 추가하거나 추천 여행 코스 카드의 [⭐ 루트 추가]를 누르세요.</li>
+              <li><strong>순서·길찾기:</strong> 화살표로 방문 순서를 바꾸고 구간별 거리 확인과 네이버·구글맵 길찾기를 실행할 수 있습니다.</li>
+              <li><strong>저장 위치:</strong> 로그인 없이 현재 브라우저(<code>localStorage</code>)에만 보관됩니다. 다른 기기에서 볼 때는 [루트 공유하기] 링크를 복사하세요.</li>
             </ol>
           </section>`
   });
@@ -1243,48 +1242,54 @@ function buildAllStaticPages(): StaticRoutePage[] {
 
   pages.push({
     routePath: '/tips/child-free',
-    title: '부산 어린이 대중교통 요금 전면 무료 가이드 & 유모차 이동 팁 | 스텝리스 Stepless',
-    description: '만 6세~12세 어린이 부산 시내버스·마을버스·도시철도 요금 무료 혜택 적용 방법, 어린이 교통카드 등록 절차 및 영유아 유모차 동반 가족 여행 팁을 안내합니다.',
-    h1: '부산 영유아·어린이 대중교통 요금 무료화 가이드 & 유모차 탑승 팁',
-    lead: '부산광역시는 전국 최초로 어린이 대중교통 요금 무료화를 시행하고 있습니다. 만 6세 이상~만 12세 이하 어린이 교통카드 이용 방법과 영유아 유모차 동반 시 지하철 넓은 개찰구(장애인 게이트) 이용법을 확인하세요.',
+    title: '어린이 대중교통 무료 요금 안내 (만 6~12세 대상·교통카드 등록 방법) | 스텝리스 Stepless',
+    description: '만 6세~12세 어린이(외국인 관광객 포함)를 대상으로 부산 시내버스·마을버스·지하철 1~4호선 요금이 0원 적용되는 대상 기준과 편의점 생년월일 교통카드 등록 방법, 제외 노선(2000번·동해선)을 안내합니다.',
+    h1: '어린이 대중교통 무료 요금 안내 (만 6~12세 지원 대상 & 교통카드 등록 요령)',
+    lead: '부산 대중교통 어린이 무료 정책은 타 지역 거주자 및 외국인 관광객을 포함한 만 6세~12세 어린이 전원을 대상으로 합니다. 편의점 생년월일 교통카드 등록 방법과 적용 노선·예외 노선을 확인하세요.',
     bodyHtml: `
           <section style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-            <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">어린이 무료 요금 적용 기준 및 교통카드 사용법</h2>
-            <p style="font-size: 14px; color: #334155;">만 6세 미만 영유아는 보호자 동반 시 별도 카드 없이 무료로 탑승하며, 만 6세~만 12세(초등학생 연령) 어린이는 편의점 등에서 생년월일이 등록된 <strong>어린이 선불 교통카드(티머니·이즐 등)</strong>를 사용해 승하차 단말기에 태그하면 부산 시내버스, 마을버스, 도시철도(1~4호선) 요금이 0원(무료)으로 처리됩니다. 현금 승차 시에는 무료 혜택이 적용되지 않으므로 반드시 어린이 등록 교통카드를 지참하세요.</p>
-            <h3 style="font-size: 16px; font-weight: 800; color: #11161B;">유모차 동반 가족을 위한 지하철 개찰구 통과 팁</h3>
-            <p style="font-size: 14px; color: #334155; margin-bottom: 0;">모든 부산 지하철역 대합실에는 일반 삼각 게이트 옆에 폭이 넓은 <strong>교통약자·유모차 전용 플랩 게이트(슬라이딩 도어)</strong>가 설치되어 있습니다. 엘리베이터에서 내려 넓은 게이트에 카드를 태그하면 유모차를 접지 않고 그대로 승강장까지 안전하게 진입할 수 있습니다.</p>
+            <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">부산 어린이 대중교통 무료 요금 핵심 기준 4가지</h2>
+            <ul style="font-size: 14px; color: #334155; padding-left: 20px; margin-bottom: 0;">
+              <li><strong>지원 대상 연령:</strong> 만 6세 ~ 12세 어린이 전원 대상 (부산 거주자뿐 아니라 타 지역 거주 어린이 및 외국인 관광객 어린이 포함, 만 6세 미만 영유아는 보호자 동반 무료).</li>
+              <li><strong>부과 요금 및 혜택:</strong> 어린이 등록 교통카드로 승·하차 단말기 접촉 시 <strong>0원</strong> (단, 카드 없이 현금 탑승 시에는 일반 어린이 요금 부과).</li>
+              <li><strong>교통카드 등록 요령:</strong> 편의점(CU·GS25·세븐일레븐·이마트24 등)에서 선불 교통카드(티머니·이즐 등) 구매 후 계산대에서 어린이 생년월일을 등록하거나 전용 앱에서 활성화해 사용합니다.</li>
+              <li><strong>이용 범위 및 예외 노선:</strong> 부산 시내버스, 마을버스, 부산 도시철도 1~4호선에 적용되며, 광역급행 2000번 버스와 코레일 동해선은 무료 대상에서 제외됩니다.</li>
+            </ul>
           </section>`
   });
 
   pages.push({
     routePath: '/tips/bus-qr',
-    title: '부산 시내버스 모바일 QR 결제 가이드 (교통카드 없이 버스 타기) | 스텝리스 Stepless',
-    description: '실물 교통카드나 현금이 없을 때 스마트폰으로 부산 시내버스 요금을 결제하는 모바일 QR코드 탑승 방법과 외국인·여행객 이용 절차를 상세 안내합니다.',
-    h1: '부산 시내버스 모바일 QR 간편 결제 이용 가이드',
-    lead: '부산 시내버스는 현금 없는 버스로 운영되고 있습니다. 실물 교통카드를 깜빡했거나 외국인 친구와 함께 여행할 때 버스 내 QR 코드와 모바일 교통카드로 간편하게 탑승하는 방법을 안내합니다.',
+    title: '부산 시내버스 모바일 QR 간편결제 가이드 (결제 방법·전 노선 적용 범위·요금 규정) | 스탭리스 Stepless',
+    description: '현금·실물 교통카드 없이 차내 제로페이 QR코드를 스캔해 탑승하는 3단계 결제 방법(제로페이·알리페이·위챗페이·유니온페이·페이페이 지원), 부산 시내버스 전 노선 적용 범위 및 1인 1,700원 균일 요금·환승 미적용 규정을 안내합니다.',
+    h1: '부산 시내버스 모바일 QR 간편결제 가이드 (결제 방법 & 적용 범위)',
+    lead: '현금이나 실물 교통카드가 없어도 스마트폰 결제 앱으로 부산 시내버스 전 노선 차내에 부착된 제로페이(Zero Pay) QR코드를 스캔해 간편하게 탑승할 수 있습니다.',
     bodyHtml: `
           <section style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-            <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">교통카드 없이 부산 시내버스 탑승하는 2가지 방법</h2>
-            <ol style="font-size: 14px; color: #334155; padding-left: 20px; margin-bottom: 0;">
-              <li><strong>모바일 티머니 / 이즐(EZL) / 삼성페이 NFC 태그:</strong> 스마트폰에 모바일 교통카드 기능이 활성화되어 있다면 실물 카드와 동일하게 승·하차 단말기에 휴대폰 뒷면을 태그하여 즉시 탑승 및 30분 무료 환승 혜택을 받을 수 있습니다.</li>
-              <li><strong>버스 출입문 부착 QR 코드 스캔 계좌이체/결제 안내:</strong> 현금 없는 시내버스에서 교통카드가 전혀 없는 경우, 운전석 인근에 비치된 요금 납부 안내문(또는 QR 코드)을 스마트폰 카메라로 스캔하여 안내된 전용 계좌로 요금을 이체하고 탑승할 수 있습니다. 단, 계좌이체 납부 시에는 지하철-버스 무료 환승 할인이 적용되지 않으므로 2회 이상 이동 시에는 편의점에서 선불 교통카드를 구매하는 것이 훨씬 경제적입니다.</li>
+            <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">차내 QR 결제 3단계 방법 및 요금·적용 범위</h2>
+            <ol style="font-size: 14px; color: #334155; padding-left: 20px; margin-bottom: 12px;">
+              <li><strong>탑승 후 차내 제로페이 QR 스캔:</strong> 지원 결제 앱(제로페이, 알리페이 Alipay, 위챗페이 WeChat Pay, 유니온페이 UnionPay, 일본 페이페이 PayPay 등)을 켜고 버스 내부에 부착된 제로페이 QR코드를 스캔합니다.</li>
+              <li><strong>결제 옵션 선택 &amp; 자동 환전:</strong> 해외 간편결제 앱 이용 시 탑승객의 현지 통화로 요금이 자동 환전 표시됩니다.</li>
+              <li><strong>운전기사님께 완료 화면 제시:</strong> 스마트폰에 표시된 결제 완료 화면을 기사님께 보여주고 탑승합니다.</li>
             </ol>
+            <p style="font-size: 14px; color: #334155; margin: 0;"><strong>적용 범위 및 필수 수칙:</strong> <strong>부산 시내버스 전 노선</strong>에 적용되며, 요금은 성인·청소년·어린이 구분 없이 <strong>1인당 균일 1,700원</strong>입니다. 다인 일괄 결제가 불가하므로 각자 스마트폰으로 1인 1결제해야 하며, 현금 대체 결제 방식이므로 버스·지하철 간 환승 할인은 적용되지 않습니다.</p>
           </section>`
   });
 
   pages.push({
     routePath: '/tips/taxi',
-    title: '부산 콜택시 & 교통약자 특별교통수단(두리발·자비콜·동백택시) 이용 가이드 | 스텝리스 Stepless',
-    description: '부산 지역 대표 브랜드 콜택시(동백택시·등대콜·부산콜) 및 중증장애인·휠체어 이용자 특별교통수단 두리발, 바우처 택시(자비콜·마카모디) 신청 방법과 연락처를 총정리했습니다.',
-    h1: '부산 콜택시 & 교통약자 특별교통수단(두리발·바우처 택시) 종합 안내',
-    lead: '가파른 언덕 지형이나 우천 시, 또는 심야 시간대 보행 약자와 가족 여행객이 안전하고 편리하게 이동할 수 있는 부산 공식 콜택시 및 교통약자 전용 차량(두리발·자비콜·마카모디) 이용 정보입니다.',
+    title: '부산 택시 이용법 & 호출 앱 가이드 (기본요금 4,800원·카카오T·k.ride·우버·수하물 팁) | 스탭리스 Stepless',
+    description: '부산 택시 기본요금(2km 4,800원)·결제 수단부터 내·외국인 맞춤 호출 앱(카카오T·k.ride·우버·동백택시) 비교, 대형 캐리어 다수 동반 시 벤티 대형 밴 호출 요령, 부산역·김해공항 주요 택시 승강장 및 분실물 연락처를 안내합니다.',
+    h1: '부산 택시 이용법 & 호출 앱 가이드 (요금 체계 · 카카오T · k.ride · 우버)',
+    lead: '기본요금 4,800원 체계와 카드·교통카드 결제 방법부터 내국인·외국인 방문객별 최적의 택시 호출 앱, 대형 캐리어 적재를 위한 대형 밴(벤티) 선택 팁, 주요 역·공항 승강장 위치까지 한눈에 정리했습니다.',
     bodyHtml: `
           <section style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-            <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">부산 교통약자 이동지원센터 및 일반 콜택시 핵심 디렉토리</h2>
+            <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">부산 택시 요금·호출 앱·수하물 핵심 가이드</h2>
             <ul style="font-size: 14px; color: #334155; padding-left: 20px; margin-bottom: 0;">
-              <li><strong>두리발 (부산시설공단 특별교통수단, 1555-1114):</strong> 휠체어 탑승 설비(리프트·슬로프)가 장착된 특장 차량으로, 중증 보행장애인 및 타 지역 등록 장애인 방문객도 사전 서류 등록을 통해 저렴한 대중교통 수준의 요금으로 이용할 수 있습니다.</li>
-              <li><strong>임산부 콜택시 마카모디 &amp; 바우처 택시 자비콜 (051-500-8888):</strong> 부산시 등록 교통약자 및 임산부를 위한 바우처 할인 택시 서비스입니다.</li>
-              <li><strong>부산 통합 브랜드 콜택시 (동백택시 / 등대콜 051-600-1000 / 부산콜 051-200-2000):</strong> 일반 중형·대형(벤티/점보) 택시 호출이 가능하며, 접이식 유모차나 대형 캐리어 2~3개 이상 동반 시에는 트렁크 공간이 넓은 대형 승합 택시 호출을 권장합니다.</li>
+              <li><strong>기본 요금 &amp; 결제 수단:</strong> 중형 택시 기본요금 4,800원(2km 기준, 심야할증 23:00~04:00). 신용·체크카드, 선불·후불 교통카드(티머니·이즐), 현금 결제 모두 가능합니다.</li>
+              <li><strong>내·외국인별 택시 호출 앱:</strong> 국내 여행객은 <strong>카카오T(Kakao T)</strong>와 부산 지역화폐 캐시백이 적용되는 <strong>동백택시(동백전 앱)</strong>를, 해외 전화번호·해외 신용카드를 사용하는 외국인 방문객은 본인인증 없이 가입 가능한 <strong>k.ride</strong> 또는 글로벌 계정이 그대로 연동되는 <strong>우버(Uber)</strong>를 이용하면 편리합니다.</li>
+              <li><strong>수하물 적재 &amp; 대형 차종:</strong> 일반 트렁크 적재는 무료이며, 대형 캐리어가 여러 개이거나 접이식 유모차·가족 인원이 많을 때는 호출 앱에서 대형 승합 밴(<strong>카카오T 벤티 Venti</strong> 등)을 선택하는 것을 권장합니다.</li>
+              <li><strong>주요 지정 승강장 &amp; 분실물·통역 연락처:</strong> KTX 부산역(1층 6번 출구 밖), 김해공항(국내·국제선 1층 게이트 앞), 해운대해수욕장, 서면역(7·15번 출구 앞) 전용 승강장을 이용할 수 있으며, 분실물 및 통역은 부산시 120 콜센터(051-120) 및 24시간 관광통역안내(1330)로 문의할 수 있습니다.</li>
             </ul>
           </section>`
   });
@@ -2195,32 +2200,32 @@ const HUB_AND_ARTICLE_META: Record<string, MultilingualRouteMeta> = {
   },
   '/my-route': {
     title: {
-      EN: 'Custom Busan Trip Route Planner & One-Click Transit Navigator | Stepless',
-      JA: 'マイルート作成（カスタム釜山旅行プランナー＆乗換ナビ連携）| Stepless',
-      ZH_TW: '我的旅遊路線規劃器（自訂釜山自由行行程＆一鍵大眾運輸導航）| Stepless',
-      ZH_CN: '我的旅游路线规划器（自定义釜山自由行行程＆一键公共交通导航）| Stepless',
-      ES: 'Planificador Personalizado de Rutas por Busan y Navegador de Transporte | Stepless',
-      FR: 'Planificateur d’Itinéraire Personnalisé à Busan et Navigateur de Transport | Stepless',
+      EN: 'Custom Busan Trip Route Planner & How-To Guide | Stepless',
+      JA: 'マイルート作成（カスタム釜山旅行プランナー＆使い方ガイド）| Stepless',
+      ZH_TW: '我的旅遊路線規劃器（自訂釜山自由行路線＆使用說明）| Stepless',
+      ZH_CN: '我的旅游路线规划器（自定义釜山自由行路线＆使用说明）| Stepless',
+      ES: 'Planificador Personalizado de Rutas por Busan y Guía de Uso | Stepless',
+      FR: 'Planificateur d’Itinéraire Personnalisé à Busan et Guide d’Utilisation | Stepless',
     },
     description: {
-      EN: 'Build your own custom Busan travel itinerary by adding restaurants, landmarks, and markets, calculate stop-by-stop distances, and launch Google Maps or Naver Map transit directions in one click.',
-      JA: '釜山の観光名所・グルメ・カフェ・伝統市場をマイルートに追加して順番を並び替え、スポット間の距離計算やGoogleマップ・NAVERマップのリアルタイム公共交通ルート検索をワンクリックで実行できます。',
-      ZH_TW: '將釜山景點、美食餐廳、咖啡廳與傳統市場加入專屬旅遊路線，自由調整順序、計算各站直線距離，並一鍵開啟 Google Maps 或 Naver Map 大眾運輸路線導航。',
-      ZH_CN: '将釜山景点、美食餐厅、咖啡厅与传统市场加入专属旅游路线，自由调整顺序、计算各站直线距离，并一键开启 Google Maps 或 Naver Map 公共交通路线导航。',
-      ES: 'Crea tu propio itinerario por Busan añadiendo restaurantes, mercados y atracciones, calcula distancias entre paradas y abre rutas de transporte público en Google Maps con un clic.',
-      FR: 'Créez votre propre itinéraire à Busan en ajoutant restaurants, marchés et sites touristiques, calculez les distances entre les étapes et lancez Google Maps en un clic.',
+      EN: 'Interactive Busan route planner tool: add restaurants, landmarks, and markets, reorder stops on the map, launch Google Maps transit directions, and keep your list privately in browser localStorage.',
+      JA: '釜山の観光名所・グルメ・市場を追加して順番を並び替え、区間距離計算やGoogleマップ乗換検索を実行できるルート作成ツール。スポット追加方法とブラウザ内(localStorage)保存の仕組みを案内します。',
+      ZH_TW: '將釜山景點、美食與傳統市場加入專屬路線，於地圖調整順序並一鍵開啟 Google Maps 大眾運輸導航。完整說明新增地點方式、瀏覽器本機(localStorage)儲存機制與推薦行程起點。',
+      ZH_CN: '将釜山景点、美食与传统市场加入专属路线，在地图调整顺序并一键打开 Google Maps 公共交通导航。完整说明添加地点方式、浏览器本地(localStorage)存储机制与推荐路线起点。',
+      ES: 'Herramienta interactiva para crear tu ruta por Busan: añade lugares, ordena paradas en el mapa, abre indicaciones en Google Maps y guarda tus datos localmente en el navegador (localStorage).',
+      FR: 'Outil interactif d’itinéraire à Busan : ajoutez des lieux, réorganisez vos étapes sur la carte, lancez Google Maps et conservez vos données localement dans votre navigateur (localStorage).',
     },
     sections: [
       {
         headingEn: 'How to Use the Custom Busan Trip Route Planner',
         paragraphsEn: [
-          'The Stepless Custom Route Planner lets you combine stops from any of our 8 curated Busan travel courses into a single personalized day-by-day route.',
+          'The Stepless Custom Route Planner starts empty on your first visit so you can combine stops from any of our curated Busan travel courses into your own personalized day-by-day route.',
         ],
         bulletsEn: [
-          'Add & Reorder Stops: Click Add to Route on any restaurant, museum, market, or coastal landmark card to save it to your interactive map.',
-          'Automatic Leg Distance Calculation: Instantly see the exact distance between consecutive stops based on verified GPS coordinates to avoid backtracking.',
-          'One-Click Transit Navigation: Launch real-time bus and subway directions between any two stops in Google Maps (for international travelers) or Naver Map (for Korean transit timetables).',
-          'Step-Free Subway Pairing: Check the nearest elevator exit number for every stop so stroller, wheelchair, and luggage travelers can move without stairs.',
+          'Add & Reorder Stops: Search for any place directly on this page or click Add Route on any restaurant, museum, market, or landmark card, then use the up/down arrows to reorder your numbered map pins.',
+          'Where Your Data Is Stored (Browser localStorage): No login or server upload is required—your route is saved privately in your current device browser’s localStorage. Use Share Route to copy a portable link before clearing browser data or switching devices.',
+          'One-Click Transit Navigation: Launch real-time bus and subway directions between consecutive stops in Google Maps or Naver Map.',
+          'Start from Curated Courses: Browse our 1-Day, 2-Day, 3-Day, Food, Attractions, or Traditional Market courses to pick verified step-free stops.',
         ],
       },
     ],
@@ -2289,92 +2294,92 @@ const HUB_AND_ARTICLE_META: Record<string, MultilingualRouteMeta> = {
   },
   '/tips/child-free': {
     title: {
-      EN: 'Busan Free Public Transit for Children (Ages 6–12) & Stroller Gate Guide | Stepless',
-      JA: '釜山の子供（満6〜12歳）公共交通運賃無料ガイド＆ベビーカー改札通過のコツ | Stepless',
-      ZH_TW: '釜山兒童（6～12歲）大眾運輸免費搭車指南＆嬰兒車寬敞閘門通行攻略 | Stepless',
-      ZH_CN: '釜山儿童（6～12岁）公共交通免费乘车指南＆婴儿车宽敞闸机通行攻略 | Stepless',
-      ES: 'Transporte Público Gratuito para Niños en Busan (6 a 12 Años) y Acceso con Cochecito | Stepless',
-      FR: 'Transports Publics Gratuits pour les Enfants à Busan (6 à 12 Ans) et Accès Poussette | Stepless',
+      EN: 'Busan Children Free Public Transit Fare Guide (Ages 6–12 Eligibility & Card Registration) | Stepless',
+      JA: '釜山 子供の公共交通運賃無料ガイド（満6〜12歳対象・子供用交通カード登録方法）| Stepless',
+      ZH_TW: '釜山兒童大眾運輸免費搭車指南（滿 6～12 歲適用對象＆兒童交通卡登錄教學）| Stepless',
+      ZH_CN: '釜山儿童公共交通免费乘车指南（满 6～12 岁适用对象＆儿童交通卡登记方法）| Stepless',
+      ES: 'Transporte Público Gratuito para Niños en Busan (6 a 12 Años y Registro de Tarjeta) | Stepless',
+      FR: 'Transports Publics Gratuits pour les Enfants à Busan (6 à 12 Ans et Carte Enfant) | Stepless',
     },
     description: {
-      EN: 'How families can enjoy free Busan subway and bus fares for children under 6 and registered children ages 6–12, plus tips for using wide accessible stroller gates in every subway station.',
-      JA: '満6歳未満の乳幼児および子供用交通カード登録済みの満6〜12歳児童を対象とした釜山地下鉄・市内バス運賃無料特典の利用方法と、ベビーカーを畳まずに通れる幅広改札ゲート案内。',
-      ZH_TW: '介紹未滿 6 歲幼童與 6～12 歲兒童使用記名兒童交通卡免費搭乘釜山地鐵與公車的方法，以及推嬰兒車免收折直接通過地鐵站加寬無障礙閘門的實用技巧。',
-      ZH_CN: '介绍未满 6 岁幼童与 6～12 岁儿童使用实名儿童交通卡免费乘坐釜山地铁与公交的方法，以及推婴儿车免折叠直接通过地铁站加宽无障碍闸机的实用技巧。',
-      ES: 'Cómo disfrutar de transporte público gratuito en Busan para niños menores de 6 años y de 6 a 12 años con tarjeta infantil, además de consejos para cruzar los torniquetes anchos con cochecito.',
-      FR: 'Comment bénéficier des transports gratuits à Busan pour les enfants de moins de 6 ans et de 6 à 12 ans avec carte enfant, et utiliser les portillons larges pour poussettes.',
+      EN: 'All children ages 6–12 (including international tourists) ride Busan city buses, village buses, and Subway Lines 1–4 for 0 KRW. Learn convenience-store birth-date card registration and exclusions (Express Bus 2000 & Donghae Line).',
+      JA: '外国人旅行者を含む満6〜12歳の子供全員を対象に釜山市内バス・マウルバス・地下鉄1〜4号線が0円になる対象年齢基準、コンビニでの生年月日カード登録手順、対象外路線（急行2000番・東海線）を解説します。',
+      ZH_TW: '包含外國旅客在內，滿 6～12 歲兒童搭乘釜山市區公車、社區巴士與地鐵 1～4 號線享 0 元免費優惠。完整說明超商購買交通卡登錄生日流程與除外路線（2000 號急行巴士、東海線）。',
+      ZH_CN: '包含外国游客在内，满 6～12 岁儿童乘坐釜山市区公交、社区巴士与地铁 1～4 号线享 0 元免费优惠。详解便利店购买交通卡登记出生日期流程与除外路线（2000 路快线、东海线）。',
+      ES: 'Todos los niños de 6 a 12 años (incluidos turistas extranjeros) viajan por 0 KRW en autobuses urbanos y Líneas 1–4 del metro de Busan. Consulta cómo registrar la fecha de nacimiento en la tarjeta y las líneas excluidas.',
+      FR: 'Tous les enfants de 6 à 12 ans (touristes étrangers inclus) voyagent gratuitement (0 KRW) dans les bus et lignes 1 à 4 du métro de Busan. Découvrez l’enregistrement de la date de naissance sur la carte et les lignes exclues.',
     },
     sections: [
       {
-        headingEn: 'Child Fare Exemption & Family Stroller Tips in Busan',
+        headingEn: 'Child Fare Exemption Eligibility & Card Registration in Busan',
         paragraphsEn: [
-          'Busan Metropolitan City was the first city in Korea to introduce 0 KRW public transit fares for children to make family travel easier.',
+          'Busan Metropolitan City provides 0 KRW public transit fares for children ages 6 to 12—including domestic visitors and international tourists.',
         ],
         bulletsEn: [
-          'Infants & Toddlers Under Age 6: Up to 3 children under age 6 ride free without a card when accompanied by a fare-paying adult.',
-          'Children Ages 6–12 (Elementary School Age): Purchase a T-money or EZL card at any convenience store (CU, GS25, 7-Eleven, Emart24) and ask the staff to register the child’s date of birth. Tapping a registered child card charges 0 KRW on Busan city buses, village buses, and subway lines 1–4.',
-          'Wide Stroller & Wheelchair Flap Gates: Every Busan subway station concourse features a wide automatic barrier-free gate next to the standard turnstiles so you never have to fold your stroller.',
+          'Target Age Group: All children aged 6 to 12 (elementary school age, including foreign visitors) qualify with a registered child transit card; children under age 6 ride free with a guardian.',
+          'How to Register a Child Transit Card: Purchase a T-money or EZL card at any convenience store (CU, GS25, 7-Eleven, Emart24) and ask the cashier to register the child’s date of birth. Tapping the registered card charges 0 KRW (cash boarding charges regular child fare).',
+          'Coverage & Exclusions: Valid on Busan city buses, village buses, and Busan Subway Lines 1–4. Express Bus No. 2000 and the Korail Donghae Line are excluded.',
         ],
       },
     ],
   },
   '/tips/bus-qr': {
     title: {
-      EN: 'How to Ride Busan City Buses Without a Transit Card (Mobile QR & NFC Guide) | Stepless',
-      JA: '交通カードなしで釜山バスに乗る方法：モバイルQR決済＆スマホタッチ案内 | Stepless',
-      ZH_TW: '沒有交通卡也能搭釜山公車：手機行動交通卡＆車內 QR Code 付款指南 | Stepless',
-      ZH_CN: '没有交通卡也能坐釜山公交：手机移动交通卡＆车内 QR 二维码付款指南 | Stepless',
-      ES: 'Cómo Subir a los Autobuses de Busan Sin Tarjeta Física (Pago Móvil QR y NFC) | Stepless',
-      FR: 'Comment Prendre le Bus à Busan Sans Carte Physique (Paiement Mobile QR et NFC) | Stepless',
+      EN: 'Busan City Bus Mobile QR Payment Guide (Zero Pay, Alipay & Coverage Rules) | Stepless',
+      JA: '釜山市内バス モバイルQR決済ガイド（PayPay・Alipay対応・全路線適用範囲と運賃規定）| Stepless',
+      ZH_TW: '釜山市區公車行動 QR 付款指南（支援 Alipay・WeChat Pay・全路線適用範圍與車資規定）| Stepless',
+      ZH_CN: '釜山市区公交手机 QR 扫码乘车指南（支持支付宝・微信支付・全路线适用范围与票价规定）| Stepless',
+      ES: 'Pago Móvil con Código QR en Autobuses de Busan (Método, Cobertura y Tarifa de 1.700 KRW) | Stepless',
+      FR: 'Paiement Mobile par QR Code dans les Bus de Busan (Méthode, Réseau Couvert et Tarif 1 700 KRW) | Stepless',
     },
     description: {
-      EN: 'Busan city buses are cashless. Learn how to board using mobile T-money/EZL NFC tap or the onboard QR code fare payment system when you do not have a physical transit card.',
-      JA: 'キャッシュレス運行の釜山バスで実物の交通カードや現金がない場合でも、モバイル交通カード(NFC)や車内QRコードスキャンで運賃を支払って乗車する手順を解説します。',
-      ZH_TW: '釜山市區公車全面實施無現金搭車。若忘記攜帶實體交通卡，可透過手機 NFC 行動交通卡或掃描車門旁 QR Code 支付車資，輕鬆搭乘公車。',
-      ZH_CN: '釜山市区公交全面实施无现金乘车。若忘记携带实体交通卡，可通过手机 NFC 移动交通卡或扫描车门旁 QR 二维码支付车费，轻松搭乘公交。',
-      ES: 'Los autobuses urbanos de Busan funcionan sin efectivo. Aprende a pagar con tarjeta móvil NFC o escaneando el código QR a bordo si no tienes tarjeta física T-money.',
-      FR: 'Les bus de Busan fonctionnent sans espèces. Découvrez comment payer par NFC mobile ou via le QR code à bord si vous n’avez pas de carte T-money physique.',
+      EN: 'How to board any Busan city bus without cash or a T-money card by scanning the in-bus Zero Pay QR code (supports Alipay, WeChat Pay, UnionPay, PayPay, Zero Pay): 3-step payment flow, all-city-bus coverage, flat 1,700 KRW fare, and no-transfer rule.',
+      JA: '現金や実物の交通カードなしで車内のZero Pay QRコードをスキャンして乗車する3ステップ（PayPay・Alipay・WeChat Pay・UnionPay対応）、釜山市内バス全路線の適用範囲、1人1,700ウォン均一運賃・乗換割引対象外ルールを案内します。',
+      ZH_TW: '免現金與實體交通卡，掃描車內 Zero Pay QR Code 即可搭乘釜山市區公車全路線（支援 Alipay、WeChat Pay、UnionPay、PayPay）：3 步驟付款教學、每人均一價 1,700 韓元與不適用轉乘優惠規定說明。',
+      ZH_CN: '无需现金与实体交通卡，扫描车内 Zero Pay 二维码即可乘坐釜山市区公交全路线（支持支付宝 Alipay、微信支付 WeChat Pay、银联 UnionPay、PayPay）：3 步扫码流程、每人 1,700 韩元均一票价及无换乘优惠规则说明。',
+      ES: 'Cómo subir a todas las líneas de autobuses urbanos de Busan sin efectivo ni tarjeta física escaneando el código QR de Zero Pay a bordo (compatible con Alipay, WeChat Pay, UnionPay y PayPay), tarifa fija de 1.700 KRW y normas sin descuento de transbordo.',
+      FR: 'Comment monter dans tous les bus urbains de Busan sans espèces ni carte physique en scannant le QR code Zero Pay à bord (compatible Alipay, WeChat Pay, UnionPay, PayPay) : paiement en 3 étapes, tarif fixe de 1 700 KRW et absence de correspondance gratuite.',
     },
     sections: [
       {
-        headingEn: '2 Ways to Board Cashless Busan City Buses',
+        headingEn: '3-Step In-Bus Zero Pay QR Payment & Coverage Rules',
         paragraphsEn: [
-          'All city buses in Busan operate on a cashless system without coin boxes. If you do not have a physical T-money card in hand, use one of these two methods:',
+          'All Busan city bus routes accept Zero Pay global QR mobile payments so travelers without cash or a physical transit card can board using their smartphone.',
         ],
         bulletsEn: [
-          'Method 1 — Mobile Transit Card (NFC Tap): Activate Mobile T-money, EZL, Apple Pay T-money, or Samsung Pay transit card on your smartphone and tap the reader when boarding and alighting to enjoy full 30-minute free transfer discounts.',
-          'Method 2 — Onboard QR Code Fare Notice: If you have no transit card at all, scan the QR code posted near the driver’s booth to pay the single-ride fare digitally. Because QR transfers do not include free subway-bus transfer discounts, purchasing a prepaid transit card at any convenience store is recommended for multi-stop trips.',
+          '3-Step Boarding Flow: 1) Open a supported app (Zero Pay, Alipay, WeChat Pay, UnionPay, or PayPay) and scan the Zero Pay QR code posted inside the bus; 2) Confirm the fare automatically converted into your home currency; 3) Show the payment completion screen to the driver.',
+          'Coverage & Fare Rules: Accepted on all Busan city bus routes at a flat fare of 1,700 KRW per person (same rate for adults, teens, and children). Each rider must pay individually on their own phone, and subway-bus transfer discounts do not apply.',
         ],
       },
     ],
   },
   '/tips/taxi': {
     title: {
-      EN: 'Busan Accessible Taxis (Duribal Wheelchair Van, Dongbaek Call Taxi & Jumbo Vans) | Stepless',
-      JA: '釜山タクシー＆福祉車両ガイド（車椅子対応ドリバル・椿コールタクシー・大型バン）| Stepless',
-      ZH_TW: '釜山計程車＆無障礙福祉車指南（輪椅專用車 Duribal・冬柏叫車・大型休旅計程車）| Stepless',
-      ZH_CN: '釜山出租车＆无障碍福祉车指南（轮椅专用车 Duribal・冬柏叫车・大型商务出租车）| Stepless',
-      ES: 'Guía de Taxis Accesibles en Busan (Furgonetas con Rampa Duribal y Taxis Grandes) | Stepless',
-      FR: 'Guide des Taxis Accessibles à Busan (Vans avec Rampe Duribal et Grands Taxis) | Stepless',
+      EN: 'Busan Taxi Fare & Calling App Guide (Kakao T, k.ride, Uber, Dongbaek & Large Vans) | Stepless',
+      JA: '釜山タクシーの乗り方＆配車アプリ完全ガイド（初乗り4,800ウォン・Kakao T・k.ride・Uber）| Stepless',
+      ZH_TW: '釜山計程車搭乘＆叫車 App 指南（起跳價 4,800 韓元・Kakao T・k.ride・Uber・大型車行李攻略）| Stepless',
+      ZH_CN: '釜山出租车乘坐＆叫车 App 指南（起步价 4,800 韩元・Kakao T・k.ride・Uber・大件行李攻略）| Stepless',
+      ES: 'Cómo Tomar Taxi en Busan y Apps de Llamada (Tarifa Base 4.800 KRW, Kakao T, k.ride y Uber) | Stepless',
+      FR: 'Prendre un Taxi à Busan et Applications VTC (Tarif de Base 4 800 KRW, Kakao T, k.ride et Uber) | Stepless',
     },
     description: {
-      EN: 'Complete directory of Busan call taxis, large jumbo vans for strollers and suitcases, and Duribal wheelchair-accessible lift vans operated by Busan Facilities Corporation.',
-      JA: '坂道の多い場所や雨天・深夜の移動に便利な釜山公式ブランドタクシー（椿タクシー・灯台コール）と、車椅子スロープ付きの特別交通手段「ドリバル(Duribal)」の予約・利用案内。',
-      ZH_TW: '整理釜山斜坡地形、雨天或深夜移動必備的官方計程車（冬柏計程車、燈塔叫車）、可放嬰兒車與多件行李的大型計程車，以及輪椅升降專用車「Duribal」預約電話與指南。',
-      ZH_CN: '整理釜山坡道地形、雨天或深夜出行必备的官方出租车（冬柏出租车、灯塔叫车）、可放婴儿车与多件行李的大型出租车，以及轮椅升降专用车“Duribal”预约电话与指南。',
-      ES: 'Directorio completo de taxis oficiales en Busan, taxis grandes (Jumbo/Venti) para cochecitos y maletas, y furgonetas adaptadas con rampa para sillas de ruedas (Duribal).',
-      FR: 'Répertoire complet des taxis officiels à Busan, grands taxis (Jumbo/Venti) pour poussettes et valises, et véhicules adaptés avec rampe pour fauteuils roulants (Duribal).',
+      EN: 'Complete guide to riding taxis in Busan: 4,800 KRW base fare (2 km) and card/T-money payment, comparing Kakao T, k.ride (for international cards), Uber, and Dongbaek Taxi, booking Venti large vans for suitcases, plus major taxi stands at KTX Busan Station and Gimhae Airport.',
+      JA: '釜山タクシーの初乗り運賃（2km 4,800ウォン）とカード・交通カード決済、旅行者向け配車アプリ比較（Kakao T・海外カード対応k.ride・Uber・椿タクシー）、大型スーツケース向けの大型バン(Venti)手配、釜山駅・金海空港のタクシー乗り場と忘れ物連絡先を解説。',
+      ZH_TW: '完整整理釜山計程車起跳車資（2 公里 4,800 韓元）與刷卡／交通卡付款方式、國內外旅客叫車 App 比較（Kakao T、支援海外信用卡的 k.ride、Uber、冬柏計程車）、多件大行李預約 Venti 大型車技巧，以及釜山站與金海機場計程車招呼站資訊。',
+      ZH_CN: '完整整理釜山出租车起步价（2 公里 4,800 韩元）与刷卡／交通卡支付方式、国内外游客叫车 App 对比（Kakao T、支持海外信用卡的 k.ride、Uber、冬柏出租车）、多件大行李预约 Venti 大型车技巧，以及釜山站与金海机场出租车乘车点信息。',
+      ES: 'Guía práctica para tomar taxi en Busan: tarifa base de 4.800 KRW (2 km), pago con tarjeta o T-money, comparativa de apps (Kakao T, k.ride para tarjetas extranjeras, Uber y Dongbaek), furgonetas Venti para equipaje y paradas oficiales en la estación KTX y el aeropuerto.',
+      FR: 'Guide pratique des taxis à Busan : tarif de base de 4 800 KRW (2 km), paiement par carte ou T-money, comparatif des applications (Kakao T, k.ride pour cartes étrangères, Uber, Dongbaek), vans Venti pour grandes valises et stations officielles à la gare KTX et à l’aéroport.',
     },
     sections: [
       {
-        headingEn: 'Official Busan Call Taxis & Wheelchair Accessible Transport',
+        headingEn: 'Busan Taxi Fares, Calling Apps & Large Luggage Van Tips',
         paragraphsEn: [
-          'For steep hillside neighborhoods or rainy days, combining Busan’s subway elevators with accessible taxis makes barrier-free travel effortless.',
+          'Taxis in Busan are clean, metered, and convenient for hillside neighborhoods, late-night rides, or families traveling with strollers and luggage.',
         ],
         bulletsEn: [
-          'Duribal Wheelchair-Accessible Lift Vans (Busan Facilities Corporation, Tel: 1555-1114): Equipped with hydraulic wheelchair lifts/ramps and tie-down belts for travelers with severe mobility impairments.',
-          'Makamodi & Jabi Call Voucher Taxis (Tel: 051-500-8888): Dedicated barrier-free and maternity support taxi dispatch in Busan.',
-          'Official Brand Call Taxis & Jumbo Vans (Dongbaek Taxi / Deungdae Call 051-600-1000 / Busan Call 051-200-2000): Request a mid-size sedan or a large Jumbo/Venti van when traveling with foldable strollers or 3+ large suitcases.',
+          'Base Fare & Payment Methods: Standard mid-size taxis start at 4,800 KRW for the first 2 km (late-night surcharge 23:00–04:00) and accept international credit cards, T-money/EZL transit cards, and cash.',
+          'Best Taxi Apps for Domestic & Global Visitors: Korean residents use Kakao T or Dongbaek Taxi, while international visitors without a Korean phone number can hail taxis with foreign credit cards and auto-translated chat via k.ride or their existing global Uber account.',
+          'Large Suitcases & Taxi Stands: Trunk loading is free; book a large Venti van in the app if you carry multiple large suitcases. Dedicated taxi stands operate outside KTX Busan Station Exit 6, Gimhae Airport 1F gates, Haeundae Beach, and Seomyeon Station Exits 7 & 15 (Lost & Found: 051-120 / Tourist Helpline: 1330).',
         ],
       },
     ],
@@ -3064,7 +3069,8 @@ function generateRouteHtml(
   );
 
   // 2.5. Replace Multi-Engine Bot Directives & Localized GEO / AI Search Meta Tags
-  const robotsDirective = isAliasRoute
+  const isNoIndexRoute = isAliasRoute || cleanRoutePath === '/my-route';
+  const robotsDirective = isNoIndexRoute
     ? 'noindex, follow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
   html = html.replace(
@@ -3077,7 +3083,7 @@ function generateRouteHtml(
   );
   html = html.replace(
     /<meta\s+name="googlebot"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="googlebot" content="${robotsDirective}" />\n    <meta name="bingbot" content="${robotsDirective}" />\n    <meta name="yeti" content="${isAliasRoute ? 'noindex, follow' : 'index, follow'}" />\n    <meta name="baiduspider" content="${isAliasRoute ? 'noindex, follow' : 'index, follow'}" />\n    <meta name="slurp" content="${isAliasRoute ? 'noindex, follow' : 'index, follow'}" />`
+    `<meta name="googlebot" content="${robotsDirective}" />\n    <meta name="bingbot" content="${robotsDirective}" />\n    <meta name="yeti" content="${isNoIndexRoute ? 'noindex, follow' : 'index, follow'}" />\n    <meta name="baiduspider" content="${isNoIndexRoute ? 'noindex, follow' : 'index, follow'}" />\n    <meta name="slurp" content="${isNoIndexRoute ? 'noindex, follow' : 'index, follow'}" />`
   );
   html = html.replace(
     /<meta\s+name="author"\s+content="[^"]*"\s*\/?>/i,
