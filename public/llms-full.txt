@@ -96,4 +96,4 @@
 | **Oncheonjang (온천장역)** | Line 1 | Exits 1, 3 Elevator | Dongnae Hot Springs, Heosimcheong Spa, Oncheoncheon Stream | https://stepless.kr/station/oncheonjang |
 | **Beomeosa (범어사역)** | Line 1 | Exits 1, 3, 4, 5 Elevator | Bus #90 Transfer to Beomeosa Temple on Geumjeongsan | https://stepless.kr/station/beomeosa |
 
-*(Full 46-station interactive directory available at https://stepless.kr/search)*
+*(Full 22-station interactive directory available at https://stepless.kr/search)*

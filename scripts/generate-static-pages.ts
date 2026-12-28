@@ -97,7 +97,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '부산 지하철역에서 유모차·휠체어·캐리어 이동 시 엘리베이터 출구와 무료 환승 기준은 어떻게 되나요?',
-        a: '서면역(7·11·12·13번), 부산역(4·6번), 해운대역(1·3번), 광안역(3·5번), 남포역(1·7번), 자갈치역(3·6·10번) 등 부산 46개 주요 역의 지상 직결 엘리베이터 출구를 스탭리스에서 확인할 수 있으며, 하차 태그 후 30분 이내 지하철-버스 간 최대 2회 무료 환승 및 만 6~12세 어린이 요금 무료 혜택이 적용됩니다.',
+        a: '서면역(7·11·12·13번), 부산역(4·6번), 해운대역(1·3번), 광안역(3·5번), 남포역(1·7번), 자갈치역(3·6·10번) 등 부산 22개 주요 역의 지상 직결 엘리베이터 출구를 스탭리스에서 확인할 수 있으며, 하차 태그 후 30분 이내 지하철-버스 간 최대 2회 무료 환승 및 만 6~12세 어린이 요금 무료 혜택이 적용됩니다.',
       },
       {
         q: '유모차·아이 동반 가족·부모님 효도여행·휠체어로 가기 좋은 부산 무장애(배리어프리) 명소는 어디인가요?',
@@ -149,7 +149,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: 'How can I find elevator exits in Busan subway stations and how do free transit transfers work?',
-        a: 'Stepless in Busan maps exact street-level elevator exit numbers across 46 major Busan Metro stations (including Seomyeon Exits 7/11/12/13, Busan Station Exits 4/6, Haeundae Exits 1/3, and Nampo Exits 1/7). Tapping a T-money or EZL card when exiting grants up to 2 free transfers within 30 minutes between subway lines and city buses.',
+        a: 'Stepless in Busan maps exact street-level elevator exit numbers across 22 major Busan Metro stations (including Seomyeon Exits 7/11/12/13, Busan Station Exits 4/6, Haeundae Exits 1/3, and Nampo Exits 1/7). Tapping a T-money or EZL card when exiting grants up to 2 free transfers within 30 minutes between subway lines and city buses.',
       },
       {
         q: 'What are the best stroller-friendly, wheelchair-accessible, and family attractions in Busan?',
@@ -165,7 +165,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
     siteName: 'Stepless in Busan | 釜山旅行おすすめモデルコース＆地下鉄エレベーター案内',
     ogImageAlt: '階段のない釜山旅行、ローカルガイド Stepless と一緒に (釜山観光・モデルコース・地下鉄エレベーター)',
     destName: '釜山広域市 (Busan, South Korea)',
-    destDesc: '韓国を代表する港町・釜山（プサン）の観光ガイド。海雲台、広安里、甘川文化村、チャガルチ市場、海東龍宮寺のおすすめモデルコース（日帰り〜4泊5日）、グルメ、地下鉄46駅のエレベーター出口・バリアフリー情報。',
+    destDesc: '韓国を代表する港町・釜山（プサン）の観光ガイド。海雲台、広安里、甘川文化村、チャガルチ市場、海東龍宮寺のおすすめモデルコース（日帰り〜4泊5日）、グルメ、地下鉄主要22駅のエレベーター出口・バリアフリー情報。',
     attractions: [
       '海雲台ビーチ＆ブルーラインパーク（スカイカプセル）',
       '広安里ビーチ＆広安大橋ドローンショー',
@@ -201,7 +201,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '釜山の地下鉄でスーツケースやベビーカー・車椅子で移動する際のエレベーター出口と無料乗換ルールは？',
-        a: 'Steplessでは西面駅（7・11・12・13番出口）、釜山駅（4・6番）、海雲台駅（1・3番）、南浦駅（1・7番）など主要46駅の地上直結エレベーター出口番号を案内しています。またT-money等の交通カードで降車時にタッチすると、地下鉄と市内バス間を30分以内に最大2回まで無料乗換できます。',
+        a: 'Steplessでは西面駅（7・11・12・13番出口）、釜山駅（4・6番）、海雲台駅（1・3番）、南浦駅（1・7番）など主要22駅の地上直結エレベーター出口番号を案内しています。またT-money等の交通カードで降車時にタッチすると、地下鉄と市内バス間を30分以内に最大2回まで無料乗換できます。',
       },
       {
         q: '子連れ（ベビーカー）・親孝行旅行・車椅子におすすめの釜山バリアフリー観光地は？',
@@ -217,7 +217,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
     siteName: 'Stepless in Busan | 釜山自由行景點行程推薦＆地鐵電梯指南',
     ogImageAlt: '無階梯釜山自由行，與在地指南 Stepless 同行 (釜山景點行程・地鐵電梯出口)',
     destName: '釜山廣域市 (Busan, South Korea)',
-    destDesc: '韓國代表海港城市釜山自由行全攻略：海雲台、膠囊列車、廣安里、甘川洞文化村、白淺灘文化村、札嘎其市場、海東龍宮寺一日遊至五天四夜推薦行程，以及釜山地鐵46站電梯出口與親子嬰兒車、輪椅無障礙路線。',
+    destDesc: '韓國代表海港城市釜山自由行全攻略：海雲台、膠囊列車、廣安里、甘川洞文化村、白淺灘文化村、札嘎其市場、海東龍宮寺一日遊至五天四夜推薦行程，以及釜山地鐵主要22站電梯出口與親子嬰兒車、輪椅無障礙路線。',
     attractions: [
       '海雲台海水浴場＆藍線公園膠囊列車',
       '廣安里海水浴場＆廣安大橋無人機秀',
@@ -253,7 +253,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '帶嬰兒車、大件行李或長輩去釜山，哪裡查地鐵電梯出口與公車免費轉乘規則？',
-        a: 'Stepless 完整整理西面站（7/11/12/13 號出口）、釜山站（4/6 號）、海雲台站（1/3 號）、南浦站（1/7 號）等 46 個地鐵站地面電梯出口。持 T-money 等交通卡下車刷卡後，30 分鐘內轉乘地鐵與公車享最多 2 次免費轉乘，且 6～12 歲兒童登錄兒童卡享車資免費。',
+        a: 'Stepless 完整整理西面站（7/11/12/13 號出口）、釜山站（4/6 號）、海雲台站（1/3 號）、南浦站（1/7 號）等 22 個主要地鐵站地面電梯出口。持 T-money 等交通卡下車刷卡後，30 分鐘內轉乘地鐵與公車享最多 2 次免費轉乘，且 6～12 歲兒童登錄兒童卡享車資免費。',
       },
       {
         q: '釜山親子旅遊（推嬰兒車）、帶父母孝親遊與輪椅族最推薦哪些無障礙景點？',
@@ -269,7 +269,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
     siteName: 'Stepless in Busan | 釜山自由行旅游攻略、景点行程＆地铁电梯指南',
     ogImageAlt: '无台阶釜山自由行，与本地指南 Stepless 同行 (釜山旅游攻略・地铁电梯出口)',
     destName: '釜山广域市 (Busan, South Korea)',
-    destDesc: '韩国代表海滨旅游城市釜山自由行攻略：海云台、胶囊小火车、广安里、甘川文化村、白浅滩文化村、札嘎其市场、海东龙宫寺一日游至五天四晚推荐行程，以及釜山地铁46站电梯出口与婴儿车、轮椅无障碍路线。',
+    destDesc: '韩国代表海滨旅游城市釜山自由行攻略：海云台、胶囊小火车、广安里、甘川文化村、白浅滩文化村、札嘎其市场、海东龙宫寺一日游至五天四晚推荐行程，以及釜山地铁主要22站电梯出口与婴儿车、轮椅无障碍路线。',
     attractions: [
       '海云台海水浴场＆蓝线公园胶囊小火车',
       '广安里海水浴场＆广安大桥无人机表演',
@@ -305,7 +305,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '带婴儿车、行李箱或父母去釜山旅游，如何查询釜山地铁电梯出口与免费换乘规则？',
-        a: 'Stepless 详细整理了西面站（7/11/12/13 号出口）、釜山站（4/6 号）、海云台站（1/3 号）、南浦站（1/7 号）等 46 个地铁站地面直梯出口。使用 T-money 等交通卡下车刷卡后，30 分钟内换乘地铁与公交可享最多 2 次免费换乘。',
+        a: 'Stepless 详细整理了西面站（7/11/12/13 号出口）、釜山站（4/6 号）、海云台站（1/3 号）、南浦站（1/7 号）等 22 个主要地铁站地面直梯出口。使用 T-money 等交通卡下车刷卡后，30 分钟内换乘地铁与公交可享最多 2 次免费换乘。',
       },
       {
         q: '带孩子（婴儿车）、带父母长辈或轮椅出行，釜山有哪些无障碍推荐景点？',
@@ -321,7 +321,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
     siteName: 'Stepless in Busan | Guía de Viaje a Busán, Itinerarios y Ascensores del Metro',
     ogImageAlt: 'Viaje a Busán sin escalones con la guía local Stepless (Qué ver en Busán y Metro accesible)',
     destName: 'Busán, Corea del Sur (Busan Metropolitan City)',
-    destDesc: 'Guía completa para viajar a Busán, la capital marítima de Corea del Sur: Playa Haeundae, Gwangalli, Aldea Cultural de Gamcheon, Mercado Jagalchi, Templo Haedong Yonggungsa, itinerarios de 1 a 5 días y salidas con ascensor en 46 estaciones del metro de Busán.',
+    destDesc: 'Guía completa para viajar a Busán, la capital marítima de Corea del Sur: Playa Haeundae, Gwangalli, Aldea Cultural de Gamcheon, Mercado Jagalchi, Templo Haedong Yonggungsa, itinerarios de 1 a 5 días y salidas con ascensor en 22 estaciones principales del metro de Busán.',
     attractions: [
       'Playa Haeundae y Tren Costero Blueline Park (Sky Capsule)',
       'Playa Gwangalli y Puente Gwangandaegyo',
@@ -357,7 +357,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: '¿Dónde encontrar ascensores en el metro de Busán y cómo funcionan los transbordos gratuitos?',
-        a: 'Stepless muestra los números exactos de salida con ascensor en 46 estaciones del metro de Busán (como Seomyeon salidas 7/11/12/13, Estación de Busán 4/6 y Haeundae 1/3). Al validar tu tarjeta T-money al bajar, tienes hasta 2 transbordos gratuitos en 30 minutos entre metro y autobuses urbanos.',
+        a: 'Stepless muestra los números exactos de salida con ascensor en 22 estaciones principales del metro de Busán (como Seomyeon salidas 7/11/12/13, Estación de Busán 4/6 y Haeundae 1/3). Al validar tu tarjeta T-money al bajar, tienes hasta 2 transbordos gratuitos en 30 minutos entre metro y autobuses urbanos.',
       },
       {
         q: '¿Cuáles son los mejores lugares accesibles en Busán para ir con niños, carrito de bebé o silla de ruedas?',
@@ -373,7 +373,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
     siteName: 'Stepless in Busan | Guide de Voyage à Busan, Itinéraires et Ascenseurs du Métro',
     ogImageAlt: 'Voyage à Busan sans marches avec le guide local Stepless (Que faire à Busan et Métro accessible)',
     destName: 'Busan, Corée du Sud (Busan Metropolitan City)',
-    destDesc: 'Guide complet pour visiter Busan, la capitale maritime de la Corée du Sud : Plage de Haeundae, Gwangalli, Village culturel de Gamcheon, Marché de Jagalchi, Temple Haedong Yonggungsa, itinéraires de 1 à 5 jours et sorties avec ascenseur dans 46 stations du métro de Busan.',
+    destDesc: 'Guide complet pour visiter Busan, la capitale maritime de la Corée du Sud : Plage de Haeundae, Gwangalli, Village culturel de Gamcheon, Marché de Jagalchi, Temple Haedong Yonggungsa, itinéraires de 1 à 5 jours et sorties avec ascenseur dans 22 stations principales du métro de Busan.',
     attractions: [
       'Plage de Haeundae et Train côtier Blueline Park (Sky Capsule)',
       'Plage de Gwangalli et Pont Gwangandaegyo',
@@ -409,7 +409,7 @@ const LANGUAGE_GEO_CONFIG: Record<Language, LanguageGeoConfig> = {
       },
       {
         q: 'Comment trouver les sorties avec ascenseur dans le métro de Busan et profiter des correspondances gratuites ?',
-        a: 'Stepless répertorie les numéros exacts des sorties avec ascenseur dans 46 stations du métro de Busan (dont Seomyeon sorties 7/11/12/13, Gare de Busan 4/6 et Haeundae 1/3). En badgeant votre carte T-money à la descente, vous bénéficiez de 2 correspondances gratuites dans les 30 minutes entre métro et bus.',
+        a: 'Stepless répertorie les numéros exacts des sorties avec ascenseur dans 22 stations principales du métro de Busan (dont Seomyeon sorties 7/11/12/13, Gare de Busan 4/6 et Haeundae 1/3). En badgeant votre carte T-money à la descente, vous bénéficiez de 2 correspondances gratuites dans les 30 minutes entre métro et bus.',
       },
       {
         q: 'Quels sont les meilleurs lieux accessibles à Busan en famille, avec une poussette ou en fauteuil roulant ?',
@@ -425,10 +425,30 @@ function buildPageSpecificAeoFaqs(
   cleanRoutePath: string
 ): Array<{ q: string; a: string }> {
   const geoCfg = LANGUAGE_GEO_CONFIG[lang] || LANGUAGE_GEO_CONFIG.KR;
+
+  // Policy, operator, utility, search index, and hub selector pages must NOT carry unrelated travel FAQs
+  if (
+    cleanRoutePath === '/about' ||
+    cleanRoutePath.startsWith('/about/') ||
+    cleanRoutePath === '/search' ||
+    cleanRoutePath.startsWith('/search/') ||
+    cleanRoutePath === '/my-route' ||
+    cleanRoutePath === '/tips' ||
+    cleanRoutePath === '/tips/courses' ||
+    cleanRoutePath === '/tips/courses/barrier-free'
+  ) {
+    return [];
+  }
+
+  // Homepage ('/'): render general Busan travel & step-free transit FAQs ONLY on the homepage
+  if (cleanRoutePath === '/') {
+    return geoCfg.faqs.slice(0, 4);
+  }
+
   const dynamicFaqs: Array<{ q: string; a: string }> = [];
 
-  // 1. Station-specific AEO Q&A (/station/:id or /search/:id)
-  const stMatch = cleanRoutePath.match(/^\/(?:station|search)\/([^/]+)$/);
+  // 1. Station-specific Q&A (/station/:id) — strictly about THIS station's elevator exits & transfer route
+  const stMatch = cleanRoutePath.match(/^\/station\/([^/]+)$/);
   if (stMatch) {
     const st = STATIONS.find(s => s.id === stMatch[1]);
     if (st) {
@@ -471,13 +491,14 @@ function buildPageSpecificAeoFaqs(
             ES: `¿Cuál es la ruta de transbordo sin escalones y qué consejos seguir en ${stTitle}?`,
             FR: `Quel est l’itinéraire de correspondance sans marche et les conseils pratiques à ${stTitle} ?`,
           }),
-          a: `${transferDesc} ${precautions}`.trim(),
+          a: `${trEn(transferDesc, lang)} ${trEn(precautions, lang)}`.trim(),
         }
       );
     }
+    return dynamicFaqs;
   }
 
-  // 2. Course-specific AEO Q&A (/tips/courses/:slug)
+  // 2. Course-specific Q&A (/tips/courses/:slug) — strictly about THIS course, zero generic cross-page FAQs
   const courseSlugMap: Record<string, ItineraryCourse['category']> = {
     '/tips/courses/gourmet': 'GOURMET',
     '/tips/courses/experience': 'EXPERIENCE',
@@ -502,33 +523,20 @@ function buildPageSpecificAeoFaqs(
       dynamicFaqs.push({
         q: pickLang(lang, {
           KR: `${page.h1}의 핵심 방문 순서와 무장애 이동 팁은 무엇인가요?`,
-          EN: `What is the best route and step-free transit tip for ${page.h1}?`,
+          EN: `What is the recommended route and step-free transit tip for ${page.h1}?`,
           JA: `「${page.h1}」のおすすめ巡り順とバリアフリー移動のコツは？`,
           ZH_TW: `「${page.h1}」的推薦順遊路線與無障礙交通秘訣是什麼？`,
           ZH_CN: `“${page.h1}”的推荐顺游路线与无障碍交通秘诀是什么？`,
           ES: `¿Cuál es el recorrido recomendado y el consejo de transporte para ${page.h1}?`,
           FR: `Quel est le parcours recommandé et l’astuce transport pour ${page.h1} ?`,
         }),
-        a: `${page.description} ${stopNames ? `(${stopNames})` : ''} ${tipText}`.trim(),
+        a: `${stopNames ? `${stopNames}. ` : ''}${tipText}`.trim(),
       });
     }
-  } else if (!stMatch && cleanRoutePath !== '/') {
-    // 3. Hub / Article specific AEO Q&A
-    dynamicFaqs.push({
-      q: pickLang(lang, {
-        KR: `${page.h1} 핵심 요약 및 이용 방법은 무엇인가요?`,
-        EN: `What are the key takeaways and practical rules for ${page.h1}?`,
-        JA: `「${page.h1}」の要点と利用方法は？`,
-        ZH_TW: `「${page.h1}」的重點整理與實用規則是什麼？`,
-        ZH_CN: `“${page.h1}”的重点整理与实用规则是什么？`,
-        ES: `¿Cuáles son los puntos clave y consejos prácticos sobre ${page.h1}?`,
-        FR: `Quels sont les points clés et conseils pratiques concernant ${page.h1} ?`,
-      }),
-      a: page.description,
-    });
+    return dynamicFaqs;
   }
 
-  return [...dynamicFaqs, ...geoCfg.faqs];
+  return [];
 }
 
 function buildAeoAnswerHubHtml(
@@ -537,24 +545,30 @@ function buildAeoAnswerHubHtml(
   cleanRoutePath: string
 ): string {
   const faqs = buildPageSpecificAeoFaqs(page, lang, cleanRoutePath);
-  const directSummaryLabel = pickLang(lang, {
-    KR: '핵심 요약 답변 (Quick Answer)',
-    EN: 'Quick Direct Answer Summary',
-    JA: '要点まとめ（クイックアンサー）',
-    ZH_TW: '重點速覽（快速解答）',
-    ZH_CN: '重点速览（快速解答）',
-    ES: 'Resumen de Respuesta Rápida',
-    FR: 'Résumé et Réponse Rapide',
-  });
-  const faqHeading = pickLang(lang, {
-    KR: '자주 묻는 질문과 핵심 답변 (부산 여행 & 무장애 교통 Q&A)',
-    EN: 'Frequently Asked Questions: Busan Travel, Itineraries & Step-Free Subway',
-    JA: 'よくある質問（釜山旅行モデルコース・空港アクセス・地下鉄エレベーターQ&A）',
-    ZH_TW: '釜山自由行常見問題 Q&A（行程規劃・機場交通・膠囊列車・地鐵電梯）',
-    ZH_CN: '釜山自由行常见问题 Q&A（行程规划・机场交通・胶囊小火车・地铁直梯）',
-    ES: 'Preguntas Frecuentes sobre Viajar a Busán (Itinerarios, Aeropuerto y Metro Accesible)',
-    FR: 'Questions Fréquentes sur un Voyage à Busan (Itinéraires, Aéroport et Métro Accessible)',
-  });
+  if (faqs.length === 0) {
+    return '';
+  }
+
+  const faqHeading =
+    cleanRoutePath === '/'
+      ? pickLang(lang, {
+          KR: '부산 여행 & 무장애 대중교통 자주 묻는 질문 (FAQ)',
+          EN: 'Frequently Asked Questions: Busan Travel & Step-Free Subway',
+          JA: '釜山旅行＆バリアフリー交通 よくある質問（FAQ）',
+          ZH_TW: '釜山自由行＆無障礙交通 常見問題（FAQ）',
+          ZH_CN: '釜山自由行＆无障碍交通 常见问题（FAQ）',
+          ES: 'Preguntas Frecuentes sobre Viajar a Busán y Metro Accesible',
+          FR: 'Questions Fréquentes sur un Voyage à Busan et le Métro Accessible',
+        })
+      : pickLang(lang, {
+          KR: `${page.h1} 핵심 Q&A`,
+          EN: `${page.h1} — Key Q&A`,
+          JA: `${page.h1} — よくある質問`,
+          ZH_TW: `${page.h1} — 重點問答`,
+          ZH_CN: `${page.h1} — 重点问答`,
+          ES: `${page.h1} — Preguntas Clave`,
+          FR: `${page.h1} — Questions Clés`,
+        });
 
   const faqItemsHtml = faqs
     .map(
@@ -567,10 +581,6 @@ function buildAeoAnswerHubHtml(
     .join('\n');
 
   return `
-          <aside class="aeo-direct-summary" aria-label="${escapeHtml(directSummaryLabel)}" style="background: #F3F7EC; border: 1px solid #CFE0B4; border-radius: 14px; padding: 16px 18px; margin-bottom: 20px;">
-            <div style="font-size: 12px; font-weight: 800; color: #4D6328; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px;">${escapeHtml(directSummaryLabel)}</div>
-            <p class="aeo-direct-answer" style="font-size: 14.5px; font-weight: 600; color: #1E293B; margin: 0; line-height: 1.6;">${escapeHtml(page.description)}</p>
-          </aside>
           <section id="aeo-qa-section" aria-label="${escapeHtml(faqHeading)}" style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-top: 24px; margin-bottom: 24px;">
             <h2 style="font-size: 19px; font-weight: 800; margin: 0 0 14px 0; color: #11161B;">${escapeHtml(faqHeading)}</h2>
             ${faqItemsHtml}
@@ -607,6 +617,8 @@ function buildLocalizedJsonLd(
     });
   }
 
+  const isPolicyOrOperatorRoute = cleanRoutePath === '/about' || cleanRoutePath.startsWith('/about/');
+
   const graphNodes: Record<string, unknown>[] = [
     {
       '@type': 'WebSite',
@@ -633,10 +645,10 @@ function buildLocalizedJsonLd(
       keywords,
       inLanguage: langOpt.htmlLang,
       isPartOf: { '@id': `${homeUrl}#website` },
-      about: { '@id': 'https://stepless.kr/#busan-destination' },
+      ...(isPolicyOrOperatorRoute ? {} : { about: { '@id': 'https://stepless.kr/#busan-destination' } }),
       speakable: {
         '@type': 'SpeakableSpecification',
-        cssSelector: ['h1', '.aeo-direct-answer', '#aeo-qa-section h3', '#aeo-qa-section p'],
+        cssSelector: aeoFaqs.length > 0 ? ['h1', '#aeo-qa-section h3', '#aeo-qa-section p'] : ['h1', 'header p'],
       },
     },
     {
@@ -644,7 +656,10 @@ function buildLocalizedJsonLd(
       '@id': `${canonicalUrl}#breadcrumb`,
       itemListElement: breadcrumbItems,
     },
-    {
+  ];
+
+  if (!isPolicyOrOperatorRoute) {
+    graphNodes.push({
       '@type': 'TouristDestination',
       '@id': 'https://stepless.kr/#busan-destination',
       name: geoCfg.destName,
@@ -676,8 +691,11 @@ function buildLocalizedJsonLd(
         '@type': 'TouristAttraction',
         name,
       })),
-    },
-    {
+    });
+  }
+
+  if (aeoFaqs.length > 0) {
+    graphNodes.push({
       '@type': 'FAQPage',
       '@id': `${canonicalUrl}#faq`,
       inLanguage: langOpt.htmlLang,
@@ -689,8 +707,8 @@ function buildLocalizedJsonLd(
           text: item.a,
         },
       })),
-    },
-  ];
+    });
+  }
 
   // Add ItemList schema for course pages so Answer Engines extract step-by-step ordered lists
   const courseSlugMap: Record<string, ItineraryCourse['category']> = {
@@ -1418,15 +1436,16 @@ function buildAllStaticPages(): StaticRoutePage[] {
   pages.push({
     routePath: '/about/privacy',
     title: '개인정보처리방침 (Privacy Policy) | 스텝리스 Stepless',
-    description: '스텝리스(Stepless, https://stepless.kr)의 개인정보처리방침, 쿠키(Cookie) 및 Google AdSense·Google Analytics 데이터 처리 기준 안내.',
+    description: '스텝리스(Stepless, https://stepless.kr)의 개인정보처리방침, Google 및 제3자 광고 쿠키(Cookie) 사용·이전 방문 기록 기반 맞춤형 광고 및 해제(Opt-out) 안내.',
     h1: '개인정보처리방침 (Privacy Policy)',
-    lead: '스텝리스(Stepless, 이하 "서비스")는 이용자의 개인정보를 중요시하며, 「개인정보 보호법」 및 관련 법령과 Google 게시자 정책을 준수합니다.',
+    lead: '스텝리스(Stepless, 이하 "서비스")는 이용자의 개인정보를 중요시하며, 「개인정보 보호법」 및 관련 법령과 Google 게시자 필수 개인정보 공개 정책을 준수합니다.',
     bodyHtml: `
           <section style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-            <h2 style="font-size: 18px; font-weight: 800; margin-top: 0; color: #11161B;">1. 수집하는 정보 및 이용 목적</h2>
-            <p style="font-size: 14px; color: #334155;">본 서비스는 별도의 회원가입 없이 모든 지하철 엘리베이터 안내 및 여행 코스 정보를 무료로 이용할 수 있습니다. 이용자가 '내 주변 출구 찾기' 기능을 실행할 때에만 브라우저의 위치 정보(Geolocation API)를 단말기 내에서 일시적으로 계산하며 서버에 저장하지 않습니다. 이용자가 자발적으로 '정보 오류 제보' 또는 '추천글 작성'을 제출하는 경우 작성자 닉네임과 제보 내용만 서비스 개선 목적으로 보관됩니다.</p>
-            <h2 style="font-size: 18px; font-weight: 800; color: #11161B;">2. 쿠키(Cookie) 및 Google 애드센스·애널리틱스 광고 안내</h2>
-            <p style="font-size: 14px; color: #334155;">본 웹사이트는 서비스 방문 통계 분석을 위해 Google Analytics를 사용하며, 무료 서비스 운영 유지를 위해 Google AdSense 광고를 게재합니다. Google을 포함한 제3자 공급업체는 쿠키(Cookie)를 사용하여 사용자의 이전 웹사이트 방문 기록을 기반으로 맞춤형 광고를 게재할 수 있습니다. 이용자는 언제든지 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 광고 설정</a> 페이지에서 맞춤형 광고를 비활성화하거나 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다.</p>
+            <h2 style="font-size: 18px; font-weight: 800; margin-top: 0; color: #11161B;">1. 수집하는 정보 및 위치정보(Geolocation) 처리 기준</h2>
+            <p style="font-size: 14px; color: #334155;">본 서비스는 별도의 회원가입이나 로그인 없이 모든 지하철 엘리베이터 안내 및 여행 코스 정보를 무료로 이용할 수 있습니다. 이용자가 '내 주변 출구 찾기' 기능을 실행할 때에만 브라우저의 위치 정보(Geolocation API)를 단말기 내에서 일회성 거리 계산 용도로만 처리하며 외부 서버로 전송하거나 저장하지 않습니다. 이용자가 자발적으로 오류 제보 메일을 보내는 경우 해당 내용은 현장 검증 및 회신 목적으로만 이용됩니다.</p>
+            <h2 style="font-size: 18px; font-weight: 800; color: #11161B;">2. Google 및 제3자 광고 쿠키(Cookie) 사용·맞춤형 광고 해제(Opt-out) 안내</h2>
+            <p style="font-size: 14px; color: #334155;">본 웹사이트는 방문 통계 분석을 위해 Google Analytics를 사용하며, 무료 서비스 운영 유지를 위해 Google AdSense 광고를 게재합니다. <strong>Google 및 기타 제3자 광고업체(Third-party vendors)는 이용자의 본 사이트 또는 다른 웹사이트 이전 방문 기록을 바탕으로 광고를 제공하기 위해 쿠키(Cookie)를 사용할 수 있습니다.</strong> Google은 광고 쿠키를 사용하여 Google 및 파트너가 이용자의 본 사이트 및 인터넷상의 다른 사이트 방문 기록을 기반으로 이용자에게 맞춤형 광고를 게재할 수 있습니다.</p>
+            <p style="font-size: 14px; color: #334155;">Google 광고 쿠키를 통한 맞춤형 광고는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서 언제든지 해제할 수 있으며, 일부 제3자 광고업체의 맞춤형 광고 쿠키 사용은 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a> 에서 관리·차단하거나 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다. (유럽경제지역 EEA·영국·스위스 방문자의 경우 Google 인증 동의 관리 기준에 따라 동의 없이는 개인 맞춤형 광고 쿠키가 활성화되지 않습니다.)</p>
             <h2 style="font-size: 18px; font-weight: 800; color: #11161B;">3. 개인정보 보호책임자 및 문의처</h2>
             <p style="font-size: 14px; color: #334155; margin-bottom: 0;">운영팀: 스텝레스 (Stepless) · 책임자: 플로레르 (Floreur) · 이메일: <a href="mailto:floreur88@gmail.com">floreur88@gmail.com</a></p>
           </section>`
@@ -2637,7 +2656,7 @@ const HUB_AND_ARTICLE_META: Record<string, MultilingualRouteMeta> = {
         ],
         bulletsEn: [
           '1. Information Collection & Geolocation: All subway elevator guides and travel itineraries are available free without registration. When you use the Nearest Exit feature, browser geolocation is calculated locally on your device and is never stored on our servers. If you voluntarily submit a facility report or recommendation, only the nickname and report text you provide are stored to improve accuracy.',
-          '2. Cookies, Google Analytics & Google AdSense: This website uses Google Analytics for traffic analysis and Google AdSense to support free operations. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits. Users may opt out of personalized advertising at any time by visiting Google Ads Settings (https://www.google.com/settings/ads) or disabling cookies in browser settings.',
+          '2. Cookies, Third-Party Ad Vendors & Google AdSense Opt-Out: This website uses Google Analytics for anonymous traffic statistics and Google AdSense to support free operations. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet. Users may opt out of personalized advertising by visiting Google Ads Settings (https://www.google.com/settings/ads), and may opt out of third-party vendors’ use of cookies for personalized advertising by visiting www.aboutads.info (https://www.aboutads.info/choices/). For visitors in the EEA, UK, and Switzerland, personalized advertising cookies are governed by Google-certified CMP consent standards.',
           '3. Privacy Contact: Stepless in Busan Editorial Team · Chief Privacy Officer: Floreur · Email: floreur88@gmail.com',
         ],
       },
@@ -2924,6 +2943,24 @@ function localizeStaticPage(basePage: StaticRoutePage, lang: Language): StaticRo
       return `<a href="${escapeHtml(href)}" style="display: inline-block; margin: 4px 6px 4px 0; padding: 4px 10px; background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 999px; font-size: 13px; color: #334155; text-decoration: none;">${escapeHtml(sTitle)}</a>`;
     }).join('\n            ');
 
+    const isPolicyOrUtilityMetaPage =
+      cleanPath === '/about' ||
+      cleanPath.startsWith('/about/') ||
+      cleanPath === '/my-route' ||
+      cleanPath === '/tips';
+
+    const relatedDirectoryHtml = isPolicyOrUtilityMetaPage
+      ? ''
+      : `
+          <section style="background: #F4F6F0; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
+            <h2 style="font-size: 18px; font-weight: 800; margin-top: 0; color: #11161B;">${escapeHtml(d.categories.sectionTitle)}</h2>
+            <ul style="font-size: 14px; color: #334155; padding-left: 20px; margin-bottom: 16px;">
+              ${coursesNavHtml}
+            </ul>
+            <h3 style="font-size: 16px; font-weight: 800; color: #11161B; margin: 0 0 8px 0;">${escapeHtml(d.utility.sectionTitle)}</h3>
+            <div>${stationsNavHtml}</div>
+          </section>`;
+
     const sectionsHtml = meta.sections.map(sec => {
       const pHtml = sec.paragraphsEn.map(p => `<p style="font-size: 14px; color: #334155;">${escapeHtml(trEn(p, lang))}</p>`).join('\n');
       const bHtml = sec.bulletsEn && sec.bulletsEn.length > 0
@@ -2937,15 +2974,7 @@ function localizeStaticPage(basePage: StaticRoutePage, lang: Language): StaticRo
             <p style="font-size: 14px; color: #1E293B; font-weight: 600;">${escapeHtml(description)}</p>
             ${pHtml}
             ${bHtml}
-          </section>
-          <section style="background: #F4F6F0; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
-            <h2 style="font-size: 18px; font-weight: 800; margin-top: 0; color: #11161B;">${escapeHtml(d.categories.sectionTitle)}</h2>
-            <ul style="font-size: 14px; color: #334155; padding-left: 20px; margin-bottom: 16px;">
-              ${coursesNavHtml}
-            </ul>
-            <h3 style="font-size: 16px; font-weight: 800; color: #11161B; margin: 0 0 8px 0;">${escapeHtml(d.utility.sectionTitle)}</h3>
-            <div>${stationsNavHtml}</div>
-          </section>`;
+          </section>${relatedDirectoryHtml}`;
     }).join('\n');
 
     return {
@@ -2977,6 +3006,7 @@ function generateRouteHtml(
     cleanRoutePath === '/search' ||
     cleanRoutePath === '/my-route' ||
     cleanRoutePath === '/tips' ||
+    cleanRoutePath === '/tips/courses' ||
     cleanRoutePath === '/about' ||
     cleanRoutePath === '/about/privacy' ||
     cleanRoutePath === '/about/terms' ||

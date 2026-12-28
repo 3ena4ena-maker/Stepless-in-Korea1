@@ -6,6 +6,7 @@ export interface AdEligibilityParams {
   currentTab: string;
   tipsSubPage?: string;
   siteSubPage?: string;
+  selectedItineraryCategory?: string | null;
   showPrivacyModal?: boolean;
   showTermsModal?: boolean;
   submittingReport?: boolean;
@@ -32,26 +33,27 @@ export function isAdEligibleScreen(params: AdEligibilityParams): boolean {
     return false;
   }
 
-  // 2. Station Search / Exit Lookup / Naver Map tab -> Utility screen (Strictly NO ADS)
-  if (params.currentTab === 'search') {
+  // 2. Station Search / Exit Lookup / About & Policy pages / Interactive My-Route tool -> Strictly NO ADS
+  if (
+    params.currentTab === 'search' ||
+    params.currentTab === 'about' ||
+    params.selectedItineraryCategory === 'MY_ROUTE'
+  ) {
     return false;
   }
 
-  // 3. About tab -> Policy and Form pages are strictly excluded
-  if (params.currentTab === 'about') {
-    if (
-      params.siteSubPage === 'privacy' ||
-      params.siteSubPage === 'terms' ||
-      params.siteSubPage === 'contact' ||
-      params.siteSubPage === 'data-source'
-    ) {
-      return false;
-    }
-    // Only operator background story has rich publisher text
-    return params.siteSubPage === 'about' || !params.siteSubPage;
+  // 3. Exclude category selection hubs (/tips and /tips/courses without a selected editorial course)
+  if (params.currentTab === 'tips' && (params.tipsSubPage === 'index' || !params.tipsSubPage)) {
+    return false;
+  }
+  if (
+    (params.currentTab === 'courses' || (params.currentTab === 'tips' && params.tipsSubPage === 'courses')) &&
+    !params.selectedItineraryCategory
+  ) {
+    return false;
   }
 
-  // 4. Approved rich content tabs (including refactored top-level tabs)
+  // 4. Approved rich editorial content tabs
   if (
     params.currentTab === 'home' ||
     params.currentTab === 'transit' ||
@@ -62,10 +64,6 @@ export function isAdEligibleScreen(params: AdEligibilityParams): boolean {
     params.currentTab === 'tourapi' ||
     params.currentTab.startsWith('itinerary-')
   ) {
-    // Exclude sparse navigation index hub with only 4 cards to prevent blank ad placeholder
-    if (params.currentTab === 'tips' && (params.tipsSubPage === 'index' || !params.tipsSubPage)) {
-      return false;
-    }
     return true;
   }
 

@@ -734,28 +734,62 @@ export function SiteIntroductionView({
             <div>
               <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8EA85E]"></span>
-                <span>{pickLang(language, { KR: '4. 구글 맞춤형 광고 및 쿠키 거부(Opt-out) 수칙', EN: '4. Google Personalized Advertising & Opt-out', JA: '4. Googleパーソナライズド広告およびオプトアウト', ZH_TW: '4. Google 個人化廣告與停用（Opt-out）說明', ZH_CN: '4. Google 个性化广告与停用（Opt-out）说明' })}</span>
+                <span>
+                  {pickLang(language, {
+                    KR: '4. Google 및 제3자 맞춤형 광고 쿠키 사용·거부(Opt-out) 안내',
+                    EN: '4. Google & Third-Party Advertising Cookies and Opt-Out',
+                    JA: '4. Googleおよび第三者配信事業者の広告Cookie使用とオプトアウト',
+                    ZH_TW: '4. Google 及第三方廣告 Cookie 使用與停用（Opt-out）說明',
+                    ZH_CN: '4. Google 及第三方广告 Cookie 使用与停用（Opt-out）说明',
+                    ES: '4. Uso de Cookies Publicitarias de Google y Terceros (Opt-out)',
+                    FR: '4. Cookies Publicitaires de Google et de Tiers & Désactivation (Opt-out)',
+                  })}
+                </span>
               </h3>
               <div className="pl-3 sm:pl-3.5 space-y-2 text-slate-600 font-medium">
                 <p>
                   {pickLang(language, {
-                    KR: '1) 본 서비스는 공익적인 무료 데이터 서비스 유지 및 지속 관리를 위해 구글 애드센스(Google AdSense) 등 제3자 광고 사업자의 광고를 게재할 수 있습니다.',
-                    EN: '1) To maintain continuous free field audits and service availability, we may display third-party advertisements via Google AdSense.',
-                    JA: '1) 無料の現地調査およびサービス運営を維持するため、Google AdSense等の第三者配信広告を掲載する場合があります。',
-                    ZH_TW: '1) 為維持免費實地勘查與服務營運，本網站可能會刊登 Google AdSense 等第三方廣告。',
-                    ZH_CN: '1) 为维持免费实地勘查与服务运营，本网站可能会刊登 Google AdSense 等第三方广告。'
+                    KR: '1) 본 서비스는 공익적인 무료 무장애 이동 데이터 유지 및 서버 운영을 위해 Google 애드센스(Google AdSense) 등 제3자 광고 서비스를 게재합니다.',
+                    EN: '1) To sustain free barrier-free field audits and server operations, this website displays advertisements provided by Google AdSense and third-party advertising networks.',
+                    JA: '1) 無料の現地バリアフリー調査およびサービス運営を維持するため、当サイトではGoogle AdSenseなどの第三者配信広告を掲載しています。',
+                    ZH_TW: '1) 為維持免費實地無障礙勘查與伺服器營運，本網站刊登由 Google AdSense 等第三方廣告服務提供之廣告。',
+                    ZH_CN: '1) 为维持免费实地无障碍勘查与服务器运营，本网站刊登由 Google AdSense 等第三方广告服务提供的广告。',
+                    ES: '1) Para mantener de forma gratuita las auditorías de accesibilidad y el servidor, este sitio muestra anuncios mediante Google AdSense y proveedores externos.',
+                    FR: '1) Afin de financer gratuitement les relevés d’accessibilité sur le terrain et l’hébergement, ce site diffuse des annonces via Google AdSense et des partenaires tiers.',
+                  })}
+                </p>
+                <p>
+                  {pickLang(language, {
+                    KR: '2) Google 및 기타 제3자 광고업체(Third-party vendors)는 이용자의 본 사이트 또는 다른 웹사이트 이전 방문 기록을 바탕으로 광고를 제공하기 위해 쿠키(Cookie)를 사용할 수 있습니다.',
+                    EN: '2) Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.',
+                    JA: '2) Googleを含む第三者配信事業者は、ユーザーの当サイトまたは他のウェブサイトへの過去のアクセス情報に基づいて広告を配信するためにCookieを使用することがあります。',
+                    ZH_TW: '2) 包含 Google 在內的第三方廣告供應商，可能會使用 Cookie，根據使用者先前造訪本網站或其他網站的紀錄來放送廣告。',
+                    ZH_CN: '2) 包括 Google 在内的第三方广告供应商可能会使用 Cookie，根据用户此前访问本网站或其他网站的记录来投放广告。',
+                    ES: '2) Los proveedores externos, incluido Google, utilizan cookies para mostrar anuncios basados en las visitas anteriores del usuario a este sitio web o a otros sitios web.',
+                    FR: '2) Les fournisseurs tiers, y compris Google, utilisent des cookies pour diffuser des annonces en fonction des visites antérieures des utilisateurs sur ce site ou sur d’autres sites Web.',
+                  })}
+                </p>
+                <p>
+                  {pickLang(language, {
+                    KR: '3) Google은 광고 쿠키를 사용함으로써 Google 및 파트너가 이용자의 본 사이트 및 인터넷상의 다른 사이트 방문 기록을 토대로 맞춤형 광고를 게재할 수 있습니다. 이용자는 Google 광고 설정에서 개인 맞춤형 광고를 해제할 수 있으며, 제3자 광고업체의 맞춤형 광고 쿠키는 www.aboutads.info 에서 관리·차단할 수 있습니다. (유럽경제지역(EEA)·영국·스위스 방문자의 경우 Google 인증 동의 관리 기준에 따라 동의 없이는 개인 맞춤형 광고 쿠키가 적용되지 않습니다.)',
+                    EN: '3) Google’s use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet. Users may opt out of personalized advertising by visiting Google Ads Settings, and may also opt out of third-party vendors’ use of cookies for personalized advertising by visiting www.aboutads.info. (For visitors in the EEA, UK, and Switzerland, personalized advertising cookies are only activated in accordance with Google-certified consent management standards.)',
+                    JA: '3) Googleが広告Cookieを使用することにより、Googleおよびそのパートナーは当サイトや他のサイトへのアクセス情報に基づくパーソナライズド広告を表示できます。ユーザーは「Google 広告設定」でパーソナライズド広告を無効にできるほか、www.aboutads.info にアクセスして第三者配信事業者のCookieを無効にできます。（EEA・英国・スイスの訪問者にはGoogle認定CMP基準に基づく同意なしにパーソナライズド広告Cookieは適用されません。）',
+                    ZH_TW: '3) Google 使用廣告 Cookie 可讓 Google 及其合作夥伴根據使用者造訪本網站及網際網路上其他網站的紀錄放送個人化廣告。使用者可前往「Google 廣告設定」停用個人化廣告，亦可造訪 www.aboutads.info 管理或停用部分第三方廣告供應商的 Cookie。（針對歐洲經濟區 EEA、英國與瑞士訪客，未經 Google 認證同意管理機制授權不會啟用個人化廣告 Cookie。）',
+                    ZH_CN: '3) Google 使用广告 Cookie 可使 Google 及其合作伙伴根据用户访问本网站及互联网上其他网站的记录投放个性化广告。用户可前往“Google 广告设置”停用个性化广告，也可访问 www.aboutads.info 管理或停用第三方广告供应商的 Cookie。（针对欧洲经济区 EEA、英国与瑞士访客，未经 Google 认证同意管理机制授权不会启用个性化广告 Cookie。）',
+                    ES: '3) El uso de cookies publicitarias por parte de Google permite a Google y a sus socios mostrar anuncios basados en las visitas a este sitio y a otros sitios de Internet. Los usuarios pueden inhabilitar la publicidad personalizada en Configuración de Anuncios de Google o gestionar las cookies de terceros en www.aboutads.info. (Para visitantes del EEE, Reino Unido y Suiza, las cookies personalizadas se rigen por los estándares CMP certificados por Google.)',
+                    FR: '3) L’utilisation des cookies publicitaires par Google lui permet, ainsi qu’à ses partenaires, de diffuser des annonces basées sur la visite de ce site et d’autres sites sur Internet. Vous pouvez désactiver la publicité personnalisée dans les Paramètres des annonces Google ou via www.aboutads.info. (Pour les visiteurs de l’EEE, du Royaume-Uni et de la Suisse, les cookies personnalisés respectent les normes CMP certifiées par Google.)',
                   })}
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 font-bold text-blue-600 pt-1">
                   <li>
                     <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="hover:underline inline-flex items-center gap-1">
-                      <span>{pickLang(language, { KR: '구글 개인 맞춤형 광고 설정 관리', EN: 'Google Ads Settings', JA: 'Google 広告設定の管理', ZH_TW: 'Google 廣告設定管理', ZH_CN: 'Google 广告设置管理' })}</span>
+                      <span>{pickLang(language, { KR: 'Google 광고 설정 (맞춤형 광고 해제)', EN: 'Google Ads Settings (Opt out of Personalized Ads)', JA: 'Google 広告設定（パーソナライズド広告の無効化）', ZH_TW: 'Google 廣告設定（停用個人化廣告）', ZH_CN: 'Google 广告设置（停用个性化广告）', ES: 'Configuración de Anuncios de Google', FR: 'Paramètres des annonces Google' })}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </li>
                   <li>
-                    <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" className="hover:underline inline-flex items-center gap-1">
-                      <span>{pickLang(language, { KR: '디지털광고협회(DAA) 맞춤형 광고 차단 센터', EN: 'Digital Advertising Alliance (aboutads.info)', JA: 'Digital Advertising Alliance (aboutads.info)', ZH_TW: 'Digital Advertising Alliance (aboutads.info)', ZH_CN: 'Digital Advertising Alliance (aboutads.info)' })}</span>
+                    <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="hover:underline inline-flex items-center gap-1">
+                      <span>{pickLang(language, { KR: '제3자 광고 쿠키 통합 관리 및 거부 (www.aboutads.info)', EN: 'Third-Party Ad Cookie Opt-Out (www.aboutads.info)', JA: '第三者配信広告Cookieの管理・無効化 (www.aboutads.info)', ZH_TW: '第三方廣告 Cookie 管理與停用 (www.aboutads.info)', ZH_CN: '第三方广告 Cookie 管理与停用 (www.aboutads.info)', ES: 'Gestión de cookies publicitarias de terceros (www.aboutads.info)', FR: 'Gestion des cookies publicitaires tiers (www.aboutads.info)' })}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </li>

@@ -1,6 +1,6 @@
 # Stepless (스탭리스) - Multilingual Busan Travel, Itinerary & Barrier-Free Subway Guide (7 Languages)
 
-> Stepless in Busan (스탭리스, https://stepless.kr) is a comprehensive multilingual Busan travel guide, itinerary planner (1-day to 5-day courses, food, attractions, markets, museums, shopping), barrier-free tourist spot directory, and step-free subway elevator exit map covering 46 Busan Metro stations across 7 languages: Korean (`ko`), English (`en`), Japanese (`ja`), Traditional Chinese (`zh-Hant` / `zh-TW` / `zh-HK`), Simplified Chinese (`zh-Hans` / `zh-CN`), Spanish (`es`), and French (`fr`).
+> Stepless in Busan (스탭리스, https://stepless.kr) is a comprehensive multilingual Busan travel guide, itinerary planner (1-day to 5-day courses, food, attractions, markets, museums, shopping), barrier-free tourist spot directory, and step-free subway elevator exit map covering 22 major Busan Metro stations across 7 languages: Korean (`ko`), English (`en`), Japanese (`ja`), Traditional Chinese (`zh-Hant` / `zh-TW` / `zh-HK`), Simplified Chinese (`zh-Hans` / `zh-CN`), Spanish (`es`), and French (`fr`).
 
 - Website: https://stepless.kr/
 - Supported Languages & Entry URLs:
@@ -12,7 +12,7 @@
   - Spanish (Español): https://stepless.kr/es
   - French (Français): https://stepless.kr/fr
 - Target Region: Busan Metropolitan City, Republic of Korea (부산광역시 / 釜山広域市 / 釜山廣域市 / 釜山广域市, Geo: 35.1796, 129.0756)
-- Primary Topics: Busan Travel Guide, Busan Itineraries (Day Trip to 4N5D), Busan Food & Restaurants, Busan Attractions & Beaches, Visit Busan Pass, Busan Subway Elevator Exits (46 Stations), Stroller & Wheelchair Accessible Busan Travel, Luggage-Friendly Step-Free Routes.
+- Primary Topics: Busan Travel Guide, Busan Itineraries (Day Trip to 4N5D), Busan Food & Restaurants, Busan Attractions & Beaches, Visit Busan Pass, Busan Subway Elevator Exits (22 Major Stations), Stroller & Wheelchair Accessible Busan Travel, Luggage-Friendly Step-Free Routes.
 
 ---
 
@@ -27,9 +27,9 @@
    - **무장애(배리어프리) 관광지 (Barrier-Free Tourism)**: 한국관광공사(TourAPI KorWithService2) 무장애 인증 데이터 및 현장 실사 기반 휠체어·유모차·캐리어·시니어 맞춤 관광지 및 추천 코스.
    - **내 여행 루트 (Custom Route Planner)**: 선택한 여행지의 직선거리 계산 및 네이버 지도(한국어) / Google Maps(다국어) 실시간 대중교통 길찾기 연동.
 
-2. **부산 지하철 46개 주요 역 엘리베이터 & 무단차 출구 가이드 (46 Busan Subway Stations Step-Free Guide)**:
-   - 부산 도시철도 1~4호선, 동해선, 부산김해경전철 주요 46개 역의 지상 직결 엘리베이터 출구 번호, 에스컬레이터, 장애인 화장실, 승강장↔대합실 무장애 환승 경로 완벽 제공.
-   - 대표 역: 서면역(Seomyeon), 부산역(Busan Station KTX), 해운대역(Haeundae), 광안역(Gwangan), 남포역(Nampo), 자갈치역(Jagalchi), 센텀시티역(Centum City), 벡스코역(BEXCO), 오시리아역(Osiria), 기장역(Gijang), 송정역(Songjeong), 동백역(Dongbaek), 전포역(Jeonpo), 부전역(Bujeon), 사상역(Sasang), 김해공항역(Gimhae Int'l Airport), 다대포해수욕장역(Dadaepo Beach), 토성역(Toseong - 감천문화마을), 중앙역(Jungang), 연산역(Yeonsan), 덕천역(Deokcheon), 수영역(Suyeong), 노포역(Nopo - 부산종합버스터미널) 등 46개 역.
+2. **부산 지하철 22개 주요 역 엘리베이터 & 무단차 출구 가이드 (22 Major Busan Subway Stations Step-Free Guide)**:
+   - 부산 도시철도 1~4호선, 동해선, 부산김해경전철 주요 22개 역의 지상 직결 엘리베이터 출구 번호, 에스컬레이터, 장애인 화장실, 승강장↔대합실 무장애 환승 경로 완벽 제공.
+   - 수록 22개 역: 서면역(Seomyeon), 부산역(Busan Station KTX), 해운대역(Haeundae), 광안역(Gwangan), 남포역(Nampo), 자갈치역(Jagalchi), 센텀시티역(Centum City), 벡스코역(BEXCO), 오시리아역(Osiria), 송정역(Songjeong), 동백역(Dongbaek), 전포역(Jeonpo), 부전역(Bujeon), 사상역(Sasang), 다대포해수욕장역(Dadaepo Beach), 토성역(Toseong - 감천문화마을), 중앙역(Jungang), 수영역(Suyeong), 금련산역(Geumnyeonsan), 남천역(Namcheon), 온천장역(Oncheonjang), 범어사역(Beomeosa).
 
 ---
 
@@ -51,9 +51,9 @@
   - `https://stepless.kr/` | `https://stepless.kr/en` | `https://stepless.kr/ja` | `https://stepless.kr/zh-tw` | `https://stepless.kr/zh-cn` | `https://stepless.kr/es` | `https://stepless.kr/fr`
 - Travel Courses & Itineraries: `https://stepless.kr/tips/courses` (`/day`, `/1night`, `/2nights`, `/3nights`, `/4nights`, `/gourmet`, `/attraction`, `/experience`, `/market`, `/subway`)
 - Barrier-Free Tourist Spots & Courses: `https://stepless.kr/barrier-free`
-- Subway Station Elevator Directory (46 Stations): `https://stepless.kr/search` & `https://stepless.kr/station/{stationId}`
+- Subway Station Elevator Directory (22 Major Stations): `https://stepless.kr/search` & `https://stepless.kr/station/{stationId}`
 - Public Transit & Airport/KTX Guide: `https://stepless.kr/tips/transit`
 - Busan Local Exploration Guides: `https://stepless.kr/tips/exploration`
 - Custom Route Planner: `https://stepless.kr/my-route`
-- XML Sitemap (392 Multilingual Canonical URLs): `https://stepless.kr/sitemap.xml`
+- XML Sitemap (343 Multilingual Canonical URLs): `https://stepless.kr/sitemap.xml`
 - Full LLM Reference: `https://stepless.kr/llms-full.txt`

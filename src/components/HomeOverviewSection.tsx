@@ -637,13 +637,13 @@ export function HomeOverviewSection({
           </h2>
           <p className="text-xs text-slate-500 break-keep aeo-direct-answer">
             {pickLang(language, {
-              KR: '스텝리스(Stepless in Busan)는 부산 도시철도 주요 46개 역의 지상 직결 엘리베이터 출구 번호, 휠체어·유모차·캐리어 무장애 환승 동선, 당일치기~4박5일 추천 여행 코스를 제공합니다.',
-              EN: 'Stepless in Busan provides verified street-level elevator exit numbers across 46 major Busan subway stations, step-free stroller and wheelchair routes, and 1 to 5-day Busan travel itineraries.',
-              JA: 'Stepless in Busanは釜山地下鉄主要46駅の地上直結エレベーター出口番号、ベビーカー・車椅子・大型スーツケース向けバリアフリー乗換ルート、日帰り〜4泊5日モデルコースを提供します。',
-              ZH_TW: 'Stepless in Busan 提供釜山地鐵 46 個主要車站的地面直達電梯出口編號、嬰兒車・輪椅・大型行李箱無障礙轉乘動線，以及一日遊至五天四夜推薦行程。',
-              ZH_CN: 'Stepless in Busan 提供釜山地铁 46 个主要车站的地面直达直梯出口编号、婴儿车・轮椅・大件行李箱无障碍换乘路线，以及一日游至五天四晚推荐路线。',
-              ES: 'Stepless in Busan ofrece los números exactos de salida con ascensor en 46 estaciones del metro de Busan, rutas sin escalones para cochecitos y sillas de ruedas, e itinerarios de 1 a 5 días.',
-              FR: 'Stepless in Busan fournit les numéros exacts de sortie avec ascenseur dans 46 stations du métro de Busan, des parcours sans marche pour poussettes et fauteuils roulants, et des itinéraires de 1 à 5 jours.',
+              KR: '스텝리스(Stepless in Busan)는 부산 도시철도 주요 22개 역의 지상 직결 엘리베이터 출구 번호, 휠체어·유모차·캐리어 무장애 환승 동선, 당일치기~4박5일 추천 여행 코스를 제공합니다.',
+              EN: 'Stepless in Busan provides verified street-level elevator exit numbers across 22 major Busan subway stations, step-free stroller and wheelchair routes, and 1 to 5-day Busan travel itineraries.',
+              JA: 'Stepless in Busanは釜山地下鉄主要22駅の地上直結エレベーター出口番号、ベビーカー・車椅子・大型スーツケース向けバリアフリー乗換ルート、日帰り〜4泊5日モデルコースを提供します。',
+              ZH_TW: 'Stepless in Busan 提供釜山地鐵 22 個主要車站的地面直達電梯出口編號、嬰兒車・輪椅・大型行李箱無障礙轉乘動線，以及一日遊至五天四夜推薦行程。',
+              ZH_CN: 'Stepless in Busan 提供釜山地铁 22 个主要车站的地面直达直梯出口编号、婴儿车・轮椅・大件行李箱无障碍换乘路线，以及一日游至五天四晚推荐路线。',
+              ES: 'Stepless in Busan ofrece los números exactos de salida con ascensor en 22 estaciones del metro de Busan, rutas sin escalones para cochecitos y sillas de ruedas, e itinerarios de 1 a 5 días.',
+              FR: 'Stepless in Busan fournit les numéros exacts de sortie avec ascenseur dans 22 stations du métro de Busan, des parcours sans marche pour poussettes et fauteuils roulants, et des itinéraires de 1 à 5 jours.',
             })}
           </p>
         </div>
@@ -664,25 +664,25 @@ export function HomeOverviewSection({
               </span>
               <h3 className="font-bold text-xs sm:text-sm text-[#18181B] group-hover:text-[#5B7332] transition-colors">
                 {pickLang(language, {
-                  KR: '주요 환승역 1동선 엘리베이터',
-                  EN: 'Direct Station Elevators',
-                  JA: '主要46駅の地上直結エレベーター案内',
-                  ZH_TW: '46座主要車站地面直達電梯指南',
-                  ZH_CN: '46座主要车站地面直达直梯指南',
-                  ES: 'Ascensores directos en 46 estaciones clave',
-                  FR: 'Ascenseurs directs dans 46 stations clés',
+                  KR: '주요 22개 역 1동선 엘리베이터',
+                  EN: 'Direct Elevators at 22 Major Stations',
+                  JA: '主要22駅の地上直結エレベーター案内',
+                  ZH_TW: '22座主要車站地面直達電梯指南',
+                  ZH_CN: '22座主要车站地面直达直梯指南',
+                  ES: 'Ascensores directos en 22 estaciones clave',
+                  FR: 'Ascenseurs directs dans 22 stations clés',
                 })}
               </h3>
             </div>
             <p className="text-[11.5px] sm:text-xs text-slate-600 leading-relaxed break-keep">
               {pickLang(language, {
-                KR: '서면역(7·11·12·13번), 부산역(4·6번), 해운대역(1·3번), 광안역(3·5번) 등 46개 주요 역사의 승강장부터 지상 보도까지 계단 없이 직결되는 엘리베이터 출구 번호를 안내합니다.',
-                EN: 'Find direct platform-to-street elevator exits across 46 major stations including Seomyeon, Busan Station, Haeundae, Gwangan, and Centum City.',
-                JA: '西面駅（7・11・12・13番）、釜山駅（4・6番）、海雲台駅（1・3番）、広安駅（3・5番）、センタムシティ駅など主要46駅のホームから地上歩道まで階段なしで直結するエレベーター出口を正確に案内します。',
-                ZH_TW: '精準標示西面站（7・11・12・13號）、釜山站（4・6號）、海雲台站（1・3號）、廣安站（3・5號）、Centum City 站等 46 個主要車站從月台直達地面的無障礙電梯出口。',
-                ZH_CN: '精准标示西面站（7・11・12・13号）、釜山站（4・6号）、海云台站（1・3号）、广安站（3・5号）、Centum City 站等 46 个主要车站从站台直达地面的无障碍直梯出口。',
-                ES: 'Consulta las salidas exactas con ascensor desde el andén hasta la acera en las 46 estaciones principales, incluidas Seomyeon, Busan Station, Haeundae, Gwangan y Centum City.',
-                FR: 'Retrouvez les numéros exacts des sorties avec ascenseur reliant les quais à la chaussée dans 46 grandes stations (Seomyeon, Gare de Busan, Haeundae, Gwangan, Centum City).',
+                KR: '서면역(7·11·12·13번), 부산역(4·6번), 해운대역(1·3번), 광안역(3·5번) 등 22개 주요 역사의 승강장부터 지상 보도까지 계단 없이 직결되는 엘리베이터 출구 번호를 안내합니다.',
+                EN: 'Find direct platform-to-street elevator exits across 22 major stations including Seomyeon, Busan Station, Haeundae, Gwangan, and Centum City.',
+                JA: '西面駅（7・11・12・13番）、釜山駅（4・6番）、海雲台駅（1・3番）、広安駅（3・5番）、センタムシティ駅など主要22駅のホームから地上歩道まで階段なしで直結するエレベーター出口を正確に案内します。',
+                ZH_TW: '精準標示西面站（7・11・12・13號）、釜山站（4・6號）、海雲台站（1・3號）、廣安站（3・5號）、Centum City 站等 22 個主要車站從月台直達地面的無障礙電梯出口。',
+                ZH_CN: '精准标示西面站（7・11・12・13号）、釜山站（4・6号）、海云台站（1・3号）、广安站（3・5号）、Centum City 站等 22 个主要车站从站台直达地面的无障碍直梯出口。',
+                ES: 'Consulta las salidas exactas con ascensor desde el andén hasta la acera en las 22 estaciones principales, incluidas Seomyeon, Busan Station, Haeundae, Gwangan y Centum City.',
+                FR: 'Retrouvez les numéros exacts des sorties avec ascenseur reliant les quais à la chaussée dans 22 grandes stations (Seomyeon, Gare de Busan, Haeundae, Gwangan, Centum City).',
               })}
             </p>
           </a>

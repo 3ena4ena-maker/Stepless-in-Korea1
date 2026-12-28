@@ -108,7 +108,7 @@ export function categoryToUrlSlug(cat: string | null | undefined): string {
 }
 
 import StationSearchBar, { searchStations } from './components/StationSearchBar';
-import { AdSenseUnit, AdEligibilityParams } from './components/AdSenseManager';
+import { AdSenseUnit, AdEligibilityParams, isAdEligibleScreen } from './components/AdSenseManager';
 import { lazyPreloadable } from './utils/lazyPreloadable';
 
 export const BusanItinerariesView = lazyPreloadable(() => import('./components/BusanItinerariesView'));
@@ -231,25 +231,344 @@ const DEFAULT_RECOMMENDATIONS: TravelerRecommendation[] = [
   }
 ];
 
+type TipsSubPageType =
+  | 'index'
+  | 'courses'
+  | 'transit'
+  | 'child-free'
+  | 'bus-qr'
+  | 'transfer'
+  | 'taxi'
+  | 'schedule'
+  | 'community'
+  | 'exploration';
+
+type SiteSubPageType = 'about' | 'privacy' | 'terms' | 'contact' | 'data-source';
+type ActiveRegionPageType = 'LINE1' | 'LINE2' | null;
+
+interface ParsedUrlRouteState {
+  language: Language;
+  currentTab: string;
+  isHomeLanding: boolean;
+  selectedStationId: string;
+  searchViewMode: 'INDEX' | 'DETAIL';
+  selectedItineraryCategory: string | null;
+  tipsSubPage: TipsSubPageType;
+  explorationItemId: string | null;
+  activeRegionPage: ActiveRegionPageType;
+  siteSubPage: SiteSubPageType;
+  barrierFreeCourseId: string | null;
+  barrierFreePlaceId: string | null;
+  redirectedUrlToReplace: string | null;
+}
+
+function parseRegionPageCode(raw: string | undefined): ActiveRegionPageType {
+  if (!raw) return null;
+  const upper = raw.toUpperCase();
+  if (upper === 'LINE1' || upper === 'LINE2') return upper;
+  return null;
+}
+
+function parseRouteStateFromLocation(rawPathname: string, rawSearch: string, rawHash = ''): ParsedUrlRouteState {
+  let pathname = rawPathname || '/';
+  const searchParams = new URLSearchParams(rawSearch || '');
+  let redirectedUrlToReplace: string | null = null;
+
+  const redirectedPath = searchParams.get('p');
+  if (redirectedPath) {
+    pathname = redirectedPath;
+    const cleanSearch = searchParams.get('q');
+    redirectedUrlToReplace = redirectedPath + (cleanSearch ? '?' + cleanSearch : '') + rawHash;
+  }
+
+  const { langFromUrl, cleanPathname } = parseLanguageFromPathname(pathname, rawSearch);
+  const state: ParsedUrlRouteState = {
+    language: langFromUrl || 'KR',
+    currentTab: 'home',
+    isHomeLanding: true,
+    selectedStationId: 'seomyeon',
+    searchViewMode: 'INDEX',
+    selectedItineraryCategory: null,
+    tipsSubPage: 'index',
+    explorationItemId: null,
+    activeRegionPage: null,
+    siteSubPage: 'about',
+    barrierFreeCourseId: null,
+    barrierFreePlaceId: null,
+    redirectedUrlToReplace,
+  };
+
+  const parts = cleanPathname.split('/');
+
+  // Shared route data or /my-route
+  if (
+    searchParams.has('r') ||
+    searchParams.has('route') ||
+    searchParams.has('route_data') ||
+    searchParams.has('shared_route') ||
+    parts[1] === 'my-route'
+  ) {
+    state.selectedItineraryCategory = 'MY_ROUTE';
+    state.currentTab = 'tips';
+    state.tipsSubPage = 'courses';
+    state.isHomeLanding = false;
+    return state;
+  }
+
+  if (parts[1] && parts[1].startsWith('itinerary-')) {
+    const rawSuffix = parts[1].replace('itinerary-', '');
+    const matchedCategory = normalizeCategorySlug(rawSuffix);
+    state.currentTab = 'tips';
+    state.isHomeLanding = false;
+    if (matchedCategory) {
+      state.selectedItineraryCategory = matchedCategory;
+      state.tipsSubPage = 'courses';
+      state.activeRegionPage = parseRegionPageCode(parts[2]);
+    } else {
+      state.selectedItineraryCategory = null;
+      state.tipsSubPage = 'index';
+      state.activeRegionPage = null;
+    }
+    return state;
+  }
+
+  if (parts[1] && parts[1].startsWith('tips-')) {
+    state.currentTab = 'tips';
+    state.selectedItineraryCategory = null;
+    state.isHomeLanding = false;
+    const sub = parts[1].replace('tips-', '');
+    if (sub === 'courses' || sub === 'itinerary') {
+      state.tipsSubPage = 'courses';
+      state.activeRegionPage = parseRegionPageCode(parts[2]);
+    } else if (sub === 'transit' || sub === 'transfer') {
+      state.tipsSubPage = 'transit';
+    } else if (sub === 'child-free') {
+      state.tipsSubPage = 'child-free';
+    } else if (sub === 'bus-qr' || sub === 'qr-pay' || sub === 'qr') {
+      state.tipsSubPage = 'bus-qr';
+    } else if (sub === 'taxi') {
+      state.tipsSubPage = 'taxi';
+    } else if (sub === 'exploration' || sub === 'life-tips' || sub === 'hot-issues') {
+      state.tipsSubPage = 'exploration';
+      state.explorationItemId = parts[2] ? parts[2].toLowerCase() : null;
+    } else {
+      state.tipsSubPage = 'index';
+    }
+    return state;
+  }
+
+  if (parts[1] === 'barrier-free' || parts[1] === 'tourapi') {
+    state.currentTab = 'tourapi';
+    state.selectedItineraryCategory = 'BARRIER_FREE';
+    state.isHomeLanding = false;
+    const queryId = searchParams.get('id') || searchParams.get('contentId');
+    if (queryId) {
+      state.barrierFreePlaceId = queryId;
+    } else if (parts[2] === 'detail') {
+      state.barrierFreePlaceId = parts[3] || null;
+    } else if (parts[2] === 'course' && parts[3]) {
+      state.barrierFreeCourseId = parts[3];
+    } else if (parts[2] === 'place' && parts[3]) {
+      state.barrierFreePlaceId = parts[3];
+    }
+    return state;
+  }
+
+  if (parts[1] === 'place' && parts[2]) {
+    state.currentTab = 'tourapi';
+    state.selectedItineraryCategory = 'BARRIER_FREE';
+    state.isHomeLanding = false;
+    state.barrierFreePlaceId = parts[2];
+    return state;
+  }
+
+  if (parts[1] === 'station' && parts[2]) {
+    const stationId = parts[2].toLowerCase();
+    if (STATIONS.some((s) => s.id === stationId)) {
+      state.selectedStationId = stationId;
+      state.searchViewMode = 'DETAIL';
+      state.isHomeLanding = false;
+      state.currentTab = 'search';
+      return state;
+    }
+  }
+
+  if (
+    [
+      'home',
+      'search',
+      'schedule',
+      'tips',
+      'about',
+      'privacy',
+      'terms',
+      'contact',
+      'data-source',
+      'transit',
+      'courses',
+      'itineraries',
+      'exploration',
+    ].includes(parts[1])
+  ) {
+    if (parts[1] === 'privacy') {
+      state.currentTab = 'about';
+      state.siteSubPage = 'privacy';
+      state.isHomeLanding = false;
+    } else if (parts[1] === 'terms') {
+      state.currentTab = 'about';
+      state.siteSubPage = 'terms';
+      state.isHomeLanding = false;
+    } else if (parts[1] === 'contact') {
+      state.currentTab = 'about';
+      state.siteSubPage = 'contact';
+      state.isHomeLanding = false;
+    } else if (parts[1] === 'data-source' || parts[1] === 'data') {
+      state.currentTab = 'about';
+      state.siteSubPage = 'data-source';
+      state.isHomeLanding = false;
+    } else if (parts[1] === 'about') {
+      state.currentTab = 'about';
+      state.isHomeLanding = false;
+      const sub = parts[2] ? parts[2].toLowerCase() : '';
+      if (sub === 'privacy') state.siteSubPage = 'privacy';
+      else if (sub === 'terms') state.siteSubPage = 'terms';
+      else if (sub === 'contact') state.siteSubPage = 'contact';
+      else if (sub === 'data-source' || sub === 'data') state.siteSubPage = 'data-source';
+      else state.siteSubPage = 'about';
+    } else if (parts[1] === 'transit') {
+      state.currentTab = 'transit';
+      state.tipsSubPage = 'transit';
+      state.isHomeLanding = false;
+    } else if (parts[1] === 'courses' || parts[1] === 'itineraries') {
+      state.currentTab = 'courses';
+      state.tipsSubPage = 'courses';
+      state.isHomeLanding = false;
+    } else if (parts[1] === 'exploration') {
+      state.currentTab = 'exploration';
+      state.tipsSubPage = 'exploration';
+      state.isHomeLanding = false;
+      state.explorationItemId = parts[2] ? parts[2].toLowerCase() : null;
+    } else if (parts[1] === 'schedule') {
+      state.currentTab = 'schedule';
+      state.tipsSubPage = 'schedule';
+      state.selectedItineraryCategory = null;
+      state.isHomeLanding = false;
+    } else if (parts[1] === 'home') {
+      state.currentTab = 'home';
+      state.isHomeLanding = true;
+      state.selectedStationId = 'seomyeon';
+    } else if (parts[1] === 'search') {
+      state.currentTab = 'search';
+      state.isHomeLanding = false;
+      if (parts[2]) {
+        const stationId = parts[2].toLowerCase();
+        if (STATIONS.some((s) => s.id === stationId)) {
+          state.selectedStationId = stationId;
+          state.searchViewMode = 'DETAIL';
+        } else {
+          state.searchViewMode = 'INDEX';
+        }
+      } else {
+        state.searchViewMode = 'INDEX';
+      }
+    } else if (parts[1] === 'tips') {
+      state.currentTab = 'tips';
+      state.isHomeLanding = false;
+      if (parts[2] === 'courses' || parts[2] === 'itinerary') {
+        state.tipsSubPage = 'courses';
+        if (parts[3] === 'subway' && parts[4]) {
+          state.selectedItineraryCategory = 'SUBWAY';
+          state.activeRegionPage = parseRegionPageCode(parts[4]);
+        } else if (parts[3]) {
+          const matchedCat = normalizeCategorySlug(parts[3]);
+          if (matchedCat) {
+            state.selectedItineraryCategory = matchedCat;
+            state.activeRegionPage = null;
+          } else {
+            state.selectedItineraryCategory = null;
+            state.activeRegionPage = parseRegionPageCode(parts[3]);
+          }
+        }
+      } else if (parts[2]) {
+        const matchedCat = normalizeCategorySlug(parts[2]);
+        if (matchedCat) {
+          state.selectedItineraryCategory = matchedCat;
+          state.tipsSubPage = 'courses';
+        } else if (parts[2] === 'transit' || parts[2] === 'transfer') {
+          state.tipsSubPage = 'transit';
+        } else if (parts[2] === 'barrier-free' || parts[2] === 'tourapi') {
+          state.selectedItineraryCategory = 'BARRIER_FREE';
+          if (parts[3] === 'course' && parts[4]) {
+            state.barrierFreeCourseId = parts[4];
+          } else if (parts[3] === 'place' && parts[4]) {
+            state.barrierFreePlaceId = parts[4];
+          }
+        } else if (parts[2] === 'child-free') {
+          state.tipsSubPage = 'child-free';
+        } else if (parts[2] === 'bus-qr' || parts[2] === 'qr-pay' || parts[2] === 'qr') {
+          state.tipsSubPage = 'bus-qr';
+        } else if (parts[2] === 'taxi') {
+          state.tipsSubPage = 'taxi';
+        } else if (parts[2] === 'exploration' || parts[2] === 'life-tips' || parts[2] === 'hot-issues') {
+          state.tipsSubPage = 'exploration';
+          state.explorationItemId = parts[3] ? parts[3].toLowerCase() : null;
+        } else if (
+          ['bujeon-masan', 'opera-house', 'luggage', 'rental', 'korean-cheat-codes', 'metro-reentry'].includes(
+            parts[2].toLowerCase()
+          )
+        ) {
+          state.tipsSubPage = 'exploration';
+          state.explorationItemId = parts[2].toLowerCase();
+        } else if (parseRegionPageCode(parts[2])) {
+          state.tipsSubPage = 'courses';
+          state.activeRegionPage = parseRegionPageCode(parts[2]);
+        } else {
+          state.tipsSubPage = 'index';
+        }
+      } else {
+        state.tipsSubPage = 'index';
+      }
+    }
+    return state;
+  }
+
+  if (parts[1]) {
+    const stationId = parts[1].toLowerCase();
+    if (STATIONS.some((s) => s.id === stationId)) {
+      state.selectedStationId = stationId;
+      state.isHomeLanding = false;
+      state.currentTab = 'home';
+      return state;
+    }
+  }
+
+  return state;
+}
+
 export default function App() {
-  const [currentTab, setCurrentTab] = useState<string>('home');
-  const [visitedTabs, setVisitedTabs] = useState<Record<string, boolean>>({ home: true });
+  const [initialRoute] = useState<ParsedUrlRouteState>(() => {
+    try {
+      if (typeof window !== 'undefined') {
+        return parseRouteStateFromLocation(
+          window.location.pathname,
+          window.location.search,
+          window.location.hash
+        );
+      }
+    } catch {}
+    return parseRouteStateFromLocation('/', '');
+  });
+
+  const [currentTab, setCurrentTab] = useState<string>(initialRoute.currentTab);
+  const [visitedTabs, setVisitedTabs] = useState<Record<string, boolean>>(() => ({
+    [initialRoute.currentTab]: true,
+  }));
 
   useEffect(() => {
     setVisitedTabs(prev => ({ ...prev, [currentTab]: true }));
   }, [currentTab]);
 
-  const [language, setLanguage] = useState<Language>(() => {
-    try {
-      if (typeof window !== 'undefined') {
-        const { langFromUrl } = parseLanguageFromPathname(window.location.pathname, window.location.search);
-        if (langFromUrl) {
-          return langFromUrl;
-        }
-      }
-    } catch {}
-    return 'KR';
-  });
+  const [language, setLanguage] = useState<Language>(initialRoute.language);
 
   useEffect(() => {
     try {
@@ -258,20 +577,22 @@ export default function App() {
   }, [language]);
 
   useDomLocalizer(language);
-  const [selectedStationId, setSelectedStationId] = useState<string>('seomyeon');
-  const [searchViewMode, setSearchViewMode] = useState<'INDEX' | 'DETAIL'>('INDEX');
-  const [isHomeLanding, setIsHomeLanding] = useState<boolean>(true);
+  const [selectedStationId, setSelectedStationId] = useState<string>(initialRoute.selectedStationId);
+  const [searchViewMode, setSearchViewMode] = useState<'INDEX' | 'DETAIL'>(initialRoute.searchViewMode);
+  const [isHomeLanding, setIsHomeLanding] = useState<boolean>(initialRoute.isHomeLanding);
   const [showPrivacyModal, setShowPrivacyModal] = useState<boolean>(false);
   const [showTermsModal, setShowTermsModal] = useState<boolean>(false);
   const [activePathFilter, setActivePathFilter] = useState<'ALL' | 'ACCESSIBLE' | 'CARRY'>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedItineraryCategory, setSelectedItineraryCategory] = useState<string | null>(null);
-  const [tipsSubPage, setTipsSubPage] = useState<'index' | 'courses' | 'transit' | 'child-free' | 'bus-qr' | 'transfer' | 'taxi' | 'schedule' | 'community' | 'exploration'>('index');
-  const [explorationItemId, setExplorationItemId] = useState<string | null>(null);
-  const [activeRegionPage, setActiveRegionPage] = useState<'LINE1' | 'LINE2' | null>(null);
-  const [siteSubPage, setSiteSubPage] = useState<'about' | 'privacy' | 'terms' | 'contact' | 'data-source'>('about');
-  const [barrierFreeCourseId, setBarrierFreeCourseId] = useState<string | null>(null);
-  const [barrierFreePlaceId, setBarrierFreePlaceId] = useState<string | null>(null);
+  const [selectedItineraryCategory, setSelectedItineraryCategory] = useState<string | null>(
+    initialRoute.selectedItineraryCategory
+  );
+  const [tipsSubPage, setTipsSubPage] = useState<TipsSubPageType>(initialRoute.tipsSubPage);
+  const [explorationItemId, setExplorationItemId] = useState<string | null>(initialRoute.explorationItemId);
+  const [activeRegionPage, setActiveRegionPage] = useState<ActiveRegionPageType>(initialRoute.activeRegionPage);
+  const [siteSubPage, setSiteSubPage] = useState<SiteSubPageType>(initialRoute.siteSubPage);
+  const [barrierFreeCourseId, setBarrierFreeCourseId] = useState<string | null>(initialRoute.barrierFreeCourseId);
+  const [barrierFreePlaceId, setBarrierFreePlaceId] = useState<string | null>(initialRoute.barrierFreePlaceId);
   
   // Geolocation states
   const [geoLoading, setGeoLoading] = useState<boolean>(false);
@@ -364,6 +685,7 @@ export default function App() {
   }, []);
 
   const isInitialRoutingCompleteRef = useRef<boolean>(false);
+  const initialMountSignatureRef = useRef<string | null>(null);
 
   const [hasUpvoted, setHasUpvoted] = useState<Record<string, boolean>>(() => {
     try {
@@ -490,324 +812,39 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (initialRoute.redirectedUrlToReplace) {
+      window.history.replaceState(null, '', initialRoute.redirectedUrlToReplace);
+    }
+
     const handleUrlRouting = () => {
-      let pathname = window.location.pathname;
-      
-      // Parse SPA redirect query parameter from public/404.html if redirected by GitHub Pages
-      const searchParams = new URLSearchParams(window.location.search);
-      const redirectedPath = searchParams.get('p');
-      if (redirectedPath) {
-        pathname = redirectedPath;
-        const cleanSearch = searchParams.get('q');
-        const newUrl = redirectedPath + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash;
-        window.history.replaceState(null, '', newUrl);
+      const parsed = parseRouteStateFromLocation(
+        window.location.pathname,
+        window.location.search,
+        window.location.hash
+      );
+      if (parsed.redirectedUrlToReplace) {
+        window.history.replaceState(null, '', parsed.redirectedUrlToReplace);
       }
-
-      const { langFromUrl, cleanPathname } = parseLanguageFromPathname(pathname, window.location.search);
-      if (langFromUrl) {
-        setLanguage(langFromUrl);
-      } else {
-        setLanguage('KR');
-      }
-
-      const parts = cleanPathname.split('/');
-      
-      // Look for shared route data or /my-route
-      if (searchParams.has('r') || searchParams.has('route') || searchParams.has('route_data') || searchParams.has('shared_route') || parts[1] === 'my-route') {
-        setSelectedItineraryCategory('MY_ROUTE');
-        setCurrentTab('tips');
-        setTipsSubPage('courses');
-        setIsHomeLanding(false);
-        return;
-      }
-
-      // Look for /itinerary-[category]
-      if (parts[1] && parts[1].startsWith('itinerary-')) {
-        const rawSuffix = parts[1].replace('itinerary-', '');
-        const matchedCategory = normalizeCategorySlug(rawSuffix);
-        if (matchedCategory) {
-          setSelectedItineraryCategory(matchedCategory as any);
-          setCurrentTab('tips');
-          setTipsSubPage('courses');
-          if (parts[2] && ['line1', 'line2', 'east', 'west', 'south', 'north'].includes(parts[2].toLowerCase())) {
-            setActiveRegionPage(parts[2].toUpperCase() as any);
-          } else {
-            setActiveRegionPage(null);
-          }
-          setIsHomeLanding(false);
-        } else {
-          setCurrentTab('tips');
-          setSelectedItineraryCategory(null);
-          setTipsSubPage('index');
-          setActiveRegionPage(null);
-        }
-      } else if (parts[1] && parts[1].startsWith('tips-')) {
-        setCurrentTab('tips');
-        setSelectedItineraryCategory(null);
-        const sub = parts[1].replace('tips-', '');
-        if (sub === 'courses' || sub === 'itinerary') {
-          setTipsSubPage('courses');
-          if (parts[2] && ['line1', 'line2', 'east', 'west', 'south', 'north'].includes(parts[2].toLowerCase())) {
-            setActiveRegionPage(parts[2].toUpperCase() as any);
-          } else {
-            setActiveRegionPage(null);
-          }
-        } else if (sub === 'transit') {
-          setTipsSubPage('transit');
-          setActiveRegionPage(null);
-        } else if (sub === 'child-free') {
-          setTipsSubPage('child-free');
-          setActiveRegionPage(null);
-        } else if (sub === 'bus-qr' || sub === 'qr-pay' || sub === 'qr') {
-          setTipsSubPage('bus-qr');
-          setActiveRegionPage(null);
-        } else if (sub === 'exploration' || sub === 'life-tips' || sub === 'hot-issues') {
-          setTipsSubPage('exploration');
-          setActiveRegionPage(null);
-          if (parts[2]) {
-            setExplorationItemId(parts[2].toLowerCase());
-          } else {
-            setExplorationItemId(null);
-          }
-        } else if (sub === 'transfer') {
-          setTipsSubPage('transit');
-          setActiveRegionPage(null);
-        } else {
-          setTipsSubPage('index');
-          setActiveRegionPage(null);
-        }
-        setIsHomeLanding(false);
-      } else if (parts[1] === 'barrier-free' || parts[1] === 'tourapi') {
-        setCurrentTab('tourapi');
-        setSelectedItineraryCategory('BARRIER_FREE');
-        setIsHomeLanding(false);
-        const searchParams = new URLSearchParams(window.location.search);
-        const queryId = searchParams.get('id') || searchParams.get('contentId');
-        if (queryId) {
-          setBarrierFreePlaceId(queryId);
-          setBarrierFreeCourseId(null);
-        } else if (parts[2] === 'detail') {
-          const detailId = searchParams.get('id') || searchParams.get('contentId') || parts[3];
-          setBarrierFreePlaceId(detailId || null);
-          setBarrierFreeCourseId(null);
-        } else if (parts[2] === 'course' && parts[3]) {
-          setBarrierFreeCourseId(parts[3]);
-          setBarrierFreePlaceId(null);
-        } else if (parts[2] === 'place' && parts[3]) {
-          setBarrierFreePlaceId(parts[3]);
-          setBarrierFreeCourseId(null);
-        } else {
-          setBarrierFreeCourseId(null);
-          setBarrierFreePlaceId(null);
-        }
-      } else if (parts[1] === 'place' && parts[2]) {
-        setCurrentTab('tourapi');
-        setSelectedItineraryCategory('BARRIER_FREE');
-        setIsHomeLanding(false);
-        setBarrierFreePlaceId(parts[2]);
-        setBarrierFreeCourseId(null);
-      } else if (parts[1] === 'station' && parts[2]) {
-        const stationId = parts[2].toLowerCase();
-        const exists = STATIONS.some(s => s.id === stationId);
-        if (exists) {
-          setSelectedStationId(stationId);
-          setSearchViewMode('DETAIL');
-          setIsHomeLanding(false);
-          setCurrentTab('search');
-          setBarrierFreePlaceId(null);
-          setBarrierFreeCourseId(null);
-        }
-      } else if (['home', 'search', 'schedule', 'tips', 'about', 'privacy', 'terms', 'contact', 'data-source', 'transit', 'courses', 'itineraries', 'exploration'].includes(parts[1])) {
-        setBarrierFreePlaceId(null);
-        setBarrierFreeCourseId(null);
-        if (parts[1] === 'privacy') {
-          setCurrentTab('about');
-          setSiteSubPage('privacy');
-          setIsHomeLanding(false);
-        } else if (parts[1] === 'terms') {
-          setCurrentTab('about');
-          setSiteSubPage('terms');
-          setIsHomeLanding(false);
-        } else if (parts[1] === 'contact') {
-          setCurrentTab('about');
-          setSiteSubPage('contact');
-          setIsHomeLanding(false);
-        } else if (parts[1] === 'data-source' || parts[1] === 'data') {
-          setCurrentTab('about');
-          setSiteSubPage('data-source');
-          setIsHomeLanding(false);
-        } else if (parts[1] === 'about') {
-          setCurrentTab('about');
-          setIsHomeLanding(false);
-          const sub = parts[2] ? parts[2].toLowerCase() : '';
-          if (sub === 'privacy') {
-            setSiteSubPage('privacy');
-          } else if (sub === 'terms') {
-            setSiteSubPage('terms');
-          } else if (sub === 'contact') {
-            setSiteSubPage('contact');
-          } else if (sub === 'data-source' || sub === 'data') {
-            setSiteSubPage('data-source');
-          } else {
-            setSiteSubPage('about');
-          }
-        } else if (parts[1] === 'transit') {
-          setCurrentTab('transit');
-          setTipsSubPage('transit');
-          setIsHomeLanding(false);
-        } else if (parts[1] === 'courses' || parts[1] === 'itineraries') {
-          setCurrentTab('courses');
-          setTipsSubPage('courses');
-          setIsHomeLanding(false);
-        } else if (parts[1] === 'exploration') {
-          setCurrentTab('exploration');
-          setTipsSubPage('exploration');
-          setIsHomeLanding(false);
-          if (parts[2]) {
-            setExplorationItemId(parts[2].toLowerCase());
-          } else {
-            setExplorationItemId(null);
-          }
-        } else if (parts[1] === 'schedule') {
-          setCurrentTab('schedule');
-          setTipsSubPage('schedule');
-          setSelectedItineraryCategory(null);
-          setIsHomeLanding(false);
-        } else {
-          setCurrentTab(parts[1]);
-          if (parts[1] === 'home') {
-            setIsHomeLanding(true);
-            setSelectedStationId('seomyeon');
-          } else {
-            setIsHomeLanding(false);
-            if (parts[1] === 'search') {
-              if (parts[2]) {
-                const stationId = parts[2].toLowerCase();
-                const exists = STATIONS.some(s => s.id === stationId);
-                if (exists) {
-                  setSelectedStationId(stationId);
-                  setSearchViewMode('DETAIL');
-                } else {
-                  setSearchViewMode('INDEX');
-                }
-              } else {
-                setSearchViewMode('INDEX');
-              }
-            } else if (parts[1] === 'tips') {
-              if (parts[2] === 'courses' || parts[2] === 'itinerary') {
-                setTipsSubPage('courses');
-                if (parts[3] === 'subway' && parts[4] && ['line1', 'line2', 'east', 'west', 'south', 'north'].includes(parts[4].toLowerCase())) {
-                  setSelectedItineraryCategory('SUBWAY');
-                  setActiveRegionPage(parts[4].toUpperCase() as any);
-                } else if (parts[3]) {
-                  const matchedCat = normalizeCategorySlug(parts[3]);
-                  if (matchedCat) {
-                    setSelectedItineraryCategory(matchedCat as any);
-                    setActiveRegionPage(null);
-                  } else if (['line1', 'line2', 'east', 'west', 'south', 'north'].includes(parts[3].toLowerCase())) {
-                    setSelectedItineraryCategory(null);
-                    setActiveRegionPage(parts[3].toUpperCase() as any);
-                  } else {
-                    setSelectedItineraryCategory(null);
-                    setActiveRegionPage(null);
-                  }
-                } else {
-                  setSelectedItineraryCategory(null);
-                  setActiveRegionPage(null);
-                }
-              } else if (parts[2]) {
-                const matchedCat = normalizeCategorySlug(parts[2]);
-                if (matchedCat) {
-                  setSelectedItineraryCategory(matchedCat as any);
-                  setTipsSubPage('courses');
-                  setActiveRegionPage(null);
-                } else if (parts[2] === 'transit' || parts[2] === 'transfer') {
-                  setSelectedItineraryCategory(null);
-                  setTipsSubPage('transit');
-                  setActiveRegionPage(null);
-                } else if (parts[2] === 'barrier-free' || parts[2] === 'tourapi') {
-                  setSelectedItineraryCategory('BARRIER_FREE');
-                  setActiveRegionPage(null);
-                  if (parts[3] === 'course' && parts[4]) {
-                    setBarrierFreeCourseId(parts[4]);
-                    setBarrierFreePlaceId(null);
-                  } else if (parts[3] === 'place' && parts[4]) {
-                    setBarrierFreePlaceId(parts[4]);
-                    setBarrierFreeCourseId(null);
-                  } else {
-                    setBarrierFreeCourseId(null);
-                    setBarrierFreePlaceId(null);
-                  }
-                } else if (parts[2] === 'child-free') {
-                  setSelectedItineraryCategory(null);
-                  setTipsSubPage('child-free');
-                  setActiveRegionPage(null);
-                } else if (parts[2] === 'bus-qr' || parts[2] === 'qr-pay' || parts[2] === 'qr') {
-                  setSelectedItineraryCategory(null);
-                  setTipsSubPage('bus-qr');
-                  setActiveRegionPage(null);
-                } else if (parts[2] === 'taxi') {
-                  setSelectedItineraryCategory(null);
-                  setTipsSubPage('taxi');
-                  setActiveRegionPage(null);
-                } else if (parts[2] === 'exploration' || parts[2] === 'life-tips' || parts[2] === 'hot-issues') {
-                  setSelectedItineraryCategory(null);
-                  setTipsSubPage('exploration');
-                  setActiveRegionPage(null);
-                  if (parts[3]) {
-                    setExplorationItemId(parts[3].toLowerCase());
-                  } else {
-                    setExplorationItemId(null);
-                  }
-                } else if (['bujeon-masan', 'opera-house', 'luggage', 'rental', 'korean-cheat-codes', 'metro-reentry'].includes(parts[2].toLowerCase())) {
-                  setSelectedItineraryCategory(null);
-                  setTipsSubPage('exploration');
-                  setActiveRegionPage(null);
-                  setExplorationItemId(parts[2].toLowerCase());
-                } else if (['line1', 'line2', 'east', 'west', 'south', 'north'].includes(parts[2].toLowerCase())) {
-                  setSelectedItineraryCategory(null);
-                  setTipsSubPage('courses');
-                  setActiveRegionPage(parts[2].toUpperCase() as any);
-                } else {
-                  setSelectedItineraryCategory(null);
-                  setTipsSubPage('index');
-                  setActiveRegionPage(null);
-                }
-              } else {
-                setSelectedItineraryCategory(null);
-                setTipsSubPage('index');
-                setActiveRegionPage(null);
-              }
-            }
-          }
-        }
-      } else if (parts[1]) {
-        const stationId = parts[1].toLowerCase();
-        const exists = STATIONS.some(s => s.id === stationId);
-        if (exists) {
-          setSelectedStationId(stationId);
-          setIsHomeLanding(false);
-          setCurrentTab('home');
-        } else {
-          setIsHomeLanding(true);
-          setSelectedStationId('seomyeon');
-          setCurrentTab('home');
-        }
-      } else {
-        // Root path /
-        setIsHomeLanding(true);
-        setSelectedStationId('seomyeon');
-        setCurrentTab('home');
-      }
+      setLanguage(parsed.language);
+      setCurrentTab(parsed.currentTab);
+      setIsHomeLanding(parsed.isHomeLanding);
+      setSelectedStationId(parsed.selectedStationId);
+      setSearchViewMode(parsed.searchViewMode);
+      setSelectedItineraryCategory(parsed.selectedItineraryCategory);
+      setTipsSubPage(parsed.tipsSubPage);
+      setExplorationItemId(parsed.explorationItemId);
+      setActiveRegionPage(parsed.activeRegionPage);
+      setSiteSubPage(parsed.siteSubPage);
+      setBarrierFreeCourseId(parsed.barrierFreeCourseId);
+      setBarrierFreePlaceId(parsed.barrierFreePlaceId);
     };
 
-    handleUrlRouting();
     isInitialRoutingCompleteRef.current = true;
     window.addEventListener('popstate', handleUrlRouting);
     return () => {
       window.removeEventListener('popstate', handleUrlRouting);
     };
-  }, []);
+  }, [initialRoute]);
 
   // Synchronize dynamic URL path, document headers metadata (SEO-friendly) and scroll to top on tab switch
   useEffect(() => {
@@ -947,7 +984,26 @@ export default function App() {
         cleanRoutePath = expectedPath;
       }
 
-      if (isInitialRoutingCompleteRef.current) {
+      const currentStateSignature = [
+        currentTab,
+        String(isHomeLanding),
+        selectedStationId,
+        searchViewMode,
+        selectedItineraryCategory || '',
+        tipsSubPage,
+        activeRegionPage || '',
+        siteSubPage,
+        explorationItemId || '',
+        language,
+      ].join('|');
+
+      if (initialMountSignatureRef.current === null) {
+        initialMountSignatureRef.current = currentStateSignature;
+      } else if (
+        isInitialRoutingCompleteRef.current &&
+        currentStateSignature !== initialMountSignatureRef.current
+      ) {
+        initialMountSignatureRef.current = '';
         let localizedExpectedPath = buildLocalizedPath(cleanRoutePath, language);
         if (selectedItineraryCategory === 'MY_ROUTE' && (window.location.search.includes('r=') || window.location.search.includes('route='))) {
           localizedExpectedPath += window.location.search;
@@ -966,9 +1022,25 @@ export default function App() {
     }
 
     // 2. Change metadata (Dynamic Title, Description, Keywords, and OpenGraph tags in all 7 languages)
+    if (typeof document !== 'undefined' && document.body) {
+      const adEligible = isAdEligibleScreen({
+        currentTab,
+        tipsSubPage,
+        siteSubPage,
+        selectedItineraryCategory,
+        showPrivacyModal,
+        showTermsModal,
+        submittingReport,
+        reportSuccess,
+        geoLoading,
+        isAdminMode,
+      });
+      document.body.dataset.adEligible = adEligible ? 'true' : 'false';
+    }
+
     let pageTitle = pickLang(language, {
       KR: "부산 여행 코스 추천 & 지하철 무장애 가이드 | Busan Trip Plan & Step-Free Itinerary | 스탭리스 Stepless",
-      EN: "Busan Trip Plan, 1-5 Day Itineraries & Step-Free Subway Guide | Stepless in Busan",
+      EN: "Busan Travel Guide, 1–5 Day Itineraries & Step-Free Subway Map | Stepless in Busan",
       JA: "釜山旅行おすすめモデルコース(日帰り〜4泊5日)＆地下鉄エレベーター完全ガイド | Stepless",
       ZH_TW: "釜山自由行攻略・推薦行程(一日遊～五天四夜)＆地鐵電梯無障礙指南 | Stepless",
       ZH_CN: "釜山旅游攻略・自由行路线推荐(一日游～五天四晚)＆地铁无障碍直梯指南 | Stepless",
@@ -976,33 +1048,33 @@ export default function App() {
       FR: "Guide de Voyage à Busan : Que Voir, Itinéraires (1 à 5 Jours) et Métro Sans Marche | Stepless",
     });
     let pageDesc = pickLang(language, {
-      KR: "부산 명소·맛집·전통시장 추천 여행 코스(당일치기~4박5일), 나만의 맞춤 여행 루트 플래너, 주요 46개 지하철역 엘리베이터 위치 및 유모차·휠체어 배리어프리 동선 가이드.",
-      EN: "Plan your Busan trip with curated 1 to 5-day Busan itineraries, interactive custom travel route planner, and step-free elevator exits for 46 major Busan subway stations.",
-      JA: "釜山の人気観光スポット・絶品グルメ・伝統市場モデルコース(日帰り〜4泊5日)、カスタム旅程プランナー、主要46駅の地下鉄エレベーター出口＆ベビーカー・車椅子バリアフリー案内。",
-      ZH_TW: "釜山必訪景點、在地美食、傳統市場推薦行程(一日遊～五天四夜)、自訂旅遊路線規劃，以及 46 個主要地鐵站電梯出口與嬰兒車・輪椅無障礙動線指南。",
-      ZH_CN: "釜山必去景点、地道美食、传统市场推荐路线(一日游～五天四晚)、自定义旅游行程规划，以及 46 个主要地铁站无障碍直梯出口与婴儿车・轮椅出行指南。",
-      ES: "Planifica tu viaje a Busan con itinerarios recomendados de 1 a 5 días, gastronomía, mercados tradicionales, planificador de rutas y salidas con ascensor en 46 estaciones de metro.",
-      FR: "Préparez votre voyage à Busan avec des itinéraires de 1 à 5 jours, gastronomie, marchés traditionnels, planificateur d’itinéraire et sorties avec ascenseur dans 46 stations de métro.",
+      KR: "부산 명소·맛집·전통시장 추천 여행 코스(당일치기~4박5일), 나만의 맞춤 여행 루트 플래너, 주요 22개 지하철역 엘리베이터 위치 및 유모차·휠체어 배리어프리 동선 가이드.",
+      EN: "Plan your Busan trip with curated 1 to 5-day Busan itineraries, local food & market tours, custom travel route planner, and step-free elevator exits for 22 major Busan subway stations.",
+      JA: "釜山の人気観光スポット・絶品グルメ・伝統市場モデルコース(日帰り〜4泊5日)、カスタム旅程プランナー、主要22駅の地下鉄エレベーター出口＆ベビーカー・車椅子バリアフリー案内。",
+      ZH_TW: "釜山必訪景點、在地美食、傳統市場推薦行程(一日遊～五天四夜)、自訂旅遊路線規劃，以及 22 個主要地鐵站電梯出口與嬰兒車・輪椅無障礙動線指南。",
+      ZH_CN: "釜山必去景点、地道美食、传统市场推荐路线(一日游～五天四晚)、自定义旅游行程规划，以及 22 个主要地铁站无障碍直梯出口与婴儿车・轮椅出行指南。",
+      ES: "Planifica tu viaje a Busan con itinerarios recomendados de 1 a 5 días, gastronomía, mercados tradicionales, planificador de rutas y salidas con ascensor en 22 estaciones de metro.",
+      FR: "Préparez votre voyage à Busan avec des itinéraires de 1 à 5 jours, gastronomie, marchés traditionnels, planificateur d’itinéraire et sorties avec ascenseur dans 22 stations de métro.",
     });
 
     if (currentTab === 'search' && searchViewMode === 'INDEX') {
       pageTitle = pickLang(language, {
-        KR: "부산 지하철역 출구 정보 둘러보기 & 역 검색 | Busan Subway Elevator Guide | 스탭리스 Stepless",
-        EN: "Busan Subway Station Elevator & Step-Free Exit Directory (46 Stations) | Stepless",
-        JA: "釜山地下鉄46駅エレベーター出口一覧＆バリアフリー駅検索 | Stepless",
-        ZH_TW: "釜山地鐵 46 站電梯出口總覽＆無障礙車站搜尋 | Stepless",
-        ZH_CN: "釜山地铁 46 站直梯出口总览＆无障碍车站搜索 | Stepless",
-        ES: "Directorio de Ascensores y Salidas del Metro de Busan (46 Estaciones) | Stepless",
-        FR: "Répertoire des Ascenseurs et Sorties du Métro de Busan (46 Stations) | Stepless",
+        KR: "부산 주요 22개 지하철역 엘리베이터·출구 검색 | Busan Subway Elevator Directory | 스탭리스 Stepless",
+        EN: "Busan Subway Elevator Directory (22 Major Stations) & Step-Free Exit Map | Stepless",
+        JA: "釜山地下鉄 主要22駅エレベーター出口＆バリアフリー乗換ディレクトリ | Stepless",
+        ZH_TW: "釜山地鐵 22 個主要車站電梯出口＆無障礙轉乘總覽 | Stepless",
+        ZH_CN: "釜山地铁 22 个主要车站无障碍直梯出口＆换乘名录 | Stepless",
+        ES: "Directorio de Ascensores del Metro de Busan (22 Estaciones Principales) | Stepless",
+        FR: "Répertoire des Ascenseurs du Métro de Busan (22 Stations Principales) | Stepless",
       });
       pageDesc = pickLang(language, {
-        KR: "부산 지하철 1~4호선·동해선·경전철 주요 46개 역의 엘리베이터, 에스컬레이터 대수 및 출구별 무단차 이동 정보를 한눈에 비교하고 검색해 보세요.",
-        EN: "Explore exact elevator exit numbers, escalator availability, and stroller/wheelchair step-free paths across 46 major Busan subway stations.",
-        JA: "釜山地下鉄1〜4号線・東海線・軽電鉄の主要46駅のエレベーター・エスカレーター出口番号とバリアフリー乗換ルートを一目で比較・検索。",
-        ZH_TW: "一覽並搜尋釜山地鐵 1～4 號線、東海線、輕軌共 46 個主要車站的電梯出口編號、電扶梯與嬰兒車無障礙轉乘動線。",
-        ZH_CN: "一览并搜索釜山地铁 1～4 号线、东海线、轻轨共 46 个主要车站的直梯出口编号、扶梯与婴儿车无障碍换乘路线。",
-        ES: "Consulta y compara los números exactos de salida con ascensor, escaleras mecánicas y rutas sin escalones en 46 estaciones del metro de Busan.",
-        FR: "Consultez et comparez les numéros exacts de sortie avec ascenseur, escaliers mécaniques et itinéraires sans marches dans 46 stations du métro de Busan.",
+        KR: "서면역, 부산역, 해운대역, 광안역, 센텀시티역, 남포역, 자갈치역 등 부산 22개 핵심 지하철역의 엘리베이터·에스컬레이터 출구 번호와 무장애 환승 경로를 한눈에 비교하고 검색하세요.",
+        EN: "Compare elevator and escalator exit numbers, accessible restrooms, and step-free transfer pathways across all 22 major Busan subway stations including Seomyeon, Busan Station, Haeundae, Gwangan, and Nampo.",
+        JA: "西面駅・釜山駅・海雲台駅・広安駅・南浦駅・チャガルチ駅など釜山地下鉄主要22駅の地上直結エレベーター出口番号、エスカレーター、多目的トイレ、乗換ルートを一覧比較。",
+        ZH_TW: "一次比較西面站、釜山站、海雲台站、廣安站、南浦站、札嘎其站等釜山 22 個主要地鐵站的地面電梯出口編號、電扶梯、無障礙廁所與轉乘動線。",
+        ZH_CN: "一览比较西面站、釜山站、海云台站、广安站、南浦站、札嘎其站等釜山 22 个主要地铁站的地面直梯出口编号、扶梯、无障碍卫生间与换乘路线。",
+        ES: "Compara los números de salida con ascensor, escaleras mecánicas, baños accesibles y rutas de transbordo sin escalones en las 22 principales estaciones del metro de Busan.",
+        FR: "Comparez les numéros de sortie avec ascenseur, escalators, toilettes accessibles et correspondances sans marche dans les 22 principales stations du métro de Busan.",
       });
     } else if (((currentTab === 'home' && !isHomeLanding) || (currentTab === 'search' && searchViewMode === 'DETAIL')) && selectedStationId) {
       const activeST = STATIONS.find(s => s.id === selectedStationId);
@@ -1030,53 +1102,98 @@ export default function App() {
     } else if (currentTab === 'about') {
       if (siteSubPage === 'privacy') {
         pageTitle = pickLang(language, {
-          KR: "개인정보처리방침 | 스탭리스 Stepless",
-          EN: "Privacy Policy | Stepless in Busan",
-          JA: "プライバシーポリシー（個人情報保護方針） | Stepless in Busan",
-          ZH_TW: "隱私權政策 (Privacy Policy) | Stepless in Busan",
-          ZH_CN: "隐私政策 (Privacy Policy) | Stepless in Busan",
-          ES: "Política de Privacidad | Stepless in Busan",
-          FR: "Politique de Confidentialité | Stepless in Busan",
+          KR: "개인정보처리방침 (Privacy Policy) | 스탭리스 Stepless",
+          EN: "Privacy Policy & Cookie / Google AdSense Disclosure | Stepless in Busan",
+          JA: "プライバシーポリシー（個人情報保護方針・CookieおよびGoogle AdSense案内）| Stepless",
+          ZH_TW: "隱私權政策（Privacy Policy・Cookie 與 Google AdSense 廣告說明）| Stepless",
+          ZH_CN: "隐私政策（Privacy Policy・Cookie 与 Google AdSense 广告说明）| Stepless",
+          ES: "Política de Privacidad y Uso de Cookies / Google AdSense | Stepless in Busan",
+          FR: "Politique de Confidentialité et Utilisation des Cookies / Google AdSense | Stepless in Busan",
+        });
+        pageDesc = pickLang(language, {
+          KR: "스텝리스(Stepless, https://stepless.kr)의 개인정보처리방침, Google 및 제3자 광고 쿠키(Cookie) 사용·이전 방문 기록 기반 맞춤형 광고 및 해제(Opt-out) 안내.",
+          EN: "Official Privacy Policy for Stepless in Busan (https://stepless.kr), detailing geolocation handling, cookies, Google Analytics, and third-party Google AdSense advertising cookie disclosures.",
+          JA: "Stepless in Busan (https://stepless.kr) のプライバシーポリシー。位置情報の端末内処理、第三者配信事業者の広告Cookie使用およびGoogle AdSenseオプトアウト規定。",
+          ZH_TW: "Stepless in Busan (https://stepless.kr) 官方隱私權政策，說明位置資訊處理、Google 及第三方廣告供應商 Cookie 使用與個人化廣告停用方式。",
+          ZH_CN: "Stepless in Busan (https://stepless.kr) 官方隐私政策，说明位置信息处理、Google 及第三方广告供应商 Cookie 使用与个性化广告停用方式。",
+          ES: "Política de privacidad oficial de Stepless in Busan (https://stepless.kr), detallando geolocalización, cookies publicitarias de terceros y opciones de inhabilitación de Google AdSense.",
+          FR: "Politique de confidentialité officielle de Stepless in Busan (https://stepless.kr) détaillant la géolocalisation, les cookies publicitaires tiers et la désactivation Google AdSense.",
         });
       } else if (siteSubPage === 'terms') {
         pageTitle = pickLang(language, {
-          KR: "서비스 이용약관 | 스탭리스 Stepless",
-          EN: "Terms of Service | Stepless in Busan",
-          JA: "利用規約 (Terms of Service) | Stepless in Busan",
-          ZH_TW: "服務條款 (Terms of Service) | Stepless in Busan",
-          ZH_CN: "服务条款 (Terms of Service) | Stepless in Busan",
-          ES: "Términos de Servicio | Stepless in Busan",
-          FR: "Conditions d'Utilisation | Stepless in Busan",
+          KR: "서비스 이용약관 (Terms of Service) | 스탭리스 Stepless",
+          EN: "Terms of Service & Public Data Disclaimer | Stepless in Busan",
+          JA: "利用規約（Terms of Service・免責事項および著作権について）| Stepless",
+          ZH_TW: "服務條款（Terms of Service・設施營運變動免責聲明與著作權）| Stepless",
+          ZH_CN: "服务条款（Terms of Service・设施运营变动免责声明与著作权）| Stepless",
+          ES: "Términos de Servicio y Aviso Legal sobre Datos Públicos | Stepless in Busan",
+          FR: "Conditions d’Utilisation et Mentions Légales | Stepless in Busan",
+        });
+        pageDesc = pickLang(language, {
+          KR: "스텝리스(Stepless, https://stepless.kr) 서비스 이용약관, 승강설비 현장 점검·운행 변동 면책 고지 및 저작권 안내.",
+          EN: "Terms of Service for Stepless in Busan (https://stepless.kr), including subway elevator maintenance disclaimers, operating hour notices, and intellectual property rights.",
+          JA: "Stepless in Busan (https://stepless.kr) のサービス利用規約。地下鉄エレベーターの緊急点検・運休に関する免責事項およびコンテンツ著作権について。",
+          ZH_TW: "Stepless in Busan (https://stepless.kr) 服務條款，包含地鐵電梯臨時維修免責聲明、營業時間變動提醒與原創內容著作權保護說明。",
+          ZH_CN: "Stepless in Busan (https://stepless.kr) 服务条款，包含地铁电梯临时维修免责声明、营业时间变动提醒与原创内容著作权保护说明。",
+          ES: "Términos de Servicio de Stepless in Busan (https://stepless.kr), incluyendo avisos sobre mantenimiento de ascensores y derechos de propiedad intelectual.",
+          FR: "Conditions d’utilisation de Stepless in Busan (https://stepless.kr), incluant les avertissements sur la maintenance des ascenseurs et la propriété intellectuelle.",
         });
       } else if (siteSubPage === 'contact') {
         pageTitle = pickLang(language, {
-          KR: "문의 및 제휴 안내 | 스탭리스 Stepless",
-          EN: "Contact & Partnership | Stepless in Busan",
-          JA: "お問い合わせ・情報修正リクエスト | Stepless in Busan",
-          ZH_TW: "聯絡我們・資料更正與合作洽詢 | Stepless in Busan",
-          ZH_CN: "联系我们・信息更正与合作咨询 | Stepless in Busan",
-          ES: "Contacto y Colaboraciones | Stepless in Busan",
-          FR: "Contact et Partenariats | Stepless in Busan",
+          KR: "정보 오류 제보 및 제휴 문의 (Contact Us) | 스탭리스 Stepless",
+          EN: "Contact Us — Report Subway Elevator Status & Partnership Inquiries | Stepless",
+          JA: "お問い合わせ・エレベーター点検情報提供・パートナーシップ窓口 | Stepless",
+          ZH_TW: "聯絡我們・回報地鐵電梯維修資訊＆無障礙景點合作提案 | Stepless",
+          ZH_CN: "联系我们・反馈地铁电梯维修信息＆无障碍景点合作提案 | Stepless",
+          ES: "Contacto — Reportar Estado de Ascensores y Consultas de Colaboración | Stepless",
+          FR: "Contactez-Nous — Signaler l’État d’un Ascenseur et Partenariats | Stepless",
+        });
+        pageDesc = pickLang(language, {
+          KR: "부산 지하철 엘리베이터 고장·점검 제보, 새로운 무장애 여행지·맛집 추천 및 파트너십 공식 문의 창구 안내.",
+          EN: "Contact the Stepless in Busan editorial team (floreur88@gmail.com) to report subway elevator maintenance, suggest wheelchair/stroller-friendly Busan spots, or inquire about partnerships.",
+          JA: "釜山地下鉄のエレベーター故障・点検情報の提供、車椅子・ベビーカーで入りやすいおすすめスポットの推薦、お問い合わせ窓口（floreur88@gmail.com）。",
+          ZH_TW: "歡迎聯絡 Stepless in Busan 編輯團隊（floreur88@gmail.com），回報釜山地鐵電梯臨時維修狀況或推薦無障礙友善店家。",
+          ZH_CN: "欢迎联系 Stepless in Busan 编辑团队（floreur88@gmail.com），反馈釜山地铁电梯临时维修状况或推荐无障碍友好店家。",
+          ES: "Contacta al equipo editorial de Stepless in Busan (floreur88@gmail.com) para informar sobre ascensores en mantenimiento o recomendar lugares accesibles.",
+          FR: "Contactez l’équipe éditoriale de Stepless in Busan (floreur88@gmail.com) pour signaler un ascenseur en maintenance ou suggérer un lieu accessible.",
         });
       } else if (siteSubPage === 'data-source') {
         pageTitle = pickLang(language, {
-          KR: "데이터 출처와 정정 요청 | 스탭리스 Stepless",
-          EN: "Data Sources & Verification | Stepless in Busan",
-          JA: "データ出典および現地検証基準 | Stepless in Busan",
-          ZH_TW: "公共數據來源與實地驗證標準 | Stepless in Busan",
-          ZH_CN: "公共数据来源与实地验证标准 | Stepless in Busan",
-          ES: "Fuentes de Datos Oficiales y Verificación | Stepless in Busan",
-          FR: "Sources de Données Officielles et Vérification | Stepless in Busan",
+          KR: "공공데이터 출처 및 배리어프리 검증 기준 안내 | 스탭리스 Stepless",
+          EN: "Public Data Sources & Barrier-Free Field Verification Methodology | Stepless",
+          JA: "公共データ出典およびバリアフリー現地検証プロセスについて | Stepless",
+          ZH_TW: "公共數據資料來源＆無障礙現場勘查驗證標準說明 | Stepless",
+          ZH_CN: "公共数据资料来源＆无障碍现场勘查验证标准说明 | Stepless",
+          ES: "Fuentes de Datos Públicos y Metodología de Verificación Sin Barreras | Stepless",
+          FR: "Sources de Données Publiques et Méthodologie de Vérification sur le Terrain | Stepless",
+        });
+        pageDesc = pickLang(language, {
+          KR: "스텝리스가 활용하는 부산교통공사 도시철도 공공데이터, 한국관광공사 TourAPI 무장애 열린관광지(KorWithService2) 및 현장 실사 검증 프로세스를 공개합니다.",
+          EN: "How Stepless in Busan cross-verifies data from Busan Transportation Corporation, Korea Tourism Organization TourAPI 4.0 (KorWithService2), Visit Busan, and on-site pedestrian audits.",
+          JA: "釜山交通公社の都市鉄道昇降設備データ、韓国観光公社TourAPI 4.0（KorWithService2）、釜山広域市公共データおよび現地実査による検証基準を公開。",
+          ZH_TW: "公開 Stepless in Busan 所採用之釜山交通公社地鐵升降設施數據、韓國觀光公社 TourAPI 4.0（KorWithService2）與編輯實地交叉驗證流程。",
+          ZH_CN: "公开 Stepless in Busan 所采用之釜山交通公社地铁升降设施数据、韩国观光公社 TourAPI 4.0（KorWithService2）与编辑实地交叉验证流程。",
+          ES: "Conoce cómo Stepless in Busan verifica los datos oficiales de la Corporación de Transporte de Busan, TourAPI KorWithService2 y auditorías a pie.",
+          FR: "Découvrez comment Stepless in Busan recoupe les données officielles de la Busan Transportation Corporation, de TourAPI KorWithService2 et des audits terrain.",
         });
       } else {
         pageTitle = pickLang(language, {
-          KR: "운영자 소개 | 스탭리스 Stepless",
-          EN: "About Stepless in Busan | Step-Free Busan Trip Guide",
-          JA: "サービス紹介 | Stepless in Busan 釜山バリアフリー旅行ガイド",
-          ZH_TW: "關於我們 | Stepless in Busan 釜山無障礙自由行指南",
-          ZH_CN: "关于我们 | Stepless in Busan 釜山无障碍自由行指南",
-          ES: "Sobre Nosotros | Stepless in Busan Guía de Viaje Accesible",
-          FR: "À Propos | Stepless in Busan Guide de Voyage Accessible",
+          KR: "스텝리스(Stepless in Busan) 서비스 소개 및 에디토리얼 원칙 | 스탭리스 Stepless",
+          EN: "About Stepless in Busan — Editorial Mission & Step-Free Verification Standards | Stepless",
+          JA: "Stepless in Busan（ステップレス）について｜運営理念とバリアフリー検証基準 | Stepless",
+          ZH_TW: "關於 Stepless in Busan（無階梯釜山）｜服務理念與無障礙實地驗證標準 | Stepless",
+          ZH_CN: "关于 Stepless in Busan（无台阶釜山）｜服务理念与无障碍实地验证标准 | Stepless",
+          ES: "Sobre Stepless in Busan — Misión Editorial y Estándares de Verificación Accesible | Stepless",
+          FR: "À Propos de Stepless in Busan — Mission Éditoriale et Normes de Vérification | Stepless",
+        });
+        pageDesc = pickLang(language, {
+          KR: "계단 없는 부산여행 스텝리스(Stepless)의 설립 배경, 보행 약자(휠체어·유모차·캐리어)를 위한 부산 주요 22개 지하철역 엘리베이터 데이터 검증 기준 및 현지 에디터 소개.",
+          EN: "Learn about Stepless in Busan (Chief Editor: Floreur), our mission to empower wheelchair users, stroller families, seniors, and suitcase travelers with verified Busan subway elevator and itinerary guides.",
+          JA: "車椅子利用者、ベビーカー同伴の家族、シニア、スーツケース旅行者が階段の壁なく釜山を楽しめるよう創設されたローカルバリアフリー旅行ガイド「Stepless in Busan」の運営方針。",
+          ZH_TW: "了解 Stepless in Busan（總編輯：Floreur）的創立初衷：為輪椅使用者、推嬰兒車家庭、長輩與行李箱旅客提供經過實地驗證的釜山 22 個主要地鐵站電梯出口與無障礙旅遊行程。",
+          ZH_CN: "了解 Stepless in Busan（总编辑：Floreur）的创立初衷：为轮椅使用者、推婴儿车家庭、长辈与行李箱游客提供经过实地验证的釜山 22 个主要地铁站直梯出口与无障碍旅游路线。",
+          ES: "Conoce Stepless in Busan (Editora Jefe: Floreur), nuestra misión de ayudar a usuarios de sillas de ruedas, familias con cochecitos y viajeros con maletas a recorrer Busan sin escalones.",
+          FR: "Découvrez Stepless in Busan (Rédactrice en chef : Floreur) et notre mission : permettre aux utilisateurs de fauteuils roulants, familles avec poussette et voyageurs de visiter Busan sans marche.",
         });
       }
     } else if (['tips', 'transit', 'courses', 'schedule', 'exploration'].includes(currentTab)) {
@@ -1191,18 +1308,197 @@ export default function App() {
             FR: 'Planificateur d’Itinéraire Personnalisé à Busan et Transports en Commun | Stepless',
           },
         };
+        const catDescs: Record<string, Record<Language, string>> = {
+          GOURMET: {
+            KR: '돼지국밥·밀면·씨앗호떡·자갈치 활어회·전포 스페셜티 카페 등 부산 로컬 맛집과 유모차·휠체어 진입이 편한 식도락 코스를 안내합니다.',
+            EN: 'Discover verified Busan local restaurants, pork soup alleys, seafood spots, bakeries, and specialty cafes with step-free transit access.',
+            JA: 'デジクッパ・ミルミョン・海鮮・ベーカリー・田浦カフェ通りなど、地下鉄エレベーターからアクセスしやすい釜山厳選グルメコース。',
+            ZH_TW: '精選豬肉湯飯、小麥冷麵、海鮮、烘焙名店與田浦咖啡街等鄰近地鐵電梯出口的釜山必吃美食路線。',
+            ZH_CN: '精选猪肉汤饭、小麦冷面、海鲜、烘焙名店与田浦咖啡街等邻近地铁直梯出口的釜山必吃美食路线。',
+            ES: 'Descubre los mejores restaurantes locales, mercados de marisco, panaderías y cafeterías de especialidad en Busan con acceso sin escalones.',
+            FR: 'Découvrez les meilleurs restaurants locaux, fruits de mer, boulangeries et cafés de spécialité à Busan accessibles sans marche.',
+          },
+          EXPERIENCE: {
+            KR: '국립해양박물관·부산근현대역사관·아르떼뮤지엄·부산시립미술관·허심청 온천 등 엘리베이터와 경사로가 완비된 부산 체험·박물관 코스.',
+            EN: 'Explore Busan museums, cultural spaces, observatories, and hot springs equipped with elevators, ramps, and stroller/wheelchair rentals.',
+            JA: '国立海洋博物館・アルテミュージアム・釜山近現代歴史館・虚心庁温泉などエレベーター完備の体験＆ミュージアムコース。',
+            ZH_TW: '串聯國立海洋博物館、Arte Museum、釜山近現代歷史館與虛心廳溫泉等電梯與斜坡完善的體驗與博物館路線。',
+            ZH_CN: '串联国立海洋博物馆、Arte Museum、釜山近现代历史馆与虚心厅温泉等直梯与坡道完善的体验与博物馆路线。',
+            ES: 'Explora museos, espacios culturales, miradores y aguas termales en Busan equipados con ascensores y rampas accesibles.',
+            FR: 'Explorez les musées, espaces culturels, observatoires et thermes de Busan équipés d’ascenseurs et de rampes accessibles.',
+          },
+          MARKET: {
+            KR: '자갈치시장·국제시장·부평깡통야시장·부전시장 및 구포·기장·노포·다대포·송정·월내 5일장 장날 일정과 평탄한 아케이드 동선을 안내합니다.',
+            EN: 'Guide to Busan traditional markets and 5-day periodic market schedules (Jagalchi, Gukje, Bupyeong Kkangtong, Bujeon, Gupo, Gijang) with flat arcade access.',
+            JA: 'チャガルチ市場・国際市場・富平カントン夜市・釜田市場および亀浦・老浦・松亭などの5日市（定期市）開催日と平坦アーケード案内。',
+            ZH_TW: '完整整理札嘎其市場、國際市場、富平罐頭夜市、釜田市場及五日市集開市日期與平坦拱廊無障礙動線。',
+            ZH_CN: '完整整理札嘎其市场、国际市场、富平罐头夜市、釜田市场及五日大集赶集日期与平坦拱廊无障碍动线。',
+            ES: 'Guía de mercados tradicionales y mercados periódicos cada 5 días en Busan (Jagalchi, Gukje, Bupyeong Kkangtong) con pasillos cubiertos llanos.',
+            FR: 'Guide des marchés traditionnels et marchés des 5 jours à Busan (Jagalchi, Gukje, Bupyeong Kkangtong) avec galeries couvertes plates.',
+          },
+          ATTRACTION: {
+            KR: '해운대 해수욕장·블루라인파크·광안리·감천문화마을·흰여울문화마을·태종대·해동용궁사 등 부산 핵심 명소 무장애 이동 및 대중교통 연계 가이드.',
+            EN: 'Step-free transit and viewing tips for Busan’s top landmarks including Haeundae, Blueline Park, Gwangalli, Gamcheon, Taejongdae, and Haedong Yonggungsa.',
+            JA: '海雲台・ブルーラインパーク・広安里・甘川文化村・太宗台・海東龍宮寺など釜山代表名所のバリアフリー移動＆アクセス案内。',
+            ZH_TW: '海雲台、藍線公園、廣安里、甘川文化村、太宗台、海東龍宮寺等釜山必訪地標的無障礙動線與交通接駁指南。',
+            ZH_CN: '海云台、蓝线公园、广安里、甘川文化村、太宗台、海东龙宫寺等釜山必游地标的无障碍动线与交通接驳指南。',
+            ES: 'Consejos de acceso sin escalones y transporte hacia los principales monumentos y playas de Busan (Haeundae, Gwangalli, Gamcheon, Taejongdae).',
+            FR: 'Conseils d’accès sans marche et transports vers les sites incontournables de Busan (Haeundae, Gwangalli, Gamcheon, Taejongdae).',
+          },
+          DAY: {
+            KR: '하루 만에 알차게 둘러보는 동부산 오션뷰 코스, 원도심·영도 로컬 코스, 스페셜티 커피 투어 등 부산 당일치기 무장애 추천 일정.',
+            EN: 'Make the most of one day in Busan with curated step-free day-trip routes across East Busan beaches, historic downtown & Yeongdo, or specialty coffee alleys.',
+            JA: '1日で満喫する東釜山オーシャンビュー、旧都心＆影島ローカル旅、スペシャルティカフェ巡りの日帰りバリアフリーモデルコース。',
+            ZH_TW: '一天玩遍東釜山海景、原都心與影島人文、或精品咖啡巡禮的釜山一日遊無障礙推薦行程。',
+            ZH_CN: '一天玩遍东釜山海景、原都心与影岛人文、或精品咖啡巡礼的釜山一日游无障碍推荐路线。',
+            ES: 'Aprovecha al máximo un día en Busan con rutas sin escalones por las playas del este, el centro histórico y Yeongdo o cafeterías de especialidad.',
+            FR: 'Profitez pleinement d’une journée à Busan grâce à nos parcours sans marche entre plages de l’Est, centre historique & Yeongdo ou cafés de spécialité.',
+          },
+          '1NIGHT': {
+            KR: '주말 1박 2일 동안 부산역·원도심(감천·자갈치·흰여울)과 동부산(광안리·해운대·해변열차·해동용궁사) 핵심 코스를 계단 걱정 없이 잇는 최적 동선.',
+            EN: 'Optimal 2-day 1-night Busan itinerary linking Old Town & Yeongdo on Day 1 with Gwangalli, Haeundae Blueline Park, and Haedong Yonggungsa on Day 2.',
+            JA: '1日目に旧都心・影島、2日目に広安里・海雲台海辺列車・海東龍宮寺を段差なく効率よく巡る釜山1泊2日王道コース。',
+            ZH_TW: '第一天暢遊原都心與影島、第二天串聯廣安里、海雲台海濱列車與海東龍宮寺的釜山兩天一夜最佳無障礙行程。',
+            ZH_CN: '第一天畅游原都心与影岛、第二天串联广安里、海云台海滨列车与海东龙宫寺的釜山两天一夜最佳无障碍路线。',
+            ES: 'Itinerario óptimo de 2 días y 1 noche en Busan conectando el casco antiguo y Yeongdo con Gwangalli, Haeundae y Haedong Yonggungsa.',
+            FR: 'Itinéraire optimal de 2 jours et 1 nuit à Busan reliant la vieille ville et Yeongdo à Gwangalli, Haeundae et Haedong Yonggungsa.',
+          },
+          '2NIGHTS': {
+            KR: '해운대·광안리 동부산 해안선부터 서면·전포 카페거리, 남포동·자갈치·영도 원도심까지 권역별로 여유롭게 즐기는 2박 3일 부산 정석 코스.',
+            EN: 'Complete 3-day 2-night Busan itinerary grouped by region—covering East Busan beaches, Seomyeon & Jeonpo cafes, and Old Town markets without backtracking.',
+            JA: '東釜山ビーチ、西面・田浦カフェ通り、南浦・チャガルチ・影島をエリア別に無理なく巡る釜山2泊3日決定版モデルコース。',
+            ZH_TW: '分區串聯東釜山海景、西面田浦咖啡街與南浦札嘎其影島，不走回頭路的釜山三天兩夜經典推薦行程。',
+            ZH_CN: '分区串联东釜山海景、西面田浦咖啡街与南浦札嘎其影岛，不走回头路的釜山三天两夜经典推荐路线。',
+            ES: 'Ruta completa de 3 días y 2 noches en Busan organizada por zonas: playas del este, cafés de Jeonpo y mercados tradicionales del centro.',
+            FR: 'Parcours complet de 3 jours et 2 nuits à Busan organisé par quartier : plages de l’Est, cafés de Jeonpo et marchés traditionnels.',
+          },
+          '3NIGHTS': {
+            KR: '아이 동반 가족과 부모님 효도여행에 맞춘 평지 해변 데크길, 미술관·박물관, 온천, 전통시장 중심의 여유로운 부산 3박 4일 힐링 일정.',
+            EN: 'Relaxed 4-day 3-night Busan slow-travel itinerary tailored for families with strollers and seniors, featuring flat boardwalks, museums, and hot springs.',
+            JA: '子連れ家族や親孝行旅行に最適な、平坦な海辺デッキ・美術館・温泉・市場をゆったり巡る釜山3泊4日癒やしコース。',
+            ZH_TW: '專為親子推車家庭與帶長輩孝親遊設計，結合平坦海濱木棧道、博物館、溫泉與傳統市場的釜山四天三夜慢旅。',
+            ZH_CN: '专为亲子推车家庭与带长辈出游设计，结合平坦海滨木栈道、博物馆、温泉与传统市场的釜山四天三晚慢游。',
+            ES: 'Itinerario relajado de 4 días y 3 noches en Busan ideal para familias y mayores, con paseos marítimos llanos, museos y aguas termales.',
+            FR: 'Itinéraire détente de 4 jours et 3 nuits à Busan idéal en famille ou avec des seniors, mêlant promenades plates, musées et thermes.',
+          },
+          '4NIGHTS': {
+            KR: '동부산(기장·송정·해운대·광안리), 중부산(서면·동래), 원도심(남포·영도), 서부산(다대포·을숙도)까지 부산 전 권역을 아우르는 4박 5일 완주 코스.',
+            EN: 'Grand 5-day 4-night Busan itinerary spanning East Busan (Gijang & Haeundae), Seomyeon, Old Town & Yeongdo, and West Busan (Dadaepo & Eulsukdo sunset).',
+            JA: '機張・海雲台・広安里から西面・東莱、南浦・影島、西釜山（多大浦・乙淑島夕景）まで全エリアを網羅する釜山4泊5日コース。',
+            ZH_TW: '完整涵蓋東釜山機張海雲台、西面東萊、南浦影島至西釜山多大浦與乙淑島夕陽的釜山五天四夜全區深度行程。',
+            ZH_CN: '完整涵盖东釜山机张海云台、西面东莱、南浦影岛至西釜山多大浦与乙淑岛夕阳的釜山五天四晚全区深度路线。',
+            ES: 'Gran ruta de 5 días y 4 noches por todas las regiones de Busan: Gijang, Haeundae, Seomyeon, Yeongdo y la puesta de sol en Dadaepo.',
+            FR: 'Grand tour de 5 jours et 4 nuits à travers toutes les régions de Busan : Gijang, Haeundae, Seomyeon, Yeongdo et le coucher de soleil à Dadaepo.',
+          },
+          SUBWAY: {
+            KR: '부산 도시철도 1호선과 2호선 주요 엘리베이터 출구에서 바로 이어지는 역세권 무장애 명소·공원·시장 테마 여행 코스.',
+            EN: 'Explore Busan’s best attractions, parks, and markets connected directly to Subway Line 1 and Line 2 street-level elevator exits.',
+            JA: '釜山地下鉄1号線・2号線の地上直結エレベーター出口からすぐ行ける駅近バリアフリー名所・公園・市場テーマコース。',
+            ZH_TW: '精選由釜山地鐵 1 號線與 2 號線地面電梯出口即可輕鬆抵達的車站周邊無障礙景點、生態公園與市場路線。',
+            ZH_CN: '精选由釜山地铁 1 号线与 2 号线地面直梯出口即可轻松抵达的车站周边无障碍景点、生态公园与市场路线。',
+            ES: 'Recorre los mejores parques, mercados y monumentos de Busan conectados directamente con salidas con ascensor de las Líneas 1 y 2.',
+            FR: 'Parcourez les meilleurs parcs, marchés et sites de Busan reliés directement aux sorties avec ascenseur des Lignes 1 et 2.',
+          },
+          BARRIER_FREE: {
+            KR: '한국관광공사 TourAPI 무장애 인증 데이터와 현장 검증을 결합한 휠체어·유모차·시니어 맞춤 부산 열린관광지 가이드.',
+            EN: 'Verified wheelchair-accessible and stroller-friendly attractions in Busan backed by Korea Tourism Organization barrier-free facility data.',
+            JA: '韓国観光公社TourAPIバリアフリー認証データと現地確認に基づく、車椅子・ベビーカー向け釜山バリアフリー観光地ガイド。',
+            ZH_TW: '結合韓國觀光公社 TourAPI 無障礙認證資料與實地勘查的釜山輪椅・嬰兒車友善開放景點指南。',
+            ZH_CN: '结合韩国观光公社 TourAPI 无障碍认证数据与实地勘查的釜山轮椅・婴儿车友好开放景点指南。',
+            ES: 'Atracciones accesibles para sillas de ruedas y cochecitos en Busan verificadas con datos oficiales de TourAPI.',
+            FR: 'Sites accessibles aux fauteuils roulants et poussettes à Busan vérifiés avec les données officielles TourAPI.',
+          },
+          MY_ROUTE: {
+            KR: '가고 싶은 부산 명소·맛집·시장을 담아 지도 위에서 최적 이동 순서를 확인하고 네이버 지도·구글맵 길찾기로 연결하는 맞춤 루트 플래너.',
+            EN: 'Bookmark your favorite Busan spots, visualize your custom route order on an interactive map, and launch turn-by-turn transit directions.',
+            JA: '行きたい釜山の名所・グルメ・市場を保存し、地図上で最適ルート確認やGoogleマップ・NAVERマップ経路検索ができるプランナー。',
+            ZH_TW: '收藏想去的釜山景點、美食與市場，於互動地圖檢視最佳順遊動線並一鍵開啟 Google 地圖與 NAVER 地圖導航。',
+            ZH_CN: '收藏想去的釜山景点、美食与市场，在互动地图查看最佳顺游动线并一键打开 Google 地图与 NAVER 地图导航。',
+            ES: 'Guarda tus lugares favoritos de Busan, visualiza tu ruta personalizada en el mapa interactivo y abre indicaciones de transporte.',
+            FR: 'Enregistrez vos lieux favoris à Busan, visualisez votre parcours sur la carte interactive et lancez l’itinéraire en transport.',
+          },
+        };
         if (catTitles[selectedItineraryCategory]) {
           pageTitle = pickLang(language, catTitles[selectedItineraryCategory]);
         }
+        if (catDescs[selectedItineraryCategory]) {
+          pageDesc = pickLang(language, catDescs[selectedItineraryCategory]);
+        }
+      } else if (tipsSubPage === 'child-free') {
+        pageTitle = pickLang(language, {
+          KR: "부산 어린이 대중교통 요금 전면 무료 가이드 & 유모차 이동 팁 | 스탭리스 Stepless",
+          EN: "Busan Free Public Transit for Children (Ages 6–12) & Stroller Gate Guide | Stepless",
+          JA: "釜山の子供（満6〜12歳）公共交通運賃無料ガイド＆ベビーカー改札通過のコツ | Stepless",
+          ZH_TW: "釜山兒童（6～12歲）大眾運輸免費搭車指南＆嬰兒車寬敞閘門通行攻略 | Stepless",
+          ZH_CN: "釜山儿童（6～12岁）公共交通免费乘车指南＆婴儿车宽敞闸机通行攻略 | Stepless",
+          ES: "Transporte Público Gratuito para Niños en Busan (6 a 12 Años) y Acceso con Cochecito | Stepless",
+          FR: "Transports Publics Gratuits pour les Enfants à Busan (6 à 12 Ans) et Accès Poussette | Stepless",
+        });
+        pageDesc = pickLang(language, {
+          KR: "만 6세~12세 어린이 부산 시내버스·마을버스·도시철도 요금 무료 혜택 적용 방법, 어린이 교통카드 등록 절차 및 영유아 유모차 동반 가족 여행 팁을 안내합니다.",
+          EN: "How families can enjoy free Busan subway and bus fares for children under 6 and registered children ages 6–12, plus tips for using wide accessible stroller gates in every subway station.",
+          JA: "満6歳未満の乳幼児および子供用交通カード登録済みの満6〜12歳児童を対象とした釜山地下鉄・市内バス運賃無料特典の利用方法と、ベビーカーを畳まずに通れる幅広改札ゲート案内。",
+          ZH_TW: "介紹未滿 6 歲幼童與 6～12 歲兒童使用記名兒童交通卡免費搭乘釜山地鐵與公車的方法，以及推嬰兒車免收折直接通過地鐵站加寬無障礙閘門的實用技巧。",
+          ZH_CN: "介绍未满 6 岁幼童与 6～12 岁儿童使用实名儿童交通卡免费乘坐釜山地铁与公交的方法，以及推婴儿车免折叠直接通过地铁站加宽无障碍闸机的实用技巧。",
+          ES: "Cómo disfrutar de transporte público gratuito en Busan para niños menores de 6 años y de 6 a 12 años con tarjeta infantil, además de consejos para cruzar los torniquetes anchos con cochecito.",
+          FR: "Comment bénéficier des transports gratuits à Busan pour les enfants de moins de 6 ans et de 6 à 12 ans avec carte enfant, et utiliser les portillons larges pour poussettes.",
+        });
+      } else if (tipsSubPage === 'bus-qr') {
+        pageTitle = pickLang(language, {
+          KR: "부산 시내버스 모바일 QR 결제 가이드 (교통카드 없이 버스 타기) | 스탭리스 Stepless",
+          EN: "How to Ride Busan City Buses Without a Transit Card (Mobile QR & NFC Guide) | Stepless",
+          JA: "交通カードなしで釜山バスに乗る方法：モバイルQR決済＆スマホタッチ案内 | Stepless",
+          ZH_TW: "沒有交通卡也能搭釜山公車：手機行動交通卡＆車內 QR Code 付款指南 | Stepless",
+          ZH_CN: "没有交通卡也能坐釜山公交：手机移动交通卡＆车内 QR 二维码付款指南 | Stepless",
+          ES: "Cómo Subir a los Autobuses de Busan Sin Tarjeta Física (Pago Móvil QR y NFC) | Stepless",
+          FR: "Comment Prendre le Bus à Busan Sans Carte Physique (Paiement Mobile QR et NFC) | Stepless",
+        });
+        pageDesc = pickLang(language, {
+          KR: "실물 교통카드나 현금이 없을 때 스마트폰으로 부산 시내버스 요금을 결제하는 모바일 QR코드 탑승 방법과 외국인·여행객 이용 절차를 상세 안내합니다.",
+          EN: "Busan city buses are cashless. Learn how to board using mobile T-money/EZL NFC tap or the onboard QR code fare payment system when you do not have a physical transit card.",
+          JA: "キャッシュレス運行の釜山バスで実物の交通カードや現金がない場合でも、モバイル交通カード(NFC)や車内QRコードスキャンで運賃を支払って乗車する手順を解説します。",
+          ZH_TW: "釜山市區公車全面實施無現金搭車。若忘記攜帶實體交通卡，可透過手機 NFC 行動交通卡或掃描車門旁 QR Code 支付車資，輕鬆搭乘公車。",
+          ZH_CN: "釜山市区公交全面实施无现金乘车。若忘记携带实体交通卡，可通过手机 NFC 移动交通卡或扫描车门旁 QR 二维码支付车费，轻松搭乘公交。",
+          ES: "Los autobuses urbanos de Busan funcionan sin efectivo. Aprende a pagar con tarjeta móvil NFC o escaneando el código QR a bordo si no tienes tarjeta física T-money.",
+          FR: "Les bus de Busan fonctionnent sans espèces. Découvrez comment payer par NFC mobile ou via le QR code à bord si vous n’avez pas de carte T-money physique.",
+        });
+      } else if (tipsSubPage === 'taxi') {
+        pageTitle = pickLang(language, {
+          KR: "부산 콜택시 & 교통약자 특별교통수단(두리발·자비콜·동백택시) 이용 가이드 | 스탭리스 Stepless",
+          EN: "Busan Accessible Taxis (Duribal Wheelchair Van, Dongbaek Call Taxi & Jumbo Vans) | Stepless",
+          JA: "釜山タクシー＆福祉車両ガイド（車椅子対応ドリバル・椿コールタクシー・大型バン）| Stepless",
+          ZH_TW: "釜山計程車＆無障礙福祉車指南（輪椅專用車 Duribal・冬柏叫車・大型休旅計程車）| Stepless",
+          ZH_CN: "釜山出租车＆无障碍福祉车指南（轮椅专用车 Duribal・冬柏叫车・大型商务出租车）| Stepless",
+          ES: "Guía de Taxis Accesibles en Busan (Furgonetas con Rampa Duribal y Taxis Grandes) | Stepless",
+          FR: "Guide des Taxis Accessibles à Busan (Vans avec Rampe Duribal et Grands Taxis) | Stepless",
+        });
+        pageDesc = pickLang(language, {
+          KR: "부산 지역 대표 브랜드 콜택시(동백택시·등대콜·부산콜) 및 중증장애인·휠체어 이용자 특별교통수단 두리발, 바우처 택시(자비콜·마카모디) 신청 방법과 연락처를 총정리했습니다.",
+          EN: "Complete directory of Busan call taxis, large jumbo vans for strollers and suitcases, and Duribal wheelchair-accessible lift vans operated by Busan Facilities Corporation.",
+          JA: "坂道の多い場所や雨天・深夜の移動に便利な釜山公式ブランドタクシー（椿タクシー・灯台コール）と、車椅子スロープ付きの特別交通手段「ドリバル(Duribal)」の予約・利用案内。",
+          ZH_TW: "整理釜山斜坡地形、雨天或深夜移動必備的官方計程車（冬柏計程車、燈塔叫車）、可放嬰兒車與多件行李的大型計程車，以及輪椅升降專用車「Duribal」預約電話與指南。",
+          ZH_CN: "整理釜山坡道地形、雨天或深夜出行必备的官方出租车（冬柏出租车、灯塔叫车）、可放婴儿车与多件行李的大型出租车，以及轮椅升降专用车“Duribal”预约电话与指南。",
+          ES: "Directorio completo de taxis oficiales en Busan, taxis grandes (Jumbo/Venti) para cochecitos y maletas, y furgonetas adaptadas con rampa para sillas de ruedas (Duribal).",
+          FR: "Répertoire complet des taxis officiels à Busan, grands taxis (Jumbo/Venti) pour poussettes et valises, et véhicules adaptés avec rampe pour fauteuils roulants (Duribal).",
+        });
       } else if (tipsSubPage === 'transit' || tipsSubPage === 'transfer') {
         pageTitle = pickLang(language, {
-          KR: "부산 대중교통 이용 팁 & 시내버스·지하철 환승 가이드 | 스탭리스 Stepless",
+          KR: "부산 대중교통 이용 팁 5대 핵심 가이드 (무료 환승·캐리어 규정·물품보관함) | 스탭리스 Stepless",
           EN: "Busan Public Transit Guide: Subway-Bus Transfers & Luggage Rules | Stepless",
           JA: "釜山公共交通ガイド：地下鉄・バス無料乗換＆大型スーツケース持込規定 | Stepless",
           ZH_TW: "釜山大眾運輸攻略：地鐵公車免費轉乘＆大型行李箱搭車規定 | Stepless",
           ZH_CN: "釜山公共交通攻略：地铁公交免费换乘＆大件行李箱乘车规定 | Stepless",
           ES: "Guía de Transporte Público en Busan: Transbordos Metro-Autobús y Equipaje | Stepless",
           FR: "Guide des Transports Publics à Busan : Correspondances Métro-Bus et Bagages | Stepless",
+        });
+        pageDesc = pickLang(language, {
+          KR: "부산 도시철도·시내버스·마을버스 30분 이내 무료 환승 기준, 28인치 대형 캐리어 시내버스 반입 규정, 지하철 물품보관함(T-Luggage) 및 1일 무제한 승차권 활용법을 상세 안내합니다.",
+          EN: "Everything you need to know about Busan public transit: 30-minute free transfers between subway and city buses, 24–28 inch suitcase restrictions on buses, low-floor buses, and subway luggage lockers.",
+          JA: "釜山地下鉄と市内バス・マウルバスの30分以内無料乗換システム、大型スーツケースの市内バス持ち込み制限、ノンステップバスの確認方法、主要駅コインロッカー(T-Luggage)活用法を詳しく解説。",
+          ZH_TW: "詳解釜山地鐵與市區公車・社區巴士 30 分鐘內免費轉乘規定、24～28 吋大型行李箱搭乘公車限制、低底盤公車查詢方式與地鐵站行李寄物櫃(T-Luggage)指南。",
+          ZH_CN: "详解釜山地铁与市区公交・社区巴士 30 分钟内免费换乘规定、24～28 寸大件行李箱乘坐公交限制、低地板公交查询方式与地铁站行李寄存柜(T-Luggage)指南。",
+          ES: "Todo sobre el transporte público en Busan: transbordos gratuitos en 30 minutos entre metro y autobús, restricciones de maletas grandes en autobuses, autobuses de piso bajo y consignas.",
+          FR: "Tout savoir sur les transports à Busan : correspondances gratuites en 30 minutes entre métro et bus, restrictions pour les grandes valises dans les bus, bus à plancher bas et consignes.",
         });
       } else if (tipsSubPage === 'schedule' || currentTab === 'schedule') {
         pageTitle = pickLang(language, {
@@ -1214,25 +1510,180 @@ export default function App() {
           ES: "Calendario de Festivales y Eventos de Busan (Show de Drones Gwangalli, Fuegos Artificiales) | Stepless",
           FR: "Calendrier des Festivals et Événements de Busan (Spectacle de Drones Gwangalli, Feux d'Artifice) | Stepless",
         });
-      } else if (tipsSubPage === 'exploration' || currentTab === 'exploration') {
-        pageTitle = pickLang(language, {
-          KR: "부산 탐구생활 - 무료 짐 보관소·유모차 대여·지하철 꿀팁 | 스탭리스 Stepless",
-          EN: "Local Busan Hacks: Free Luggage Storage, Stroller Rental & Subway Tips | Stepless",
-          JA: "釜山ローカル裏ワザ集：無料荷物預かり所・ベビーカー貸出・地下鉄10分再入場 | Stepless",
-          ZH_TW: "釜山在地實用秘笈：免費行李寄放・嬰兒車租借・地鐵免費重進閘門 | Stepless",
-          ZH_CN: "釜山本地实用秘笈：免费行李寄存・婴儿车租借・地铁免费重进闸机 | Stepless",
-          ES: "Trucos Locales de Busan: Consigna Gratuita, Alquiler de Carritos y Metro | Stepless",
-          FR: "Astuces Locales à Busan : Consigne Gratuite, Location de Poussettes et Métro | Stepless",
+        pageDesc = pickLang(language, {
+          KR: "광안리 M 드론라이트쇼 상설 공연 시간, 부산항축제, 부산바다축제, 부산국제록페스티벌, 부산국제영화제(BIFF), 부산불꽃축제 등 월별 주요 행사 일정과 지하철 엘리베이터 이동 팁을 제공합니다.",
+          EN: "Monthly calendar of Busan festivals including the Saturday Gwangalli M Drone Light Show, Busan International Film Festival (BIFF), Fireworks Festival, and step-free subway exit access.",
+          JA: "毎週土曜開催の広安里Mドローンライトショー、釜山国際映画祭(BIFF)、釜山花火大会、海雲台光祭りなど月別イベント日程と地下鉄エレベーター観覧アクセス案内。",
+          ZH_TW: "整理每週六廣安里 M 無人機燈光秀、釜山國際影展(BIFF)、釜山煙火節、海雲台燈節等每月慶典日程與地鐵電梯無障礙觀賞動線。",
+          ZH_CN: "整理每周六广安里 M 无人机灯光秀、釜山国际电影节(BIFF)、釜山烟花节、海云台灯节等每月庆典日程与地铁直梯无障碍观赏动线。",
+          ES: "Calendario mensual de festivales de Busan: espectáculo semanal de drones en Gwangalli, BIFF, Festival de Fuegos Artificiales y accesos sin escalones en metro.",
+          FR: "Calendrier mensuel des festivals de Busan : spectacle hebdomadaire de drones à Gwangalli, BIFF, Festival de Feux d’Artifice et accès sans marche en métro.",
         });
+      } else if (tipsSubPage === 'exploration' || currentTab === 'exploration') {
+        const explorationSubMeta: Record<string, { title: Record<Language, string>; desc: Record<Language, string> }> = {
+          luggage: {
+            title: {
+              KR: "부산 무료 짐 보관소 총정리 (부산역·서면·해운대·광안리) - 부산 탐구생활 | 스탭리스 Stepless",
+              EN: "4 Free Luggage Storage Locations in Busan (Busan Station, Seomyeon, Haeundae, Gwangalli) | Stepless",
+              JA: "釜山の無料荷物・スーツケース預かり所4選（釜山駅・西面・海雲台・広安里）| Stepless",
+              ZH_TW: "釜山 4 大免費行李寄放處總整理（釜山站・西面・海雲台・廣安里）| Stepless",
+              ZH_CN: "釜山 4 大免费行李寄存处汇总（釜山站・西面・海云台・广安里）| Stepless",
+              ES: "4 Lugares de Consigna de Equipaje Gratuita en Busan (Estación de Busan, Seomyeon, Haeundae, Gwangalli) | Stepless",
+              FR: "4 Consignes à Bagages Gratuites à Busan (Gare de Busan, Seomyeon, Haeundae, Gwangalli) | Stepless",
+            },
+            desc: {
+              KR: "부산에서 캐리어와 여행 가방을 무료로 보관할 수 있는 4곳(부산트래블라운지, 롯데백화점 부산본점, 해운대 플랫폼, 광안리 관광안내소) 운영시간과 위치를 안내합니다.",
+              EN: "Where to store your suitcases for free in Busan before hotel check-in or after check-out: Busan Travel Lounge, Lotte Department Store Seomyeon, Haeundae Platform, and Gwangalli Tourist Information Center.",
+              JA: "ホテルのチェックイン前やチェックアウト後に重いスーツケースを無料で預けられる釜山公式4スポットの営業時間とアクセス。",
+              ZH_TW: "整理釜山 4 處免費行李寄放處（釜山旅遊休息室、樂天百貨西面本店、海雲台 Platform、廣安里觀光案內所）地址與無障礙路線。",
+              ZH_CN: "整理釜山 4 处免费行李寄存处（釜山旅游休息室、乐天百货西面总店、海云台 Platform、广安里旅游咨询处）地址与无障碍路线。",
+              ES: "Dónde guardar tus maletas gratis en Busan antes del check-in o después del check-out cerca de las principales estaciones de metro.",
+              FR: "Où déposer gratuitement vos valises à Busan avant le check-in ou après le check-out près des principales stations de métro.",
+            },
+          },
+          rental: {
+            title: {
+              KR: "보행 약자 & 가족을 위한 부산 유모차·휠체어 무료 대여소 총정리 | 스탭리스 Stepless",
+              EN: "Free Stroller & Wheelchair Rental Locations in Busan (Attractions & Museums) | Stepless",
+              JA: "釜山のベビーカー・車椅子 無料レンタル場所一覧（観光案内所・博物館・百貨店）| Stepless",
+              ZH_TW: "釜山免費租借嬰兒車＆輪椅地點總整理（主要景點・博物館・百貨公司）| Stepless",
+              ZH_CN: "釜山免费租借婴儿车＆轮椅地点汇总（主要景点・博物馆・百货公司）| Stepless",
+              ES: "Lugares de Alquiler Gratuito de Cochecitos y Sillas de Ruedas en Busan | Stepless",
+              FR: "Lieux de Prêt Gratuit de Poussettes et Fauteuils Roulants à Busan | Stepless",
+            },
+            desc: {
+              KR: "광안리 관광안내소, 태종대유원지, 국립해양박물관, 벡스코, 신세계·롯데백화점 등 부산 주요 명소의 유모차·수동휠체어 무료 대여 장소와 이용 방법을 안내합니다.",
+              EN: "Directory of free baby stroller and manual wheelchair rental desks across Busan: Gwangalli Tourist Info, National Maritime Museum, Busan National Science Museum, BEXCO, and major department stores.",
+              JA: "広安里観光案内所、国立海洋博物館、国立釜山科学館、BEXCO、新世界・ロッテ百貨店などベビーカーや手動車椅子を無料レンタルできる施設一覧。",
+              ZH_TW: "整理憑護照或證件即可免費借用嬰兒車與手動輪椅的釜山景點與設施：廣安里觀光案內所、國立海洋博物館、BEXCO、新世界與樂天百貨。",
+              ZH_CN: "整理凭护照或证件即可免费借用婴儿车与手动轮椅的釜山景点与设施：广安里旅游咨询处、国立海洋博物馆、BEXCO、新世界与乐天百货。",
+              ES: "Directorio de préstamo gratuito de cochecitos de bebé y sillas de ruedas manuales en Busan presentando tu pasaporte.",
+              FR: "Répertoire des prêts gratuits de poussettes et fauteuils roulants manuels à Busan sur présentation d’une pièce d’identité.",
+            },
+          },
+          'metro-reentry': {
+            title: {
+              KR: "부산 지하철 반대편 승강장 실수 시 10분 내 무료 재진입 팁 | 스탭리스 Stepless",
+              EN: "Busan Subway 10-Minute Free Re-Entry Rule (Wrong Platform Direction Fix) | Stepless",
+              JA: "釜山地下鉄の反対ホーム誤入場「10分以内・無料再入場」制度ガイド | Stepless",
+              ZH_TW: "釜山地鐵進錯月台方向免驚！10 分鐘內免費重新進站轉乘規定 | Stepless",
+              ZH_CN: "釜山地铁进错站台方向别慌！10 分钟内免费重新进站换乘规定 | Stepless",
+              ES: "Regla de Reingreso Gratuito en 10 Minutos del Metro de Busan (Cambio de Andén) | Stepless",
+              FR: "Règle de Réentrée Gratuite en 10 Minutes dans le Métro de Busan (Changement de Quai) | Stepless",
+            },
+            desc: {
+              KR: "부산 도시철도 상대식 승강장에서 행선지 방향을 착각해 개찰구를 잘못 통과했을 때 추가 요금 없이 10분 이내 무료로 반대편 개찰구로 재진입하는 제도 안내.",
+              EN: "Entered the wrong side platform on the Busan Subway? Learn how to tap out and tap back into the opposite direction gate within 10 minutes at the same station for 0 KRW extra fare.",
+              JA: "釜山地下鉄1〜4号線で同じ駅の改札を10分以内にタッチして出入りすれば追加運賃0円で反対側ホームへ入り直せる公式ルールを解説。",
+              ZH_TW: "釜山地鐵 1～4 號線提供「同站 10 分鐘內感應出站再進站免扣基本車資」制度，推嬰兒車與輪椅也能安心換邊。",
+              ZH_CN: "釜山地铁 1～4 号线提供“同站 10 分钟内刷卡出站再进站免扣基本车费”制度，推婴儿车与轮椅也能安心换边。",
+              ES: "Aprende cómo salir y volver a entrar por el torniquete opuesto en menos de 10 minutos en la misma estación del metro de Busan sin tarifa adicional.",
+              FR: "Découvrez comment sortir et rentrer sur le quai opposé dans les 10 minutes à la même station du métro de Busan sans payer de supplément.",
+            },
+          },
+          'korean-cheat-codes': {
+            title: {
+              KR: "5초 만에 배우는 초간단 실전 한국어 & 부산 여행 필수 회화 치트키 | 스탭리스 Stepless",
+              EN: "5-Second Survival Korean & Busan Phrases for Accessible Travel | Stepless",
+              JA: "5秒で使える！釜山旅行＆バリアフリー移動の必須韓国語フレーズ集 | Stepless",
+              ZH_TW: "5 秒即學即用！釜山自由行點餐、問電梯與無障礙求助必備韓語會話卡 | Stepless",
+              ZH_CN: "5 秒即学即用！釜山自由行点餐、问电梯与无障碍求助必备韩语会话卡 | Stepless",
+              ES: "Frases Esenciales en Coreano en 5 Segundos para Viajar por Busan Sin Barreras | Stepless",
+              FR: "Phrases Coréennes Essentielles en 5 Secondes pour Voyager à Busan Sans Marche | Stepless",
+            },
+            desc: {
+              KR: "외국인 여행객이 부산 식당, 전통시장, 지하철역, 택시에서 바로 써먹는 초간단 한국어 발음 가이드와 배리어프리 도움 요청 표현을 정리했습니다.",
+              EN: "Practical romanized Korean phrases for international travelers in Busan: asking where the elevator is, checking stroller/wheelchair access at restaurants, ordering non-spicy food, and paying by card.",
+              JA: "釜山の食堂や市場、地下鉄駅でそのまま使える簡単韓国語フレーズ集。「エレベーターはどこですか？」など発音付きで紹介。",
+              ZH_TW: "專為外國旅客整理的釜山實戰韓語發音指南：「請問電梯在哪裡？」、「嬰兒車／輪椅可以進去嗎？」等必備表達。",
+              ZH_CN: "专为外国游客整理的釜山实战韩语发音指南：“请问电梯在哪里？”、“婴儿车／轮椅可以进去吗？”等必备表达。",
+              ES: "Frases prácticas en coreano romanizado para viajeros en Busan: preguntar dónde está el ascensor y pedir comida sin picante.",
+              FR: "Phrases pratiques en coréen romanisé pour voyager à Busan : demander où se trouve l’ascenseur et commander au restaurant.",
+            },
+          },
+          'bujeon-masan': {
+            title: {
+              KR: "2027년 부전~마산 복선전철 부분 개통 전망 & 서부산 무장애 철도망 가이드 | 스탭리스 Stepless",
+              EN: "Bujeon–Masan Express Rail Outlook & West Busan Step-Free Transfer Guide | Stepless",
+              JA: "釜田〜馬山複線電鉄の開通展望＆西釜山（沙上駅・釜田駅）バリアフリー乗換ガイド | Stepless",
+              ZH_TW: "釜田～馬山複線電鐵開通展望＆西釜山（釜田站・沙上站）無障礙轉乘指南 | Stepless",
+              ZH_CN: "釜田～马山复线电铁开通展望＆西釜山（釜田站・沙上站）无障碍换乘指南 | Stepless",
+              ES: "Perspectiva del Tren Bujeon–Masan y Guía de Transbordo Accesible en el Oeste de Busan | Stepless",
+              FR: "Ligne Ferroviaire Bujeon–Masan et Guide de Correspondance Sans Marche à l’Ouest de Busan | Stepless",
+            },
+            desc: {
+              KR: "부전역과 사상역(김해국제공항 경전철 환승), 서부산을 잇는 부전~마산 복선전철 개통 소식과 광역전철 무장애 엘리베이터 환승 동선 기대 효과를 분석합니다.",
+              EN: "How the upcoming Bujeon–Masan double-track railway connects Gimhae Airport gateway Sasang Station with Bujeon Station and the Donghae Line for faster step-free travel across Busan.",
+              JA: "東海線の起点・釜田駅と金海国際空港の玄関口・沙上駅を直結する「釜田〜馬山複線電鉄」の整備状況とバリアフリー移動ガイド。",
+              ZH_TW: "解析串聯東海線起點「釜田站」與金海國際機場門戶「沙上站」的釜田～馬山複線電鐵與無障礙轉乘動線。",
+              ZH_CN: "解析串联东海线起点“釜田站”与金海国际机场门户“沙上站”的釜田～马山复线电铁与无障碍换乘动线。",
+              ES: "Cómo la línea ferroviaria Bujeon–Masan conectará la estación de Sasang (Aeropuerto de Gimhae) con Bujeon y la Línea Donghae.",
+              FR: "Comment la ligne ferroviaire Bujeon–Masan reliera Sasang (aéroport de Gimhae) à Bujeon et à la ligne Donghae.",
+            },
+          },
+          'opera-house': {
+            title: {
+              KR: "부산항 북항 랜드마크 부산오페라하우스 & 친수공원 무장애 산책로 가이드 | 스탭리스 Stepless",
+              EN: "Busan North Port Waterfront Park & Opera House Step-Free Pedestrian Deck Guide | Stepless",
+              JA: "釜山港北港親水公園＆釜山オペラハウス バリアフリー空中歩行デッキ散歩ガイド | Stepless",
+              ZH_TW: "釜山港北港親水公園＆釜山歌劇院：KTX 釜山站直結無障礙空中步道散步指南 | Stepless",
+              ZH_CN: "釜山港北港亲水公园＆釜山歌剧院：KTX 釜山站直连无障碍空中步道散步指南 | Stepless",
+              ES: "Parque Costero del Puerto Norte de Busan y Ópera de Busan: Paseo Sin Escalones | Stepless",
+              FR: "Parc Maritime du Port Nord de Busan et Opéra de Busan : Promenade Sans Marche | Stepless",
+            },
+            desc: {
+              KR: "KTX 부산역 공중보행데크와 직접 연결되는 부산항 북항 재개발지구 친수공원과 향후 개관할 해양 문화 랜드마크 부산오페라하우스의 무장애 보행 동선을 소개합니다.",
+              EN: "Walk directly from KTX Busan Station 2F concourse to the North Port Waterfront Park and Busan Opera House site with zero stairs using the elevated pedestrian bridge, moving walkways, and elevators.",
+              JA: "KTX釜山駅2階コンコースからエレベーター・動く歩道完備の空中歩行デッキを渡り、階段ゼロで北港親水公園へアクセスする散策コース。",
+              ZH_TW: "從 KTX 釜山站 2 樓大廳透過設有大型電梯與電動步道的空中行人天橋，全程零階梯直達釜山港北港親水公園海濱步道。",
+              ZH_CN: "从 KTX 釜山站 2 楼大厅通过设有大型电梯与自动人行道的空中步行廊桥，全程零台阶直达釜山港北港亲水公园海滨步道。",
+              ES: "Camina directamente desde el 2.º piso de la estación KTX de Busan hasta el Parque Costero del Puerto Norte sin un solo escalón.",
+              FR: "Marchez directement depuis le 2e étage de la gare KTX de Busan jusqu’au Parc Maritime du Port Nord sans aucune marche.",
+            },
+          },
+        };
+
+        if (explorationItemId && explorationSubMeta[explorationItemId]) {
+          pageTitle = pickLang(language, explorationSubMeta[explorationItemId].title);
+          pageDesc = pickLang(language, explorationSubMeta[explorationItemId].desc);
+        } else {
+          pageTitle = pickLang(language, {
+            KR: "부산 탐구생활 로컬 매거진 (무료 짐 보관소·유모차 대여·지하철 꿀팁) | 스탭리스 Stepless",
+            EN: "Busan Exploration Local Magazine: Free Luggage Lounges, Stroller Rentals & Subway Hacks | Stepless",
+            JA: "釜山探究生活ローカルマガジン：無料荷物預かり所・ベビーカー貸出・地下鉄裏ワザ | Stepless",
+            ZH_TW: "釜山探究生活在地誌：4大免費寄放行李處、免費租借嬰兒車輪椅＆地鐵隱藏秘訣 | Stepless",
+            ZH_CN: "釜山探究生活在地图志：4大免费行李寄存处、免费租借婴儿车轮椅＆地铁隐藏技巧 | Stepless",
+            ES: "Revista Local de Busan: Consignas Gratuitas, Alquiler de Cochecitos y Trucos de Metro | Stepless",
+            FR: "Magazine Local de Busan : Consignes Gratuites, Location de Poussettes et Astuces Métro | Stepless",
+          });
+          pageDesc = pickLang(language, {
+            KR: "부산 현지인만 아는 무료 캐리어 보관소 4곳, 유모차·휠체어 무료 대여소, 지하철 반대편 승강장 10분 무료 재진입 팁, 부전~마산 복선전철 및 부산오페라하우스 소식을 전합니다.",
+            EN: "In-depth local editor features on Busan: 4 free luggage storage locations, free stroller and wheelchair rental spots, the 10-minute free subway gate re-entry rule, survival Korean phrases, and North Port Opera House boardwalk.",
+            JA: "釜山の無料スーツケース預かり所4選、ベビーカー・車椅子の無料レンタル場所、地下鉄の反対ホーム誤入場10分以内無料再入場ルール、北港親水公園など深掘りコラム集。",
+            ZH_TW: "深入整理釜山 4 處免費行李寄放服務、主要景點免費嬰兒車與輪椅租借處、地鐵進錯月台 10 分鐘內免費重進閘門規定、實用韓語會話與北港親水公園無障礙步道專題。",
+            ZH_CN: "深入整理釜山 4 处免费行李寄存服务、主要景点免费婴儿车与轮椅租借处、地铁进错站台 10 分钟内免费重进闸机规定、实用韩语会话与北港亲水公园无障碍步道专题。",
+            ES: "Artículos locales en profundidad sobre Busan: 4 consignas gratuitas de equipaje, préstamo gratuito de sillas de ruedas y cochecitos, reingreso gratuito al metro en 10 minutos y frases útiles en coreano.",
+            FR: "Articles locaux approfondis sur Busan : 4 consignes à bagages gratuites, prêt gratuit de fauteuils roulants et poussettes, réentrée gratuite au métro en 10 minutes et phrases coréennes utiles.",
+          });
+        }
       } else {
         pageTitle = pickLang(language, {
-          KR: "부산 테마별 & 일정별 추천 여행 코스 | Busan Trip Plan & Itineraries | 스탭리스 Stepless",
-          EN: "Busan Trip Plan: 1 to 5-Day Itineraries & Theme Courses | Stepless",
-          JA: "釜山旅行おすすめモデルコース一覧（日帰り・1泊2日・2泊3日・グルメ・市場・名所） | Stepless",
-          ZH_TW: "釜山自由行推薦行程總覽（一日遊・三天兩夜・美食・傳統市場・熱門景點） | Stepless",
-          ZH_CN: "釜山自由行推荐路线总览（一日游・三天两夜・美食・传统市场・热门景点） | Stepless",
-          ES: "Itinerarios Recomendados en Busan: Rutas de 1 a 5 Días, Gastronomía y Mercados | Stepless",
-          FR: "Itinéraires Recommandés à Busan : Circuits de 1 à 5 Jours, Gastronomie et Marchés | Stepless",
+          KR: "부산 테마별 & 일정별 추천 여행 코스 총정리 | Busan Trip Plan & Itineraries | 스탭리스 Stepless",
+          EN: "Busan Travel Itineraries Hub: 8 Themes & 1 to 5-Day Trip Plans | Stepless",
+          JA: "釜山おすすめモデルコース総まとめ（グルメ・観光・市場・日帰り〜4泊5日）| Stepless",
+          ZH_TW: "釜山自由行推薦行程總整理（美食・景點・傳統市場・一日遊至五天四夜）| Stepless",
+          ZH_CN: "釜山自由行推荐路线汇总（美食・景点・传统市场・一日游至五天四晚）| Stepless",
+          ES: "Itinerarios Recomendados por Busan: Gastronomía, Atracciones y Planes de 1 a 5 Días | Stepless",
+          FR: "Itinéraires Recommandés à Busan : Gastronomie, Sites et Circuits de 1 à 5 Jours | Stepless",
+        });
+        pageDesc = pickLang(language, {
+          KR: "식도락(맛집), 체험·박물관, 전통시장, 핵심 명소 및 당일치기·1박2일·2박3일·3박4일·4박5일 부산 추천 여행 코스와 무장애 지하철 연계 가이드를 확인하세요.",
+          EN: "Explore all curated Busan travel courses: local food & ocean-view cafes, museums & cultural spaces, traditional markets, top attractions, and 1-day to 5-day step-free Busan itineraries.",
+          JA: "釜山のグルメ・海辺カフェ、博物館・文化体験、伝統市場、定番観光スポット、日帰り〜4泊5日のバリアフリーモデルコースを一覧でチェック。",
+          ZH_TW: "一覽釜山在地美食海景咖啡、博物館文化體驗、傳統市場、必訪地標與一日遊至五天四夜無障礙推薦行程。",
+          ZH_CN: "一览釜山本地美食海景咖啡、博物馆文化体验、传统市场、必游地标与一日游至五天四晚无障碍推荐路线。",
+          ES: "Explora todas las rutas recomendadas por Busan: gastronomía, museos, mercados tradicionales, atracciones principales e itinerarios de 1 a 5 días sin escalones.",
+          FR: "Explorez tous les parcours recommandés à Busan : gastronomie, musées, marchés traditionnels, sites majeurs et itinéraires de 1 à 5 jours sans marche.",
         });
       }
     } else if (currentTab === 'tourapi') {
@@ -1244,6 +1695,15 @@ export default function App() {
         ZH_CN: "釜山无障碍旅游景点＆婴儿车・轮椅推荐路线指南 | Stepless",
         ES: "Turismo Accesible en Busan: Atracciones para Silla de Ruedas y Carritos | Stepless",
         FR: "Tourisme Accessible à Busan : Sites pour Fauteuil Roulant et Poussette | Stepless",
+      });
+      pageDesc = pickLang(language, {
+        KR: "한국관광공사 TourAPI 무장애 열린관광지 데이터와 현장 검증을 결합한 휠체어·유모차·시니어 맞춤 부산 배리어프리 명소 및 추천 코스 가이드.",
+        EN: "Explore verified wheelchair-accessible and stroller-friendly attractions in Busan with ramp, elevator, accessible restroom, and mobility rental details from Korea Tourism Organization TourAPI.",
+        JA: "韓国観光公社TourAPI公式バリアフリーデータと現地確認を組み合わせた、車椅子・ベビーカー・シニア向け釜山バリアフリー観光スポット案内。",
+        ZH_TW: "結合韓國觀光公社 TourAPI 官方無障礙設施資料與實地驗證的釜山輪椅・嬰兒車・長輩友善景點與路線指南。",
+        ZH_CN: "结合韩国观光公社 TourAPI 官方无障碍设施数据与实地验证的釜山轮椅・婴儿车・长辈友好景点与路线指南。",
+        ES: "Guía de atracciones accesibles para sillas de ruedas y cochecitos en Busan con datos oficiales de rampas, ascensores y baños adaptados de TourAPI.",
+        FR: "Guide des sites accessibles aux fauteuils roulants et poussettes à Busan avec données officielles TourAPI sur les rampes, ascenseurs et sanitaires PMR.",
       });
     }
 
@@ -1931,8 +2391,8 @@ export default function App() {
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-0 sm:pt-6 sm:pb-0 animate-fade-in">
           
           {/* Tab 1: HOME LANDING VIEW */}
-          {(visitedTabs['home'] || currentTab === 'home') && (
-            <div className={currentTab === 'home' ? 'space-y-4' : 'hidden'}>
+          {currentTab === 'home' && (
+            <div className="space-y-4">
               {/* Feature Hero banner removed as requested */}
               {isHomeLanding && (
                 <>
@@ -2583,9 +3043,6 @@ export default function App() {
                   initialPage={siteSubPage}
                   onSubTabChange={(sub) => setSiteSubPage(sub)}
                 />
-                {siteSubPage === 'about' && (
-                  <AdSenseUnit currentParams={adParams} />
-                )}
               </Suspense>
             </div>
           )}
@@ -2594,9 +3051,17 @@ export default function App() {
         </main>
       </div>
 
-      {/* 📖 Subpage Localized FAQ Section (Ensures 100% parity with JSON-LD FAQPage & SpeakableSpecification #aeo-qa-section) */}
-      {!(currentTab === 'home' && isHomeLanding) && currentTab !== 'about' && selectedItineraryCategory !== 'MY_ROUTE' && (
-        <LocalizedRouteFaqSection language={language} />
+      {/* 📖 Topic-Specific Subpage Q&A (Renders ONLY station-specific Q&A on /station/:id and course-specific Q&A on /tips/courses/:slug; null everywhere else) */}
+      {!(currentTab === 'home' && isHomeLanding) && (
+        <LocalizedRouteFaqSection
+          language={language}
+          currentTab={currentTab}
+          isHomeLanding={isHomeLanding}
+          searchViewMode={searchViewMode}
+          selectedStationId={selectedStationId}
+          tipsSubPage={tipsSubPage}
+          selectedItineraryCategory={selectedItineraryCategory}
+        />
       )}
 
       {/* 🔍 In-Flow Bottom Quick Station Search (Never overlays headings, cards, or legal footer links) */}
@@ -3014,30 +3479,30 @@ export default function App() {
               </div>
 
               <div>
-                <h4 className="font-bold text-slate-850 text-sm mb-1 text-emerald-800">{language === 'KR' ? '2. 구글 제3자 타겟 광고 쿠키(Cookie) 명세 고지' : '2. Google Third-Party Cookie Policy'}</h4>
+                <h4 className="font-bold text-slate-850 text-sm mb-1 text-emerald-800">{language === 'KR' ? '2. Google 및 제3자 광고 쿠키(Cookie) 사용 고지' : '2. Google & Third-Party Advertising Cookies'}</h4>
                 <p className="font-medium">
                   {language === 'KR'
-                    ? '1) 당사는 지속 가능한 이동 편의시설 정보 갱신 및 서비스 운영을 위하여 구글 애드센스(Google AdSense) 광고 시스템 기법을 웹사이트 내에 수용합니다.'
-                    : '1) We allow Google AdSense on our web site to finance persistent field-testing and continuous updates to our map catalog.'}
+                    ? '1) 본 사이트는 무료 무장애 이동 가이드 운영 유지를 위하여 Google 애드센스(Google AdSense) 광고 서비스를 이용합니다.'
+                    : '1) We use Google AdSense to sustain free barrier-free field inspections and continuous guide updates.'}
                 </p>
                 <p className="font-medium mt-1">
                   {language === 'KR'
-                    ? '2) 구글을 포함한 제3자 서비스 공급업체는 이용자가 본 서비스나 타사 인터넷 사이트에 과거에 가동 및 방문한 기록을 바탕으로 광고를 제공하기 위해 쿠키(Cookie) 기술을 적용합니다.'
-                    : '2) Third-party vendors, including Google, utilize system cookies to construct contextual or personalized ads based on raw historic browser visit parameters.'}
+                    ? '2) Google 및 기타 제3자 광고업체는 이용자의 본 사이트 또는 다른 웹사이트 방문 기록을 바탕으로 광고를 제공하기 위해 쿠키(Cookie)를 사용할 수 있습니다.'
+                    : '2) Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.'}
                 </p>
                 <p className="font-medium mt-1">
                   {language === 'KR'
-                    ? '3) 구글의 광고 쿠키 사용으로 인해 구글 및 제휴 네트워크는 이용자의 서비스 이용 양태에 맞는 전문적인 맞춤형 광고를 제공할 수 있게 됩니다.'
-                    : '3) Googles usage of interest-advertising cookies allows safe presentation of appropriate target banners matching the users current preferences.'}
+                    ? '3) Google의 광고 쿠키 사용으로 Google 및 파트너는 이용자의 본 사이트 및 인터넷상의 다른 사이트 방문 기록을 기반으로 맞춤형 광고를 게재할 수 있습니다.'
+                    : '3) Google’s use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet.'}
                 </p>
               </div>
 
               <div>
-                <h4 className="font-bold text-slate-850 text-sm mb-1">{language === 'KR' ? '3. 맞춤형 타겟 광고의 제한 및 거부 수칙 (Opt-out)' : '3. Targeted Ads Opt-out Instructions'}</h4>
+                <h4 className="font-bold text-slate-850 text-sm mb-1">{language === 'KR' ? '3. 맞춤형 광고 쿠키 해제 및 관리 안내 (Opt-out)' : '3. Personalized Advertising Opt-out Instructions'}</h4>
                 <p>
                   {language === 'KR'
-                    ? '이용자는 자율적으로 타겟 광고 제공을 사전에 영구 거부하거나 해제할 수 있습니다. 브라우저 설정에서 쿠키를 전면 지우거나 거부할 수 있으며, 구글 공식 광고사 설정을 통해 제어 가능합니다.'
-                    : 'Users can freely block tailored tracking by altering browser settings or custom vendors rules.'}
+                    ? 'Google 광고 쿠키를 통한 맞춤형 광고는 Google 광고 설정에서 해제할 수 있으며, 일부 제3자 광고업체의 쿠키는 www.aboutads.info 에서 관리·차단할 수 있습니다.'
+                    : 'Users may opt out of personalized advertising by visiting Google Ads Settings, or opt out of third-party vendors’ use of cookies for personalized advertising by visiting www.aboutads.info.'}
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 mt-2 font-semibold text-slate-800 text-xs sm:text-sm">
                   <li>

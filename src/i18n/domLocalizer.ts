@@ -525,6 +525,19 @@ function loadCache(lang: TargetLang): Record<string, string> {
   return memCache[lang];
 }
 
+export function translatePhraseSync(enText: string | undefined | null, language: Language): string {
+  if (!enText) return '';
+  if (language === 'KR' || language === 'EN') return enText;
+  const trimmed = enText.trim();
+  const normKey = trimmed.replace(/\s+/g, ' ');
+  const exactMatch = EXACT_PHRASE_DICTIONARY[trimmed] || EXACT_PHRASE_DICTIONARY[normKey];
+  if (exactMatch) {
+    return exactMatch[language];
+  }
+  const cache = loadCache(language);
+  return cache[trimmed] || cache[normKey] || enText;
+}
+
 /**
  * Two-WeakMap state machine:
  * - `reactBaseTextMap`: What React most recently wrote into `textNode.nodeValue`
