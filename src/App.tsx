@@ -53,6 +53,17 @@ import BusanAffiliateQuickBar from './components/BusanAffiliateQuickBar';
 import { HomeOverviewSection } from './components/HomeOverviewSection';
 import { LocalizedRouteFaqSection } from './components/LocalizedRouteFaqSection';
 import { STATIONS, INITIAL_REPORTS } from './data';
+import {
+  getStationSeoMeta,
+  getSearchDirectorySeoMeta,
+  getLuggageGuideSeoMeta,
+} from './data/stationSeoMeta';
+import {
+  trackPageView,
+  trackExitDetailOpen,
+  trackLanguageSwitch,
+  initOutboundMapClickTracking,
+} from './utils/analytics';
 import { Station, ExitInfo, FacilityReport, StatusType, getExitDisplayName, translateExitNumber, getTranslatedStationName } from './types';
 import { translateRecommendation, navigateToSpa } from './utils';
 
@@ -620,6 +631,25 @@ export default function App() {
 
   // Active expanded exit details
   const [expandedExitNum, setExpandedExitNum] = useState<string | null>(null);
+  const languageRef = useRef<Language>(language);
+
+  useEffect(() => {
+    languageRef.current = language;
+  }, [language]);
+
+  useEffect(() => {
+    return initOutboundMapClickTracking(() => languageRef.current);
+  }, []);
+
+  useEffect(() => {
+    if (expandedExitNum && selectedStationId) {
+      trackExitDetailOpen({
+        stationId: selectedStationId,
+        exitNumber: expandedExitNum,
+        language: languageRef.current,
+      });
+    }
+  }, [expandedExitNum, selectedStationId]);
 
 
   // Traveler Recommendations states
@@ -1063,46 +1093,15 @@ export default function App() {
     });
 
     if (currentTab === 'search' && searchViewMode === 'INDEX') {
-      pageTitle = pickLang(language, {
-        KR: "부산 주요 22개 지하철역 엘리베이터·출구 검색 | Busan Subway Elevator Directory | 스탭리스 Stepless",
-        EN: "Busan Subway Elevator Directory (22 Major Stations) & Step-Free Exit Map | Stepless",
-        JA: "釜山地下鉄 主要22駅エレベーター出口＆バリアフリー乗換ディレクトリ | Stepless",
-        ZH_TW: "釜山地鐵 22 個主要車站電梯出口＆無障礙轉乘總覽 | Stepless",
-        ZH_CN: "釜山地铁 22 个主要车站无障碍直梯出口＆换乘名录 | Stepless",
-        ES: "Directorio de Ascensores del Metro de Busan (22 Estaciones Principales) | Stepless",
-        FR: "Répertoire des Ascenseurs du Métro de Busan (22 Stations Principales) | Stepless",
-      });
-      pageDesc = pickLang(language, {
-        KR: "서면역, 부산역, 해운대역, 광안역, 센텀시티역, 남포역, 자갈치역 등 부산 22개 핵심 지하철역의 엘리베이터·에스컬레이터 출구 번호와 무장애 환승 경로를 한눈에 비교하고 검색하세요.",
-        EN: "Compare elevator and escalator exit numbers, accessible restrooms, and step-free transfer pathways across all 22 major Busan subway stations including Seomyeon, Busan Station, Haeundae, Gwangan, and Nampo.",
-        JA: "西面駅・釜山駅・海雲台駅・広安駅・南浦駅・チャガルチ駅など釜山地下鉄主要22駅の地上直結エレベーター出口番号、エスカレーター、多目的トイレ、乗換ルートを一覧比較。",
-        ZH_TW: "一次比較西面站、釜山站、海雲台站、廣安站、南浦站、札嘎其站等釜山 22 個主要地鐵站的地面電梯出口編號、電扶梯、無障礙廁所與轉乘動線。",
-        ZH_CN: "一览比较西面站、釜山站、海云台站、广安站、南浦站、札嘎其站等釜山 22 个主要地铁站的地面直梯出口编号、扶梯、无障碍卫生间与换乘路线。",
-        ES: "Compara los números de salida con ascensor, escaleras mecánicas, baños accesibles y rutas de transbordo sin escalones en las 22 principales estaciones del metro de Busan.",
-        FR: "Comparez les numéros de sortie avec ascenseur, escalators, toilettes accessibles et correspondances sans marche dans les 22 principales stations du métro de Busan.",
-      });
+      const searchMeta = getSearchDirectorySeoMeta(language);
+      pageTitle = searchMeta.title;
+      pageDesc = searchMeta.description;
     } else if (((currentTab === 'home' && !isHomeLanding) || (currentTab === 'search' && searchViewMode === 'DETAIL')) && selectedStationId) {
       const activeST = STATIONS.find(s => s.id === selectedStationId);
       if (activeST) {
-        const stLocalTitle = getLocalizedStationTitle(activeST, language, true);
-        pageTitle = pickLang(language, {
-          KR: `${activeST.name} (${activeST.englishName}) 엘리베이터 위치 & 유모차 무장애 동선 | 스탭리스 Stepless`,
-          EN: `${stLocalTitle} Elevator Exits & Step-Free Busan Subway Guide | Stepless`,
-          JA: `${stLocalTitle} エレベーター位置・出口案内＆バリアフリー乗換マップ | Stepless`,
-          ZH_TW: `${stLocalTitle} 電梯位置・出口指南＆無障礙轉乘地圖 | Stepless`,
-          ZH_CN: `${stLocalTitle} 电梯位置・出口指南＆无障碍换乘地图 | Stepless`,
-          ES: `${stLocalTitle} — Ubicación de Ascensores, Salidas y Mapa Sin Escalones | Stepless`,
-          FR: `${stLocalTitle} — Ascenseurs, Sorties et Plan d'Accès Sans Marche | Stepless`,
-        });
-        pageDesc = pickLang(language, {
-          KR: `${activeST.name} (${activeST.englishName}) 지하철역의 지상 직결 엘리베이터 출구 번호와 유모차, 캐리어, 휠체어 이용자를 위한 계단 없는 추천 동선 정보를 안내합니다.`,
-          EN: `Find exact street-level elevator exit numbers, escalator access, and step-free stroller & luggage routes at ${stLocalTitle} on the Busan Subway.`,
-          JA: `釜山地下鉄 ${stLocalTitle} の地上直結エレベーター出口番号、エスカレーター、多目的トイレ、ベビーカー・スーツケース向け階段なし移動ルート案内。`,
-          ZH_TW: `釜山地鐵 ${stLocalTitle} 地面直達電梯出口編號、電扶梯、無障礙廁所與嬰兒車・大型行李無階梯轉乘路線指南。`,
-          ZH_CN: `釜山地铁 ${stLocalTitle} 地面直达电梯出口编号、扶梯、无障碍卫生间与婴儿车・大件行李无台阶换乘路线指南。`,
-          ES: `Guía de salidas con ascensor a nivel de calle, escaleras mecánicas, baños accesibles y rutas sin escalones en ${stLocalTitle} del metro de Busan.`,
-          FR: `Guide des sorties avec ascenseur au niveau de la rue, escaliers mécaniques, toilettes accessibles et itinéraires sans marches à ${stLocalTitle}.`,
-        });
+        const stMeta = getStationSeoMeta(activeST, language);
+        pageTitle = stMeta.title;
+        pageDesc = stMeta.description;
       }
     } else if (currentTab === 'about') {
       if (siteSubPage === 'privacy') {
@@ -1525,25 +1524,26 @@ export default function App() {
           FR: "Calendrier mensuel des festivals de Busan : spectacle hebdomadaire de drones à Gwangalli, BIFF, Festival de Feux d’Artifice et accès sans marche en métro.",
         });
       } else if (tipsSubPage === 'exploration' || currentTab === 'exploration') {
+        const luggageMeta = getLuggageGuideSeoMeta(language);
         const explorationSubMeta: Record<string, { title: Record<Language, string>; desc: Record<Language, string> }> = {
           luggage: {
             title: {
-              KR: "부산 무료 짐 보관소 총정리 (부산역·서면·해운대·광안리) - 부산 탐구생활 | 스탭리스 Stepless",
-              EN: "4 Free Luggage Storage Locations in Busan (Busan Station, Seomyeon, Haeundae, Gwangalli) | Stepless",
-              JA: "釜山の無料荷物・スーツケース預かり所4選（釜山駅・西面・海雲台・広安里）| Stepless",
-              ZH_TW: "釜山 4 大免費行李寄放處總整理（釜山站・西面・海雲台・廣安里）| Stepless",
-              ZH_CN: "釜山 4 大免费行李寄存处汇总（釜山站・西面・海云台・广安里）| Stepless",
-              ES: "4 Lugares de Consigna de Equipaje Gratuita en Busan (Estación de Busan, Seomyeon, Haeundae, Gwangalli) | Stepless",
-              FR: "4 Consignes à Bagages Gratuites à Busan (Gare de Busan, Seomyeon, Haeundae, Gwangalli) | Stepless",
+              KR: luggageMeta.title,
+              EN: luggageMeta.title,
+              JA: luggageMeta.title,
+              ZH_TW: luggageMeta.title,
+              ZH_CN: luggageMeta.title,
+              ES: luggageMeta.title,
+              FR: luggageMeta.title,
             },
             desc: {
-              KR: "부산에서 캐리어와 여행 가방을 무료로 보관할 수 있는 4곳(부산트래블라운지, 롯데백화점 부산본점, 해운대 플랫폼, 광안리 관광안내소) 운영시간과 위치를 안내합니다.",
-              EN: "Where to store your suitcases for free in Busan before hotel check-in or after check-out: Busan Travel Lounge, Lotte Department Store Seomyeon, Haeundae Platform, and Gwangalli Tourist Information Center.",
-              JA: "ホテルのチェックイン前やチェックアウト後に重いスーツケースを無料で預けられる釜山公式4スポットの営業時間とアクセス。",
-              ZH_TW: "整理釜山 4 處免費行李寄放處（釜山旅遊休息室、樂天百貨西面本店、海雲台 Platform、廣安里觀光案內所）地址與無障礙路線。",
-              ZH_CN: "整理釜山 4 处免费行李寄存处（釜山旅游休息室、乐天百货西面总店、海云台 Platform、广安里旅游咨询处）地址与无障碍路线。",
-              ES: "Dónde guardar tus maletas gratis en Busan antes del check-in o después del check-out cerca de las principales estaciones de metro.",
-              FR: "Où déposer gratuitement vos valises à Busan avant le check-in ou après le check-out près des principales stations de métro.",
+              KR: luggageMeta.description,
+              EN: luggageMeta.description,
+              JA: luggageMeta.description,
+              ZH_TW: luggageMeta.description,
+              ZH_CN: luggageMeta.description,
+              ES: luggageMeta.description,
+              FR: luggageMeta.description,
             },
           },
           rental: {
@@ -1731,6 +1731,13 @@ export default function App() {
 
       const localizedCanonicalPath = buildLocalizedPath(cleanRoutePath.split('?')[0], language);
       const fullLocalizedUrl = `https://stepless.kr${localizedCanonicalPath}`;
+
+      trackPageView({
+        pagePath: localizedCanonicalPath,
+        pageTitle,
+        language,
+        routeGroup: currentTab,
+      });
 
       const canonicalEl = document.querySelector('link[rel="canonical"]');
       if (canonicalEl) canonicalEl.setAttribute('href', fullLocalizedUrl);
@@ -2116,7 +2123,13 @@ export default function App() {
     setLanguage(prev => {
       const idx = LANGUAGE_OPTIONS.findIndex(o => o.code === prev);
       const nextIdx = (idx + 1) % LANGUAGE_OPTIONS.length;
-      return LANGUAGE_OPTIONS[nextIdx].code;
+      const nextLang = LANGUAGE_OPTIONS[nextIdx].code;
+      trackLanguageSwitch({
+        fromLanguage: prev,
+        toLanguage: nextLang,
+        currentPath: typeof window !== 'undefined' ? window.location.pathname : '/',
+      });
+      return nextLang;
     });
   };
 
@@ -2391,7 +2404,16 @@ export default function App() {
           setCurrentTab={(tab) => handleMainTabSelect(tab)} 
           language={language} 
           toggleLanguage={toggleLanguage} 
-          onSelectLanguage={(lang) => setLanguage(lang)} 
+          onSelectLanguage={(lang) => {
+            if (lang !== language) {
+              trackLanguageSwitch({
+                fromLanguage: language,
+                toLanguage: lang,
+                currentPath: typeof window !== 'undefined' ? window.location.pathname : '/',
+              });
+            }
+            setLanguage(lang);
+          }} 
           onToggleAdminMode={toggleAdminMode}
           isAdminMode={isAdminMode}
         />
@@ -2823,7 +2845,24 @@ export default function App() {
 
                   {/* 📋 Station Barrier-Free Movement Summary Table & Step-by-Step Info */}
                   <Suspense fallback={<div className="h-40 flex items-center justify-center bg-slate-50 rounded-3xl text-slate-400 font-bold text-sm">출구 및 편의시설 정보를 불러오는 중...</div>}>
-                    <StationBarrierFreeCard station={activeStation} language={language} />
+                    <StationBarrierFreeCard
+                      station={activeStation}
+                      language={language}
+                      onOpenLuggageGuide={() => {
+                        setSelectedItineraryCategory(null);
+                        setBarrierFreeCourseId(null);
+                        setBarrierFreePlaceId(null);
+                        setCurrentTab('exploration');
+                        setTipsSubPage('exploration');
+                        setExplorationItemId('luggage');
+                        navigateToSpa('/tips/exploration/luggage', {
+                          tab: 'exploration',
+                          subPage: 'exploration',
+                          explorationItemId: 'luggage',
+                        });
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                    />
                   </Suspense>
 
               {/* Station Selection Banner (페이지 가장 아랫쪽으로 배치) */}

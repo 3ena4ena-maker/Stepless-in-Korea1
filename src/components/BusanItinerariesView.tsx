@@ -1,4 +1,4 @@
-import { Language } from '../i18n/dictionary';
+import { Language, pickLang, buildLocalizedPath } from '../i18n/dictionary';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -61,6 +61,9 @@ import { SpotTicketBookingRow } from './BusanAffiliateQuickBar';
 import { matchTourApiSpotId, resolvePlaceTargetId } from '../services/tourApiCommon';
 import { getKoreaTourApiPlaceDetail } from '../data/koreaTourApiPlaceDetails';
 import { useMyRoute } from '../services/myRouteService';
+import { STATIONS } from '../data';
+import { MAJOR_LOCKER_HUB_IDS, getTotalLockerCount, renderLockerInfo } from '../data/lockers';
+import { getLocalizedStationTitle, formatLineLabelI18n } from '../i18n/stationTranslations';
 import { lazyPreloadable } from '../utils/lazyPreloadable';
 
 export const BusanEventsCalendarViewLazy = lazyPreloadable(() => import('./BusanEventsCalendarView'));
@@ -9999,13 +10002,27 @@ case 'EXPERIENCE': {
                     <div className="flex items-center gap-2">
                       <Luggage className="w-5 h-5 text-[#8EA85E] shrink-0 stroke-[2.2]" />
                       <h1 className="text-xl sm:text-2xl font-black text-[#11161B] tracking-tight">
-                        {language === 'KR' ? '부산에서 무료로 짐 맡길 수 있는 곳이 있다고요?' : 'Free Luggage Storage in Busan?'}
+                        {pickLang(language, {
+                          KR: '부산 무료 짐보관소 4곳 & 지하철 물품보관함(코인로커) 총정리',
+                          EN: 'Free Luggage Storage (4 Spots) & Busan Subway Coin Lockers Guide',
+                          JA: '釜山の無料荷物預かり所4選＆主要駅コインロッカー完全ガイド',
+                          ZH_TW: '釜山免費寄放行李 4 處＆主要地鐵站寄物櫃總整理',
+                          ZH_CN: '釜山免费行李寄存 4 处＆主要地铁站寄存柜总整理',
+                          ES: 'Consigna de Equipaje Gratis (4 Lugares) y Taquillas del Metro de Busan',
+                          FR: 'Consignes à Bagages Gratuites (4 Lieux) et Casiers du Métro de Busan',
+                        })}
                       </h1>
                     </div>
                     <p className="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
-                      {language === 'KR'
-                        ? '부산 지하철역마다 유료 보관함이 있지만, 사실 무료로 짐을 맡아주거나 일정 시간 무료 혜택을 주는 고마운 곳들도 있어요! 무료로 운영되는 만큼 자리가 일찍 찰 수 있으니, 방문하시기 전에 미리 전화로 확인해보시는 걸 추천드려요.'
-                        : 'Most subway stations in Busan have paid luggage lockers, but there are also a few places where you can store your luggage for free or enjoy free hours! Since these services can fill up quickly, I recommend calling ahead to check availability.'}
+                      {pickLang(language, {
+                        KR: '부산 지하철역마다 편리한 유료 무인 물품보관함(코인로커)이 있지만, 무료로 짐을 맡아주거나 기본 3시간 무료 혜택을 주는 곳도 4곳 있습니다! 무료 보관소는 조기 마감될 수 있어 사전 확인을 추천하며, 아래에서 주요 10개 지하철역 코인로커 수량과 출구 안내까지 한눈에 비교해 보세요.',
+                        EN: 'While major Busan subway stations offer paid coin lockers, 4 official locations store suitcases for free or offer free initial hours. Compare both free storage lounges and S/M/L/XL coin locker counts across 10 major Busan subway hubs below.',
+                        JA: '釜山の主要地下鉄駅には有料コインロッカーがありますが、無料または最初の3時間無料で荷物を預けられる公式スポットも4ヶ所あります。主要10駅のロッカー数と出口案内もあわせて比較できます。',
+                        ZH_TW: '除了釜山各地鐵站的付費寄物櫃外，還有 4 處提供免費或前 3 小時免費的官方寄放行李點。下方一次整理免費寄放處地址，以及 10 大主要地鐵站各尺寸寄物櫃數量與電梯出口連結。',
+                        ZH_CN: '除了釜山各地铁站的付费寄存柜外，还有 4 处提供免费或前 3 小时免费的官方行李寄存点。下方一站整理免费寄存处地址，以及 10 大主要地铁站各尺寸寄存柜数量与电梯出口链接。',
+                        ES: 'Además de las taquillas de pago en las estaciones del metro de Busan, existen 4 consignas gratuitas o con horas gratis. Compara aquí las 4 opciones gratuitas y la capacidad de taquillas en 10 estaciones principales.',
+                        FR: 'En plus des casiers payants dans les stations du métro de Busan, 4 lieux officiels offrent une consigne gratuite ou des heures gratuites. Comparez ci-dessous ces 4 adresses et les casiers de 10 stations majeures.',
+                      })}
                     </p>
                   </div>
 
@@ -10222,11 +10239,107 @@ case 'EXPERIENCE': {
                     </div>
                   </div>
 
+                  {/* Major Busan Subway Coin Lockers Comparison & Station Exit Cross-Links */}
+                  <div className="pt-4 border-t border-[#E5E2DC] space-y-4">
+                    <div className="space-y-1.5">
+                      <h2 className="text-base sm:text-lg font-black text-[#11161B] flex items-center gap-2">
+                        <Train className="w-4 h-4 sm:w-5 sm:h-5 text-[#8EA85E] shrink-0" />
+                        <span>
+                          {pickLang(language, {
+                            KR: '주요 지하철역 물품보관함(코인로커) 현황 & 역별 출구 바로가기',
+                            EN: 'Major Busan Subway Coin Lockers & Station Exit Guides',
+                            JA: '主要地下鉄駅のコインロッカー設置数＆出口ガイド',
+                            ZH_TW: '主要地鐵站行李寄物櫃（投幣櫃）數量與出口指南',
+                            ZH_CN: '主要地铁站行李寄存柜数量与出口指南',
+                            ES: 'Taquillas (Coin Lockers) en las Principales Estaciones del Metro',
+                            FR: 'Casiers à Bagages (Coin Lockers) des Principales Stations de Métro',
+                          })}
+                        </span>
+                      </h2>
+                      <p className="text-xs text-[#4A5568] leading-relaxed">
+                        {pickLang(language, {
+                          KR: '이용 시간: 첫차~막차(약 05:30~23:30) · 결제: 신용카드·티머니/이즐·모바일 앱 · 기본 4시간 기준 요금(소·중·대·특대 크기별 차등, 이후 추가 요금 부과)',
+                          EN: 'Hours: First to last train (~05:30–23:30) · Payment: Credit card, T-money/EZL, or mobile app · Base rate covers the first 4 hours (tiered by S/M/L/XL size).',
+                          JA: '利用時間：始発〜終電（約05:30〜23:30）｜決済：クレジットカード・T-money/EZL・アプリ｜基本4時間単位（小型・中型・大型・特大サイズ別料金）',
+                          ZH_TW: '使用時間：首班車～末班車（約 05:30～23:30）｜付款：信用卡、T-money/EZL 或手機 App｜基本 4 小時為一單位（依小／中／大／特大尺寸計費）',
+                          ZH_CN: '使用时间：首班车～末班车（约 05:30～23:30）｜支付：信用卡、T-money/EZL 或手机 App｜基本 4 小时为单位（按小／中／大／特大尺寸计费）',
+                          ES: 'Horario: primer a último tren (~05:30–23:30) · Pago: tarjeta, T-money/EZL o app · Tarifa base por las primeras 4 horas según tamaño (Peq./Med./Gde./XL).',
+                          FR: 'Horaires : premier au dernier train (~05h30–23h30) · Paiement : carte bancaire, T-money/EZL ou appli · Tarif de base pour 4 h selon la taille (Petit/Moyen/Grand/XL).',
+                        })}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {MAJOR_LOCKER_HUB_IDS.map((stationId) => {
+                        const st = STATIONS.find(s => s.id === stationId);
+                        if (!st) return null;
+                        const stName = getLocalizedStationTitle(st, language, true);
+                        const linesLabel = st.lines.map(l => formatLineLabelI18n(l, language)).join(' · ');
+                        const totalCount = getTotalLockerCount(stationId);
+                        return (
+                          <div
+                            key={stationId}
+                            className="bg-[#FAF9F6] border border-[#E5E2DC] rounded-xl p-3.5 sm:p-4 space-y-2.5 hover:border-[#8EA85E] transition-colors"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span className="font-extrabold text-sm text-[#0A2540] truncate">{stName}</span>
+                                <span className="text-[11px] font-bold text-slate-500 shrink-0">{linesLabel}</span>
+                              </div>
+                              <span className="text-[11px] font-extrabold text-[#4A6B36] bg-[#EEF3E4] px-2 py-0.5 rounded-full shrink-0">
+                                {pickLang(language, {
+                                  KR: `총 ${totalCount}개`,
+                                  EN: `${totalCount} total`,
+                                  JA: `計${totalCount}個`,
+                                  ZH_TW: `共 ${totalCount} 個`,
+                                  ZH_CN: `共 ${totalCount} 个`,
+                                  ES: `${totalCount} total`,
+                                  FR: `${totalCount} au total`,
+                                })}
+                              </span>
+                            </div>
+
+                            {renderLockerInfo(stationId, language)}
+
+                            <div className="pt-1 border-t border-slate-200/70">
+                              <a
+                                href={buildLocalizedPath(`/station/${stationId}`, language)}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  onSelectStation?.(stationId);
+                                }}
+                                className="inline-flex items-center gap-1 text-[11.5px] font-bold text-[#0A2540] hover:text-[#4A6B36] hover:underline transition-colors"
+                              >
+                                <span>
+                                  {pickLang(language, {
+                                    KR: `${st.name} 출구·엘리베이터 안내 보기 →`,
+                                    EN: `${stName} Exit & Elevator Guide →`,
+                                    JA: `${stName} 出口・エレベーター案内を見る →`,
+                                    ZH_TW: `查看 ${stName} 出口與電梯指南 →`,
+                                    ZH_CN: `查看 ${stName} 出口与电梯指南 →`,
+                                    ES: `Ver salidas y ascensores en ${stName} →`,
+                                    FR: `Voir sorties et ascenseurs à ${stName} →`,
+                                  })}
+                                </span>
+                              </a>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   {/* Friendly Local Outro */}
                   <div className="text-xs sm:text-sm text-slate-600 font-medium pt-1 text-center sm:text-left">
-                    {language === 'KR'
-                      ? '캐리어 들고 다니시느라 힘 빼지 마시고, 가볍고 편안한 부산 여행 되세요!'
-                      : 'Hope this helps if you’re traveling around Busan with a suitcase! Travel hands-free and enjoy Busan!'}
+                    {pickLang(language, {
+                      KR: '캐리어 들고 다니시느라 힘 빼지 마시고, 가볍고 편안한 부산 여행 되세요!',
+                      EN: 'Hope this helps if you’re traveling around Busan with a suitcase! Travel hands-free and enjoy Busan!',
+                      JA: '重いスーツケースは賢く預けて、身軽で快適な釜山旅行をお楽しみください！',
+                      ZH_TW: '善用免費寄放與地鐵寄物櫃，免拖行李輕鬆暢遊釜山！',
+                      ZH_CN: '善用免费寄存与地铁寄存柜，免拖行李轻松畅游釜山！',
+                      ES: '¡Guarda tus maletas con comodidad y disfruta de un viaje ligero por Busan!',
+                      FR: 'Déposez vos valises en toute sérénité et profitez pleinement de Busan les mains libres !',
+                    })}
                   </div>
                 </div>
               )}

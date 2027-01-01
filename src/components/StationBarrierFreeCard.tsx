@@ -1,6 +1,6 @@
 import React from 'react';
 import { Station } from '../types';
-import { Language, pickLang } from '../i18n/dictionary';
+import { Language, pickLang, buildLocalizedPath } from '../i18n/dictionary';
 import {
   formatExitNumberI18n,
   formatLineLabelI18n,
@@ -11,10 +11,12 @@ import { VerificationBadge } from './VerificationBadge';
 import { Train, Clock, MapPin, AlertTriangle, ArrowRightLeft, ShieldCheck, Box, Compass } from 'lucide-react';
 import { renderLockerInfo } from '../data/lockers';
 import { getNearbyPlaces, NearbyExitBadge } from '../data/nearbyPlaces';
+import { trackLuggageGuideClick } from '../utils/analytics';
 
 interface StationBarrierFreeCardProps {
   station: Station;
   language?: Language;
+  onOpenLuggageGuide?: () => void;
 }
 
 function translateRecommendedExits(text?: string): string {
@@ -77,7 +79,7 @@ function renderDirectionArrows(dir?: 'UP' | 'DOWN' | 'BOTH') {
   );
 }
 
-export function StationBarrierFreeCard({ station, language = 'KR' }: StationBarrierFreeCardProps) {
+export function StationBarrierFreeCard({ station, language = 'KR', onOpenLuggageGuide }: StationBarrierFreeCardProps) {
   const displayName = getLocalizedStationTitle(station, language, false);
   const shortDisplayName = getLocalizedStationTitle(station, language, true);
   const lineLabels = station.lines.map(l => formatLineLabelI18n(l, language)).join(' · ');
@@ -403,8 +405,33 @@ export function StationBarrierFreeCard({ station, language = 'KR' }: StationBarr
                     </span>
                   </div>
                 </th>
-                <td className="block sm:table-cell py-2.5 px-3 sm:py-3 sm:px-4 text-slate-700 font-medium text-xs sm:text-sm">
+                <td className="block sm:table-cell py-2.5 px-3 sm:py-3 sm:px-4 text-slate-700 font-medium text-xs sm:text-sm space-y-2">
                   {renderLockerInfo(station.id, language)}
+                  <div>
+                    <a
+                      href={buildLocalizedPath('/tips/exploration/luggage', language)}
+                      onClick={(e) => {
+                        trackLuggageGuideClick({ fromStationId: station.id, language });
+                        if (onOpenLuggageGuide) {
+                          e.preventDefault();
+                          onOpenLuggageGuide();
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 text-[11.5px] sm:text-xs font-bold text-[#4A6B36] hover:text-[#2E4820] hover:underline transition-colors"
+                    >
+                      <span>
+                        {pickLang(language, {
+                          KR: '부산 무료 짐보관소 4곳 & 전체 역 보관함 비교 보기 →',
+                          EN: 'See 4 Free Luggage Storage Spots & All Subway Lockers →',
+                          JA: '釜山の無料荷物預かり4選＆主要駅ロッカー一覧を見る →',
+                          ZH_TW: '查看釜山 4 大免費寄放行李＆各站寄物櫃總覽 →',
+                          ZH_CN: '查看釜山 4 大免费行李寄存＆各站寄存柜总览 →',
+                          ES: 'Ver 4 consignas gratuitas y taquillas del metro de Busan →',
+                          FR: 'Voir les 4 consignes gratuites et casiers du métro de Busan →',
+                        })}
+                      </span>
+                    </a>
+                  </div>
                 </td>
               </tr>
 

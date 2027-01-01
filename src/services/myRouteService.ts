@@ -12,6 +12,7 @@ import { useState, useEffect } from 'react';
 import { matchTourApiSpotId } from './tourApiCommon';
 import { getKoreaTourApiPlaceDetail, KOREA_TOUR_API_PLACE_DETAILS } from '../data/koreaTourApiPlaceDetails';
 import { BUSAN_TOUR_API_SPOTS } from '../data/tourApiSpots';
+import { trackRouteSpotAdd } from '../utils/analytics';
 
 export interface MyRoutePlace {
   id: string; // 고유 키 (titleKo 기반 혹은 고유 ID)
@@ -941,6 +942,11 @@ export function addPlaceToMyRoute(
 
   const updated = [...current, newPlace];
   saveAndNotify(updated);
+  trackRouteSpotAdd({
+    placeTitle: place.titleKo,
+    category: newPlace.categoryKo || 'general',
+    totalSpots: updated.length,
+  });
   return true;
 }
 

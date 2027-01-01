@@ -3,6 +3,16 @@ import path from 'path';
 import { STATIONS } from '../src/data';
 import { BUSAN_ITINERARIES, ItineraryCourse } from '../src/data/itineraries';
 import { BUSAN_TOUR_API_SPOTS } from '../src/data/tourApiSpots';
+import {
+  MAJOR_LOCKER_HUB_IDS,
+  getLockerInfoText,
+  getTotalLockerCount,
+} from '../src/data/lockerData';
+import {
+  getStationSeoMeta,
+  getSearchDirectorySeoMeta,
+  getLuggageGuideSeoMeta,
+} from '../src/data/stationSeoMeta';
 import { Language, LANGUAGE_OPTIONS, buildLocalizedPath, getHreflangEntries, DICTIONARY, pickLang } from '../src/i18n/dictionary';
 import {
   getLocalizedStationTitle,
@@ -898,8 +908,11 @@ function buildStationArticleHtml(stationId: string): StaticRoutePage | null {
   if (!st) return null;
 
   const lineNames = st.lines.map(l => (l === '동해' ? '동해선' : l === '김해' ? '부산김해경전철' : `${l}호선`)).join('·');
-  const title = `${st.name} 엘리베이터 위치·출구 안내 & 무장애 환승 지도 (${st.englishName} Elevator Exits) | 스텝리스 Stepless`;
-  const description = `부산 지하철 ${lineNames} ${st.name}(${st.englishName}) 지상 직결 엘리베이터 출구(${st.recommendedExits}), 에스컬레이터 위치, 장애인 화장실(${st.toiletLocation}), 환승 동선(${st.transferRouteDesc}) 및 주변 배리어프리 여행지 가이드.`;
+  const stMeta = getStationSeoMeta(st, 'KR');
+  const lockerTotal = getTotalLockerCount(st.id);
+  const lockerText = getLockerInfoText(st.id, 'KR');
+  const title = stMeta.title;
+  const description = stMeta.description;
 
   const exitsRowsHtml = st.exits
     .map(ex => {
@@ -938,6 +951,7 @@ function buildStationArticleHtml(stationId: string): StaticRoutePage | null {
               <li><strong>지상 엘리베이터 상세 위치:</strong> ${escapeHtml(st.elevatorLocationDesc)} (${escapeHtml(st.elevatorLocationDescEn)})</li>
               <li><strong>평균 이동 소요 시간:</strong> ${escapeHtml(st.avgMovementTime)} (${escapeHtml(st.avgMovementTimeEn)})</li>
               <li><strong>승강장 ↔ 대합실 무장애 환승 경로:</strong> ${escapeHtml(st.transferRouteDesc)} (${escapeHtml(st.transferRouteDescEn)})</li>
+              <li><strong>역내 물품보관함(코인로커):</strong> 총 ${lockerTotal}개 (${escapeHtml(lockerText)}) — <a href="/tips/exploration/luggage">부산 무료 짐보관소 4곳 &amp; 전체 역 보관함 비교 보기</a></li>
               <li><strong>역내 승강 편의시설 현황:</strong> 엘리베이터 총 ${st.elevatorCount}대 / 에스컬레이터 총 ${st.escalatorCount}대 / 장애인·교통약자 화장실(${escapeHtml(st.toiletLocation)})</li>
               <li><strong>이용 시 주의사항:</strong> ${escapeHtml(st.precautions)} (${escapeHtml(st.precautionsEn)})</li>
             </ul>
@@ -958,8 +972,8 @@ function buildStationArticleHtml(stationId: string): StaticRoutePage | null {
     routePath: `/station/${st.id}`,
     title,
     description,
-    h1: `${st.name} (${st.englishName}) 엘리베이터 출구 위치 & 계단 없는 이동 경로 가이드`,
-    lead: `${lineNames} ${st.name}의 지상 직결 엘리베이터(${st.recommendedExits}), 에스컬레이터, 휠체어·유모차·캐리어 환승 동선 및 주변 명소 연결 안내입니다.`,
+    h1: stMeta.h1,
+    lead: stMeta.lead,
     bodyHtml
   };
 }
@@ -1102,12 +1116,13 @@ function buildAllStaticPages(): StaticRoutePage[] {
   });
 
   // 4. Hub pages (/search, /tips, /tips/courses, /my-route, /schedule)
+  const searchKrMeta = getSearchDirectorySeoMeta('KR');
   pages.push({
     routePath: '/search',
-    title: '부산 주요 22개 지하철역 엘리베이터·출구 검색 | Busan Subway Elevator Directory | 스텝리스 Stepless',
-    description: '서면역, 부산역, 해운대역, 광안역, 센텀시티역, 남포역, 자갈치역 등 부산 22개 핵심 지하철역의 엘리베이터·에스컬레이터 출구 번호와 무장애 환승 경로를 한눈에 비교하고 검색하세요.',
-    h1: '부산 주요 22개 지하철역 엘리베이터 & 무장애 출구 디렉토리',
-    lead: '부산 도시철도 1~4호선, 동해선, 부산김해경전철 주요 22개 역사의 지상 직결 엘리베이터 출구 번호, 에스컬레이터 유무, 장애인 화장실 위치 및 층별 환승 동선을 제공합니다.',
+    title: searchKrMeta.title,
+    description: searchKrMeta.description,
+    h1: '부산 주요 22개 지하철역 출구 안내 · 물품보관함 · 엘리베이터 검색',
+    lead: searchKrMeta.description,
     bodyHtml: `
           <section style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
             <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">부산 22개 거점 지하철역 무장애 시설 요약표</h2>
@@ -1318,10 +1333,10 @@ function buildAllStaticPages(): StaticRoutePage[] {
     },
     {
       routePath: '/tips/exploration/luggage',
-      title: '부산 무료 짐 보관소 총정리 (부산역·서면·해운대·광안리) - 부산 탐구생활 | 스텝리스 Stepless',
-      description: '부산에서 캐리어와 여행 가방을 무료로 보관할 수 있는 4곳(부산트래블라운지, 롯데백화점 부산본점, 해운대 아틀리에 칙칙폭폭, 광안리 관광안내소) 운영시간과 위치를 안내합니다.',
-      h1: '부산 무료 짐 보관소 4곳 총정리 (부산역·서면·해운대·광안리)',
-      lead: '호텔 체크인 전이나 체크아웃 후 무거운 캐리어를 끌고 다니지 않도록, 부산 주요 거점별로 무료로 운영되는 공식 여행자 짐 보관 서비스 4곳의 운영시간과 찾아가는 길을 정리했습니다.',
+      title: getLuggageGuideSeoMeta('KR').title,
+      description: getLuggageGuideSeoMeta('KR').description,
+      h1: '부산 무료 짐보관소 4곳 & 주요 지하철역 물품보관함(코인로커) 총정리',
+      lead: '호텔 체크인 전이나 체크아웃 후 무거운 캐리어를 끌고 다니지 않도록, 부산 무료 짐 보관소 4곳과 서면역·해운대역·사상역·남포역·부산역·센텀시티역 등 주요 10개 지하철역 물품보관함(코인로커) 수량과 출구 안내를 정리했습니다.',
       bodyHtml: `
           <section style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
             <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">권역별 부산 무료 수하물 보관소 상세 안내</h2>
@@ -1341,7 +1356,17 @@ function buildAllStaticPages(): StaticRoutePage[] {
               <h3 style="font-size: 16px; font-weight: 800; color: #11161B;">4. 광안리 권역: 광안리 관광안내소 무거운 짐 보관 서비스</h3>
               <p style="font-size: 14px; color: #334155; margin: 0;">부산 수영구 광안해변로 219 (<a href="/station/gwangan">광안역</a> 5번·6번 출구 엘리베이터에서 해변 방면 직진). 광안리 해변 산책로 중앙에 위치하여 단차 없이 캐리어를 끌고 방문할 수 있습니다.</p>
             </article>
-            </article>
+          </section>
+          <section style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
+            <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">주요 10개 지하철역 물품보관함(코인로커) 현황 &amp; 출구 바로가기</h2>
+            <p style="font-size: 13.5px; color: #475569; margin: 0 0 12px 0;">이용 시간: 첫차~막차(약 05:30~23:30) · 결제: 신용카드·티머니/이즐·모바일 앱 · 기본 4시간 기준 요금(소·중·대·특대 크기별 차등)</p>
+            <ul style="font-size: 14px; color: #334155; padding-left: 20px; margin-bottom: 0;">
+              ${MAJOR_LOCKER_HUB_IDS.map(id => {
+                const st = STATIONS.find(s => s.id === id);
+                if (!st) return '';
+                return `<li><a href="/station/${st.id}"><strong>${escapeHtml(st.name)} (${escapeHtml(st.englishName)})</strong></a> — 총 ${getTotalLockerCount(st.id)}개 (${escapeHtml(getLockerInfoText(st.id, 'KR'))})</li>`;
+              }).join('\n              ')}
+            </ul>
           </section>`
     },
     {
@@ -1549,24 +1574,29 @@ function buildLocalizedStationPage(stationId: string, lang: Language): StaticRou
   const transferDesc = loc ? loc.transferRouteDesc : (st.transferRouteDescEn || st.transferRouteDesc);
   const precautions = loc ? loc.precautions : (st.precautionsEn || st.precautions);
 
-  const title = pickLang(lang, {
-    KR: `${st.name} 엘리베이터 위치·출구 안내 | 스탭리스 Stepless`,
-    EN: `${st.englishName} Elevator Exits & Step-Free Busan Subway Guide | Stepless`,
-    JA: `${stTitle} エレベーター出口・バリアフリー乗換案内（釜山地下鉄）| Stepless`,
-    ZH_TW: `${stTitle} 電梯出口位置＆無障礙轉乘指南（釜山地鐵）| Stepless`,
-    ZH_CN: `${stTitle} 无障碍直梯出口位置＆换乘指南（釜山地铁）| Stepless`,
-    ES: `${stTitle}: Salidas con Ascensor y Guía Sin Escalones (Metro de Busan) | Stepless`,
-    FR: `${stTitle} : Sorties avec Ascenseur et Guide Sans Marche (Métro de Busan) | Stepless`,
+  const stMeta = getStationSeoMeta(st, lang);
+  const title = stMeta.title;
+  const description = stMeta.description;
+  const lockerTotal = getTotalLockerCount(st.id);
+  const lockerText = getLockerInfoText(st.id, lang);
+  const luggageHref = buildLocalizedPath('/tips/exploration/luggage', lang);
+  const lblLockers = pickLang(lang, {
+    KR: '물품보관함(코인로커)',
+    EN: 'Luggage Lockers',
+    JA: 'コインロッカー',
+    ZH_TW: '行李寄物櫃',
+    ZH_CN: '行李寄存柜',
+    ES: 'Consignas de equipaje',
+    FR: 'Consignes à bagages',
   });
-
-  const description = pickLang(lang, {
-    KR: `${st.name} 엘리베이터 출구(${recExits}) 및 무장애 동선 안내.`,
-    EN: `Find exact elevator exit numbers (${recExits}), escalator locations, accessible restrooms, and step-free stroller & wheelchair routes at ${st.englishName} on the Busan Subway (${lineNames}).`,
-    JA: `釜山地下鉄${lineNames}「${stTitle}」の地上直結エレベーター出口（${recExits}）、エスカレーター、多目的トイレ、ベビーカー・車椅子・スーツケース向け段差なし移動ルート完全ガイド。`,
-    ZH_TW: `釜山地鐵${lineNames}「${stTitle}」地面直達電梯出口（${recExits}）、電扶梯、無障礙廁所，以及推嬰兒車、輪椅、大型行李箱免爬樓梯動線指南。`,
-    ZH_CN: `釜山地铁${lineNames}“${stTitle}”地面直达电梯出口（${recExits}）、自动扶梯、无障碍卫生间，以及推婴儿车、轮椅、大件行李箱无台阶出行指南。`,
-    ES: `Guía completa de salidas con ascensor (${recExits}), escaleras mecánicas y rutas sin escalones para cochecitos, sillas de ruedas y maletas en ${stTitle} (${lineNames}, Metro de Busan).`,
-    FR: `Guide complet des sorties avec ascenseur (${recExits}), escalators et itinéraires sans marche pour poussettes, fauteuils roulants et valises à ${stTitle} (${lineNames}, Métro de Busan).`,
+  const lblLuggageLink = pickLang(lang, {
+    KR: '부산 무료 짐보관소 4곳 & 전체 역 보관함 비교 보기',
+    EN: '4 Free Luggage Storage Spots & All Subway Lockers',
+    JA: '釜山の無料荷物預かり4選＆主要駅ロッカー一覧',
+    ZH_TW: '釜山 4 大免費寄放行李＆各站寄物櫃總覽',
+    ZH_CN: '釜山 4 大免费行李寄存＆各站寄存柜总览',
+    ES: '4 consignas gratuitas y taquillas del metro de Busan',
+    FR: '4 consignes gratuites et casiers du métro de Busan',
   });
 
   const lblDir = pickLang(lang, { KR: '방면 및 연계 랜드마크', EN: 'Direction / Landmarks', JA: '方面・周辺ランドマーク', ZH_TW: '方向與周邊地標', ZH_CN: '方向与周边地标', ES: 'Dirección y puntos de referencia', FR: 'Direction et repères' });
@@ -1617,6 +1647,7 @@ function buildLocalizedStationPage(stationId: string, lang: Language): StaticRou
               <li><strong>${escapeHtml(lblElevLoc)}:</strong> ${escapeHtml(trEn(elevDesc, lang))}</li>
               <li><strong>${escapeHtml(lblMoveTime)}:</strong> ${escapeHtml(trEn(moveTime, lang))}</li>
               <li><strong>${escapeHtml(lblTransfer)}:</strong> ${escapeHtml(trEn(transferDesc, lang))}</li>
+              <li><strong>${escapeHtml(lblLockers)}:</strong> ${lockerTotal} (${escapeHtml(lockerText)}) — <a href="${escapeHtml(luggageHref)}">${escapeHtml(lblLuggageLink)}</a></li>
               <li>${escapeHtml(lblFacilities)}</li>
               <li><strong>${escapeHtml(lblNote)}:</strong> ${escapeHtml(trEn(precautions, lang))}</li>
             </ul>
@@ -1634,8 +1665,8 @@ function buildLocalizedStationPage(stationId: string, lang: Language): StaticRou
     routePath: buildLocalizedPath(`/station/${st.id}`, lang),
     title,
     description,
-    h1: title.replace(/\s*\|\s*Stepless.*$/i, ''),
-    lead: description,
+    h1: stMeta.h1,
+    lead: stMeta.lead,
     bodyHtml,
   };
 }
@@ -2131,20 +2162,20 @@ interface MultilingualRouteMeta {
 const HUB_AND_ARTICLE_META: Record<string, MultilingualRouteMeta> = {
   '/search': {
     title: {
-      EN: 'Busan Subway Elevator Directory (22 Major Stations) & Step-Free Exit Map | Stepless',
-      JA: '釜山地下鉄 主要22駅エレベーター出口＆バリアフリー乗換ディレクトリ | Stepless',
-      ZH_TW: '釜山地鐵 22 個主要車站電梯出口＆無障礙轉乘總覽 | Stepless',
-      ZH_CN: '釜山地铁 22 个主要车站无障碍直梯出口＆换乘名录 | Stepless',
-      ES: 'Directorio de Ascensores del Metro de Busan (22 Estaciones Principales) | Stepless',
-      FR: 'Répertoire des Ascenseurs du Métro de Busan (22 Stations Principales) | Stepless',
+      EN: getSearchDirectorySeoMeta('EN').title,
+      JA: getSearchDirectorySeoMeta('JA').title,
+      ZH_TW: getSearchDirectorySeoMeta('ZH_TW').title,
+      ZH_CN: getSearchDirectorySeoMeta('ZH_CN').title,
+      ES: getSearchDirectorySeoMeta('ES').title,
+      FR: getSearchDirectorySeoMeta('FR').title,
     },
     description: {
-      EN: 'Compare elevator and escalator exit numbers, accessible restrooms, and step-free transfer pathways across all 22 major Busan subway stations including Seomyeon, Busan Station, Haeundae, Gwangan, and Nampo.',
-      JA: '西面駅・釜山駅・海雲台駅・広安駅・南浦駅・チャガルチ駅など釜山地下鉄主要22駅の地上直結エレベーター出口番号、エスカレーター、多目的トイレ、乗換ルートを一覧比較。',
-      ZH_TW: '一次比較西面站、釜山站、海雲台站、廣安站、南浦站、札嘎其站等釜山 22 個主要地鐵站的地面電梯出口編號、電扶梯、無障礙廁所與轉乘動線。',
-      ZH_CN: '一览比较西面站、釜山站、海云台站、广安站、南浦站、札嘎其站等釜山 22 个主要地铁站的地面直梯出口编号、扶梯、无障碍卫生间与换乘路线。',
-      ES: 'Compara los números de salida con ascensor, escaleras mecánicas, baños accesibles y rutas de transbordo sin escalones en las 22 principales estaciones del metro de Busan.',
-      FR: 'Comparez les numéros de sortie avec ascenseur, escalators, toilettes accessibles et correspondances sans marche dans les 22 principales stations du métro de Busan.',
+      EN: getSearchDirectorySeoMeta('EN').description,
+      JA: getSearchDirectorySeoMeta('JA').description,
+      ZH_TW: getSearchDirectorySeoMeta('ZH_TW').description,
+      ZH_CN: getSearchDirectorySeoMeta('ZH_CN').description,
+      ES: getSearchDirectorySeoMeta('ES').description,
+      FR: getSearchDirectorySeoMeta('FR').description,
     },
     sections: [],
   },
@@ -2422,20 +2453,20 @@ const HUB_AND_ARTICLE_META: Record<string, MultilingualRouteMeta> = {
   },
   '/tips/exploration/luggage': {
     title: {
-      EN: '4 Free Luggage Storage Locations in Busan (Busan Station, Seomyeon, Haeundae, Gwangalli) | Stepless',
-      JA: '釜山の無料荷物・スーツケース預かり所4選（釜山駅・西面・海雲台・広安里）| Stepless',
-      ZH_TW: '釜山 4 大免費行李寄放處總整理（釜山站・西面・海雲台・廣安里）| Stepless',
-      ZH_CN: '釜山 4 大免费行李寄存处汇总（釜山站・西面・海云台・广安里）| Stepless',
-      ES: '4 Lugares de Consigna de Equipaje Gratuita en Busan (Estación de Busan, Seomyeon, Haeundae, Gwangalli) | Stepless',
-      FR: '4 Consignes à Bagages Gratuites à Busan (Gare de Busan, Seomyeon, Haeundae, Gwangalli) | Stepless',
+      EN: getLuggageGuideSeoMeta('EN').title,
+      JA: getLuggageGuideSeoMeta('JA').title,
+      ZH_TW: getLuggageGuideSeoMeta('ZH_TW').title,
+      ZH_CN: getLuggageGuideSeoMeta('ZH_CN').title,
+      ES: getLuggageGuideSeoMeta('ES').title,
+      FR: getLuggageGuideSeoMeta('FR').title,
     },
     description: {
-      EN: 'Where to store your suitcases for free in Busan before hotel check-in or after check-out: Busan Travel Lounge, Lotte Department Store Seomyeon, Haeundae Platform, and Gwangalli Tourist Information Center.',
-      JA: 'ホテルのチェックイン前やチェックアウト後に重いスーツケースを無料で預けられる釜山公式4スポット（釜山トラベルラウンジ、ロッテ百貨店西面本店の荷物預かり、海雲台プラットフォーム、広安里観光案内所）の営業時間とアクセス。',
-      ZH_TW: '飯店入住前或退房後不想拖著沉重行李箱？整理釜山 4 處免費行李寄放處（釜山旅遊休息室、樂天百貨西面本店、海雲台 Platform、廣安里觀光案內所）地址與無障礙路線。',
-      ZH_CN: '酒店入住前或退房后不想拖着沉重行李箱？整理釜山 4 处免费行李寄存处（釜山旅游休息室、乐天百货西面总店、海云台 Platform、广安里旅游咨询处）地址与无障碍路线。',
-      ES: 'Dónde guardar tus maletas gratis en Busan antes del check-in o después del check-out: Busan Travel Lounge, Lotte Department Store Seomyeon, Haeundae Platform y Oficina de Turismo de Gwangalli.',
-      FR: 'Où déposer gratuitement vos valises à Busan avant le check-in ou après le check-out : Busan Travel Lounge, Lotte Department Store Seomyeon, Haeundae Platform et Office de Tourisme de Gwangalli.',
+      EN: getLuggageGuideSeoMeta('EN').description,
+      JA: getLuggageGuideSeoMeta('JA').description,
+      ZH_TW: getLuggageGuideSeoMeta('ZH_TW').description,
+      ZH_CN: getLuggageGuideSeoMeta('ZH_CN').description,
+      ES: getLuggageGuideSeoMeta('ES').description,
+      FR: getLuggageGuideSeoMeta('FR').description,
     },
     sections: [
       {
@@ -2985,13 +3016,57 @@ function localizeStaticPage(basePage: StaticRoutePage, lang: Language): StaticRo
           </section>${relatedDirectoryHtml}`;
     }).join('\n');
 
+    const luggageHubSectionHtml = cleanPath === '/tips/exploration/luggage'
+      ? `
+          <section style="background: #FFFFFF; border: 1px solid #E5E2DC; border-radius: 16px; padding: 20px; margin-bottom: 24px;">
+            <h2 style="font-size: 20px; font-weight: 800; margin-top: 0; color: #11161B;">${escapeHtml(pickLang(lang, {
+              KR: '주요 10개 지하철역 물품보관함(코인로커) 현황 & 출구 바로가기',
+              EN: 'Major Busan Subway Coin Lockers & Station Exit Guides',
+              JA: '主要地下鉄駅のコインロッカー設置数＆出口ガイド',
+              ZH_TW: '主要地鐵站行李寄物櫃（投幣櫃）數量與出口指南',
+              ZH_CN: '主要地铁站行李寄存柜数量与出口指南',
+              ES: 'Taquillas (Coin Lockers) en las Principales Estaciones del Metro',
+              FR: 'Casiers à Bagages (Coin Lockers) des Principales Stations de Métro',
+            }))}</h2>
+            <p style="font-size: 13.5px; color: #475569; margin: 0 0 12px 0;">${escapeHtml(pickLang(lang, {
+              KR: '이용 시간: 첫차~막차(약 05:30~23:30) · 결제: 신용카드·티머니/이즐·모바일 앱 · 기본 4시간 기준 요금(소·중·대·특대 크기별 차등)',
+              EN: 'Hours: First to last train (~05:30–23:30) · Payment: Credit card, T-money/EZL, or mobile app · Base rate covers the first 4 hours (tiered by S/M/L/XL size).',
+              JA: '利用時間：始発〜終電（約05:30〜23:30）｜決済：クレジットカード・T-money/EZL・アプリ｜基本4時間単位（小型・中型・大型・特大サイズ別料金）',
+              ZH_TW: '使用時間：首班車～末班車（約 05:30～23:30）｜付款：信用卡、T-money/EZL 或手機 App｜基本 4 小時為一單位（依小／中／大／特大尺寸計費）',
+              ZH_CN: '使用时间：首班车～末班车（约 05:30～23:30）｜支付：信用卡、T-money/EZL 或手机 App｜基本 4 小时为单位（按小／中／大／特大尺寸计费）',
+              ES: 'Horario: primer a último tren (~05:30–23:30) · Pago: tarjeta, T-money/EZL o app · Tarifa base por las primeras 4 horas según tamaño.',
+              FR: 'Horaires : premier au dernier train (~05h30–23h30) · Paiement : carte bancaire, T-money/EZL ou appli · Tarif de base pour 4 h selon la taille.',
+            }))}</p>
+            <ul style="font-size: 14px; color: #334155; padding-left: 20px; margin-bottom: 0;">
+              ${MAJOR_LOCKER_HUB_IDS.map(id => {
+                const st = STATIONS.find(s => s.id === id);
+                if (!st) return '';
+                const sTitle = getLocalizedStationTitle(st, lang, true);
+                const href = buildLocalizedPath(`/station/${st.id}`, lang);
+                const total = getTotalLockerCount(st.id);
+                const detail = getLockerInfoText(st.id, lang);
+                const totalLabel = pickLang(lang, {
+                  KR: `총 ${total}개`,
+                  EN: `${total} total`,
+                  JA: `計${total}個`,
+                  ZH_TW: `共 ${total} 個`,
+                  ZH_CN: `共 ${total} 个`,
+                  ES: `${total} total`,
+                  FR: `${total} au total`,
+                });
+                return `<li><a href="${escapeHtml(href)}"><strong>${escapeHtml(sTitle)}</strong></a> — ${escapeHtml(totalLabel)} (${escapeHtml(detail)})</li>`;
+              }).join('\n              ')}
+            </ul>
+          </section>`
+      : '';
+
     return {
       routePath: localizedRoutePath,
       title,
       description,
       h1,
       lead: description,
-      bodyHtml: sectionsHtml,
+      bodyHtml: sectionsHtml + luggageHubSectionHtml,
     };
   }
 

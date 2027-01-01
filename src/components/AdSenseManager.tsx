@@ -4,7 +4,7 @@ export const ADSENSE_CLIENT_ID = 'ca-pub-1023768343506419';
 
 export interface AdEligibilityParams {
   currentTab: string;
-  searchViewMode?: 'OVERVIEW' | 'DETAIL';
+  searchViewMode?: 'INDEX' | 'DETAIL';
   selectedStationId?: string | null;
   tipsSubPage?: string;
   siteSubPage?: string;

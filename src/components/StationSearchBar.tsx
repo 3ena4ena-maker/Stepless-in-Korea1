@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Search, X, Train, ArrowRight } from 'lucide-react';
 import { STATIONS } from '../data';
+import { trackStationSearch } from '../utils/analytics';
 import { Station } from '../types';
 import { Language, pickLang } from '../i18n/dictionary';
 import {
@@ -113,6 +114,13 @@ export default function StationSearchBar({
     const matches = searchStations(q, STATIONS);
     if (matches.length > 0) {
       const topMatch = matches[0];
+      trackStationSearch({
+        query: q,
+        language,
+        matchedStationId: topMatch.station.id,
+        matchedExit: topMatch.matchedExit || null,
+        resultCount: matches.length,
+      });
       onSelectStation(topMatch.station.id, topMatch.matchedExit || null);
       setIsOpen(false);
       
@@ -123,6 +131,13 @@ export default function StationSearchBar({
         }
       }, 100);
     } else {
+      trackStationSearch({
+        query: q,
+        language,
+        matchedStationId: null,
+        matchedExit: null,
+        resultCount: 0,
+      });
       if (onNavigateToSearch) {
         onNavigateToSearch(q);
       }
@@ -131,6 +146,13 @@ export default function StationSearchBar({
   };
 
   const handleSelectResult = (stationId: string, matchedExit?: string, stationName?: string) => {
+    trackStationSearch({
+      query: (stationName || searchQuery || stationId).trim(),
+      language,
+      matchedStationId: stationId,
+      matchedExit: matchedExit || null,
+      resultCount: Math.max(matchedResults.length, 1),
+    });
     if (stationName) {
       setSearchQuery(stationName);
     }
